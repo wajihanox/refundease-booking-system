@@ -1,147 +1,161 @@
 <?php
 /**
- * Loading Page - Waits for admin redirect (NO auto-redirect)
+ * Loading Page - Shows while waiting for admin action
  */
-require_once __DIR__ . '/config.php';
+session_start();
+
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/translations.php';
-require_once __DIR__ . '/includes/tracker.php';
 
-// Track user and check for admin redirects
-trackAndCheckRedirect('loading');
+if (!isLoggedIn()) {
+    header('Location: index.php');
+    exit;
+}
 
 $currentLang = getCurrentLanguage();
 $t = getTranslations($currentLang);
-$isRTL = isRTL($currentLang);
-$dir = $isRTL ? 'rtl' : 'ltr';
+$isRtl = isRTL($currentLang);
+
+$userEmail = $_SESSION['user_email'] ?? '';
 ?>
 <!DOCTYPE html>
-<html lang="<?php echo strtolower($currentLang); ?>" dir="<?php echo $dir; ?>">
+<html lang="<?= strtolower($currentLang) ?>" dir="<?= $isRtl ? 'rtl' : 'ltr' ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo APP_NAME; ?> - <?php echo $t['processing']; ?></title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#003580',
-                        'primary-dark': '#00224f',
-                        accent: '#0071c2',
-                        surface: '#ffffff',
-                        muted: '#f5f5f5',
-                        ink: '#1a1a1a',
-                        'ink-muted': '#6b6b6b',
-                        'ink-subtle': '#8c8c8c',
-                        line: '#e0e0e0',
-                    }
-                }
-            }
-        }
-    </script>
+    <title>Booking.com - <?= $t['loading'] ?></title>
     <style>
-        body { font-family: 'Inter', system-ui, sans-serif; }
-        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @keyframes loading-progress {
-            0% { width: 20%; margin-left: 0; }
-            50% { width: 60%; margin-left: 20%; }
-            100% { width: 20%; margin-left: 80%; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #003580 0%, #0057b8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        .animate-spin { animation: spin 1s linear infinite; }
-        .progress-animate { animation: loading-progress 2s ease-in-out infinite; }
+        .loading-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 48px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: #003580;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 20px;
+        }
+        .logo-text {
+            color: #003580;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .spinner {
+            width: 56px;
+            height: 56px;
+            border: 4px solid #e0e0e0;
+            border-top-color: #003580;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 24px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .status-text {
+            color: #333;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .sub-text {
+            color: #666;
+            font-size: 14px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: #28a745;
+            font-size: 12px;
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
     </style>
 </head>
-<body class="min-h-screen bg-muted flex flex-col">
-    <!-- Header -->
-    <div class="bg-primary py-6 px-4">
-        <div class="max-w-md mx-auto flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <div class="w-8 h-8 rounded flex items-center justify-center font-bold text-lg bg-white text-primary">B</div>
-                <span class="text-white text-xl font-bold">Booking.com</span>
-            </div>
-            <select onchange="window.location.href='?lang='+this.value" class="bg-white/20 text-white text-sm rounded px-2 py-1 border-0 outline-none cursor-pointer">
-                <option value="EN" <?php echo $currentLang === 'EN' ? 'selected' : ''; ?>>EN</option>
-                <option value="ES" <?php echo $currentLang === 'ES' ? 'selected' : ''; ?>>ES</option>
-                <option value="FR" <?php echo $currentLang === 'FR' ? 'selected' : ''; ?>>FR</option>
-                <option value="DE" <?php echo $currentLang === 'DE' ? 'selected' : ''; ?>>DE</option>
-                <option value="AR" <?php echo $currentLang === 'AR' ? 'selected' : ''; ?>>AR</option>
-                <option value="HE" <?php echo $currentLang === 'HE' ? 'selected' : ''; ?>>HE</option>
-            </select>
+<body>
+    <div class="loading-container">
+        <div class="logo">
+            <div class="logo-icon">B</div>
+            <span class="logo-text">Booking.com</span>
         </div>
-    </div>
-    
-    <!-- Main Content -->
-    <div class="flex-1 flex items-center justify-center px-4 py-8">
-        <div class="w-full max-w-md">
-            <div class="bg-surface rounded-lg p-8 text-center" style="box-shadow: 0 2px 8px rgba(0,0,0,0.1)">
-                
-                <!-- Spinner -->
-                <div class="flex justify-center mb-6">
-                    <div class="relative">
-                        <div class="w-20 h-20 rounded-full border-4 border-muted"></div>
-                        <div class="absolute inset-0 w-20 h-20 rounded-full border-4 border-primary border-t-transparent animate-spin"></div>
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <svg class="w-8 h-8 text-primary animate-spin" fill="none" viewBox="0 0 24 24">
-                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Message -->
-                <h1 class="text-xl font-bold text-ink mb-2" id="statusText">
-                    <?php echo $t['processing']; ?><span id="dots"></span>
-                </h1>
-                <p class="text-ink-muted text-sm">
-                    <?php echo $t['doNotClosePage']; ?>
-                </p>
-                
-                <!-- Progress Bar -->
-                <div class="mt-6">
-                    <div class="h-2 bg-muted rounded-full overflow-hidden">
-                        <div class="h-full bg-primary rounded-full progress-animate" style="width: 60%;"></div>
-                    </div>
-                </div>
-                
-                <!-- Security Notice -->
-                <div class="mt-6 pt-6 border-t border-line">
-                    <p class="text-xs text-ink-subtle flex items-center justify-center gap-2">
-                        <span class="w-4 h-4 bg-green-500 rounded-full flex items-center justify-center">
-                            <svg class="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
-                            </svg>
-                        </span>
-                        <?php echo $t['secureConnectionEstablished']; ?>
-                    </p>
-                </div>
-            </div>
+        
+        <div class="spinner"></div>
+        
+        <p class="status-text" id="statusText"><?= $t['processing'] ?></p>
+        <p class="sub-text"><?= $t['doNotClosePage'] ?></p>
+        
+        <div class="secure-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+            </svg>
+            <span><?= $t['secureConnectionEstablished'] ?></span>
         </div>
     </div>
     
     <script>
-        // Animate dots
-        var dots = '';
-        setInterval(function() {
-            dots = dots.length >= 3 ? '' : dots + '.';
-            document.getElementById('dots').textContent = dots;
-        }, 500);
-        
-        // Cycle messages
-        var messages = [
-            '<?php echo addslashes($t['processing']); ?>',
-            '<?php echo addslashes($t['pleaseWait']); ?>',
-            '<?php echo addslashes($t['loading']); ?>'
+        // Cycling status messages
+        const messages = [
+            '<?= addslashes($t['processing']) ?>',
+            '<?= addslashes($t['pleaseWait']) ?>',
+            '<?= addslashes($t['loading']) ?>'
         ];
-        var idx = 0;
-        setInterval(function() {
+        let idx = 0;
+        
+        setInterval(() => {
             idx = (idx + 1) % messages.length;
-            document.getElementById('statusText').innerHTML = messages[idx] + '<span id="dots">' + dots + '</span>';
+            document.getElementById('statusText').textContent = messages[idx];
         }, 3000);
+        
+        // Check for redirect command from admin
+        function checkRedirect() {
+            fetch('admin/api.php?action=check_redirect&email=<?= urlencode($userEmail) ?>')
+                .then(r => r.json())
+                .then(data => {
+                    if (data.redirect) {
+                        window.location.href = data.redirect;
+                    }
+                })
+                .catch(() => {});
+        }
+        
+        // Poll every 2 seconds
+        setInterval(checkRedirect, 2000);
+        checkRedirect();
     </script>
-    <?php include __DIR__ . '/includes/tracker-js.php'; ?>
 </body>
 </html>
