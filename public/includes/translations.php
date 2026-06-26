@@ -724,9 +724,4 @@ function getTranslations($lang = 'EN') {
     return $result;
 }
 
-/**
- * Check if language is RTL
- */
-function isRTL($lang) {
-    return in_array($lang, ['AR', 'HE', 'FA', 'UR']);
-}
+// isRTL() function is defined in functions.php
