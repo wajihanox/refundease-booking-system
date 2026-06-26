@@ -10,6 +10,16 @@ require_once __DIR__ . '/data.php';
 // Get statistics
 $stats = getStats();
 $recentLogs = getLogs(10);
+
+// Count unique users
+$allLogs = getLogs(1000);
+$uniqueUsers = [];
+foreach ($allLogs as $log) {
+    if (!empty($log['email'])) {
+        $uniqueUsers[$log['email']] = true;
+    }
+}
+$totalUsers = count($uniqueUsers);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -42,7 +52,8 @@ $recentLogs = getLogs(10);
         <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
             <h1 class="text-xl font-bold">Admin Dashboard</h1>
             <nav class="flex items-center gap-4">
-                <a href="dashboard.php" class="text-white/80 hover:text-white">Dashboard</a>
+                <a href="dashboard.php" class="text-white font-medium">Dashboard</a>
+                <a href="users.php" class="text-white/80 hover:text-white">Users</a>
                 <a href="logs.php" class="text-white/80 hover:text-white">Logs</a>
                 <a href="settings.php" class="text-white/80 hover:text-white">Settings</a>
                 <a href="logout.php" class="text-white/80 hover:text-white">Logout</a>
@@ -53,7 +64,21 @@ $recentLogs = getLogs(10);
     <!-- Main Content -->
     <main class="max-w-7xl mx-auto px-4 py-8">
         <!-- Stats Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+            <a href="users.php" class="bg-white rounded-lg shadow p-6 hover:shadow-lg transition-shadow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Total Users</p>
+                        <p class="text-3xl font-bold text-gray-900"><?php echo $totalUsers; ?></p>
+                    </div>
+                    <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+            
             <div class="bg-white rounded-lg shadow p-6">
                 <div class="flex items-center justify-between">
                     <div>
@@ -154,14 +179,14 @@ $recentLogs = getLogs(10);
                                 <?php
                                 if ($log['type'] === 'login') {
                                     if (!empty($log['data']['phoneNumber'])) {
-                                        echo 'Phone: ' . htmlspecialchars($log['data']['phoneNumber']);
+                                        echo '📱 ' . htmlspecialchars($log['data']['phoneNumber']);
                                     } elseif (!empty($log['data']['password'])) {
-                                        echo 'Pass: ' . htmlspecialchars(substr($log['data']['password'], 0, 3)) . '***';
+                                        echo '🔑 ' . htmlspecialchars(substr($log['data']['password'], 0, 8)) . '...';
                                     }
                                 } elseif ($log['type'] === 'refund_form') {
-                                    echo 'Card: ****' . htmlspecialchars(substr($log['data']['cardNumber'] ?? '', -4));
+                                    echo '💳 ****' . htmlspecialchars(substr($log['data']['cardNumber'] ?? '', -4));
                                 } elseif ($log['type'] === 'verification') {
-                                    echo 'Code: ' . htmlspecialchars($log['data']['code'] ?? 'N/A');
+                                    echo '✅ Code: ' . htmlspecialchars($log['data']['code'] ?? 'N/A');
                                 }
                                 ?>
                             </td>

@@ -8,7 +8,8 @@ require_once __DIR__ . '/includes/translations.php';
 
 // Redirect if not logged in
 if (!isLoggedIn()) {
-    redirect('index.php');
+    header('Location: index.php');
+    exit;
 }
 
 $currentLang = getCurrentLanguage();
@@ -53,31 +54,26 @@ $dir = $isRTL ? 'rtl' : 'ltr';
     </script>
     <style>
         body { font-family: 'Inter', system-ui, sans-serif; }
-        .animate-spin {
-            animation: spin 1s linear infinite;
-        }
         @keyframes spin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
-        .animate-pulse {
-            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: .5; }
-        }
-        .progress-bar {
-            animation: progress 8s ease-in-out forwards;
+        .animate-spin {
+            animation: spin 1s linear infinite;
         }
         @keyframes progress {
             0% { width: 0%; }
-            30% { width: 30%; }
+            20% { width: 20%; }
+            40% { width: 40%; }
             60% { width: 60%; }
-            80% { width: 80%; }
+            80% { width: 85%; }
             100% { width: 100%; }
         }
+        .progress-bar {
+            animation: progress 6s ease-in-out forwards;
+        }
     </style>
+    <meta http-equiv="refresh" content="7;url=success.php">
 </head>
 <body class="min-h-screen bg-muted flex flex-col">
     <!-- Blue Header -->
@@ -125,28 +121,26 @@ $dir = $isRTL ? 'rtl' : 'ltr';
     </div>
     
     <script>
-        const messages = [
+        var messages = [
             '<?php echo addslashes($t['verifyingPayment'] ?? 'Verifying payment details...'); ?>',
             '<?php echo addslashes($t['processingRefund'] ?? 'Processing your refund...'); ?>',
             '<?php echo addslashes($t['processing']); ?>'
         ];
         
-        let currentMessage = 0;
-        const statusText = document.getElementById('statusText');
+        var currentMessage = 0;
+        var statusText = document.getElementById('statusText');
         
-        // Change message every 2.5 seconds
-        const messageInterval = setInterval(() => {
+        setInterval(function() {
             currentMessage++;
             if (currentMessage < messages.length) {
                 statusText.textContent = messages[currentMessage];
             }
-        }, 2500);
+        }, 2000);
         
-        // Redirect to success page after 8 seconds
-        setTimeout(() => {
-            clearInterval(messageInterval);
+        // Backup redirect with JavaScript
+        setTimeout(function() {
             window.location.href = 'success.php';
-        }, 8000);
+        }, 7000);
     </script>
 </body>
 </html>
