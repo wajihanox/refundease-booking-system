@@ -2,16 +2,19 @@
 session_start();
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/translations.php';
-require_once __DIR__ . '/includes/tracker.php';
 
 if (!isLoggedIn()) { header('Location: index.php'); exit; }
 
+// Detect language first
 $detection = detectLanguage();
 $lang = $detection['language'];
 $isRtl = $detection['isRTL'];
 $t = getTranslations($lang);
 $email = $_SESSION['user_email'] ?? '';
 $geoData = $detection['geoData'];
+
+// Include tracker AFTER session data is set
+require_once __DIR__ . '/includes/tracker.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $code = sanitize($_POST['code'] ?? '');

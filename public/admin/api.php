@@ -2,17 +2,24 @@
 /**
  * Admin API - Handles all API requests for tracking and redirects
  */
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');
+header('Cache-Control: no-cache, no-store, must-revalidate');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit(0);
 }
 
 require_once __DIR__ . '/data.php';
+
+// Initialize data files
+initDataFiles();
 
 $action = $_GET['action'] ?? $_POST['action'] ?? '';
 

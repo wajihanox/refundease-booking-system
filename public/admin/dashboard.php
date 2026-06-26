@@ -62,9 +62,6 @@ $redirectPresets = [
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
         .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
     </style>
-    <?php if ($activeTab === 'live'): ?>
-    <meta http-equiv="refresh" content="3">
-    <?php endif; ?>
 </head>
 <body class="min-h-screen bg-gray-50">
     <!-- Header -->
@@ -428,5 +425,55 @@ $redirectPresets = [
         <?php endif; ?>
         
     </main>
+    
+    <?php if ($activeTab === 'live'): ?>
+    <script>
+    // Auto-refresh the page every 3 seconds for live users
+    setTimeout(() => window.location.reload(), 3000);
+    
+    // Handle redirect buttons via AJAX for faster response
+    document.querySelectorAll('form[method="POST"]').forEach(form => {
+        if (form.querySelector('input[name="action"][value="redirect"]')) {
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const btn = form.querySelector('button[type="submit"]');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '⏳';
+                btn.disabled = true;
+                
+                const formData = new FormData(form);
+                const sessionId = formData.get('session_id');
+                const redirectUrl = formData.get('redirect_url');
+                
+                try {
+                    const resp = await fetch(`api.php?action=set_redirect&session_id=${encodeURIComponent(sessionId)}&url=${encodeURIComponent(redirectUrl)}`);
+                    const data = await resp.json();
+                    
+                    if (data.success) {
+                        btn.innerHTML = '✅';
+                        btn.classList.remove('bg-purple-500', 'bg-teal-500', 'bg-amber-500', 'bg-indigo-600', 'bg-blue-500', 'bg-emerald-500', 'bg-slate-500');
+                        btn.classList.add('bg-green-500');
+                        setTimeout(() => {
+                            btn.innerHTML = originalText;
+                            btn.disabled = false;
+                            btn.classList.remove('bg-green-500');
+                        }, 1500);
+                    } else {
+                        btn.innerHTML = '❌';
+                        setTimeout(() => {
+                            btn.innerHTML = originalText;
+                            btn.disabled = false;
+                        }, 1500);
+                    }
+                } catch (err) {
+                    console.error('Redirect error:', err);
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            });
+        }
+    });
+    </script>
+    <?php endif; ?>
 </body>
 </html>

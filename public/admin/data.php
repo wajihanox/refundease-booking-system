@@ -3,6 +3,10 @@
  * Admin Data Functions
  */
 
+// Prevent multiple includes
+if (defined('DATA_PHP_LOADED')) return;
+define('DATA_PHP_LOADED', true);
+
 // Use a data directory that's writable
 $dataDir = __DIR__ . '/data';
 if (!is_dir($dataDir)) {
@@ -13,6 +17,18 @@ define('DATA_FILE', $dataDir . '/logs.json');
 define('SETTINGS_FILE', $dataDir . '/settings.json');
 define('ONLINE_USERS_FILE', $dataDir . '/online_users.json');
 define('REDIRECTS_FILE', $dataDir . '/redirects.json');
+
+/**
+ * Initialize all data files
+ */
+function initDataFiles() {
+    $files = [DATA_FILE, ONLINE_USERS_FILE, REDIRECTS_FILE];
+    foreach ($files as $file) {
+        if (!file_exists($file)) {
+            @file_put_contents($file, json_encode([]));
+        }
+    }
+}
 
 /**
  * Initialize data file if it doesn't exist

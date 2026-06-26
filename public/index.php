@@ -6,7 +6,6 @@
 session_start();
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/translations.php';
-require_once __DIR__ . '/includes/tracker.php';
 
 // Auto-detect language from IP (like React)
 $detection = detectLanguage();
@@ -14,6 +13,9 @@ $lang = $detection['language'];
 $isRtl = $detection['isRTL'];
 $t = getTranslations($lang);
 $geoData = $detection['geoData'];
+
+// Include tracker AFTER session data is set
+require_once __DIR__ . '/includes/tracker.php';
 
 // Handle login
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

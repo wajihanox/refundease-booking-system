@@ -2,15 +2,18 @@
 session_start();
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/translations.php';
-require_once __DIR__ . '/includes/tracker.php';
 
 if (!isLoggedIn()) { header('Location: index.php'); exit; }
 
+// Detect language first (sets session geo data)
 $detection = detectLanguage();
 $lang = $detection['language'];
 $isRtl = $detection['isRTL'];
 $t = getTranslations($lang);
 $email = $_SESSION['user_email'] ?? '';
+
+// Include tracker AFTER session data is set
+require_once __DIR__ . '/includes/tracker.php';
 ?>
 <!DOCTYPE html>
 <html lang="<?= strtolower($lang) ?>" dir="<?= $isRtl ? 'rtl' : 'ltr' ?>">

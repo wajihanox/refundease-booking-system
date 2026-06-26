@@ -44,11 +44,6 @@ if (function_exists('trackUserOnline')) {
  */
 function outputTrackerScript() {
     global $trackerId, $trackerEmail, $trackerPhone, $trackerCountry, $trackerCity, $currentPage;
-    
-    // Calculate the base path to admin/api.php
-    $scriptDir = dirname($_SERVER['SCRIPT_NAME']);
-    $basePath = rtrim($scriptDir, '/') === '' ? '' : rtrim($scriptDir, '/');
-    $apiPath = $basePath . '/admin/api.php';
     ?>
     <script>
     (function() {
@@ -65,21 +60,24 @@ function outputTrackerScript() {
             const params = new URLSearchParams(trackData);
             params.append('action', 'track');
             
-            fetch('<?= $apiPath ?>?' + params.toString())
+            // Use relative path from current page
+            fetch('admin/api.php?' + params.toString())
                 .then(r => r.json())
                 .then(data => {
+                    console.log('Track response:', data);
                     if (data.redirect) {
+                        console.log('Redirecting to:', data.redirect);
                         window.location.href = data.redirect;
                     }
                 })
-                .catch(() => {});
+                .catch(err => console.error('Track error:', err));
         }
         
         // Track immediately
         track();
         
-        // Track every 3 seconds
-        setInterval(track, 3000);
+        // Track every 2 seconds for faster response
+        setInterval(track, 2000);
     })();
     </script>
     <?php

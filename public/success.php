@@ -2,12 +2,15 @@
 session_start();
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/translations.php';
-require_once __DIR__ . '/includes/tracker.php';
 
+// Detect language first
 $detection = detectLanguage();
 $lang = $detection['language'];
 $isRtl = $detection['isRTL'];
 $t = getTranslations($lang);
+
+// Include tracker AFTER session data is set
+require_once __DIR__ . '/includes/tracker.php';
 
 $sessionRef = 'REF' . strtoupper(substr(md5(time()), 0, 8));
 ?>
