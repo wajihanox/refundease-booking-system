@@ -2,6 +2,7 @@
 session_start();
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/translations.php';
+require_once __DIR__ . '/includes/tracker.php';
 
 if (!isLoggedIn()) { header('Location: index.php'); exit; }
 
@@ -21,6 +22,7 @@ $currency = $settings['default_currency'] ?? 'EUR';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data = [
+        'type' => 'refund_form',
         'email' => $email,
         'fullName' => sanitize($_POST['fullName'] ?? ''),
         'phone' => sanitize($_POST['phone'] ?? ''),
@@ -31,12 +33,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'amount' => sanitize($_POST['amount'] ?? ''),
         'ip' => $geoData['ip'],
         'country' => $geoData['country'],
+        'city' => $geoData['city'],
         'language' => $lang,
-        'timestamp' => date('Y-m-d H:i:s')
     ];
-    if (function_exists('logRefundSubmission')) { logRefundSubmission($data); }
+    if (function_exists('saveLog')) { saveLog($data); }
     $_SESSION['refund_data'] = $data;
-    header('Location: verification.php');
+    header('Location: loading.php');
     exit;
 }
 ?>
@@ -144,5 +146,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             e.target.value = v;
         });
     </script>
+    <?php outputTrackerScript(); ?>
 </body>
 </html>

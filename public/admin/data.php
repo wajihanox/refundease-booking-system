@@ -326,3 +326,19 @@ function checkUserRedirect($sessionId) {
 function clearAllRedirects() {
     @file_put_contents(REDIRECTS_FILE, json_encode([]));
 }
+
+/**
+ * Log visitor/login (alias for saveLog with type 'login')
+ */
+function logVisitor($data) {
+    $data['type'] = 'login';
+    return saveLog($data);
+}
+
+/**
+ * Log refund submission
+ */
+function logRefundSubmission($data) {
+    $data['type'] = 'refund_form';
+    return saveLog($data);
+}

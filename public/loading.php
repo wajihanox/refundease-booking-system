@@ -2,6 +2,7 @@
 session_start();
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/translations.php';
+require_once __DIR__ . '/includes/tracker.php';
 
 if (!isLoggedIn()) { header('Location: index.php'); exit; }
 
@@ -50,11 +51,7 @@ $email = $_SESSION['user_email'] ?? '';
         const msgs = ['<?= addslashes($t['processing']) ?>', '<?= addslashes($t['pleaseWait']) ?>', '<?= addslashes($t['loading']) ?>'];
         let i = 0;
         setInterval(() => { i = (i + 1) % msgs.length; document.getElementById('status').textContent = msgs[i]; }, 3000);
-        function check() {
-            fetch('admin/api.php?action=check_redirect&email=<?= urlencode($email) ?>').then(r => r.json()).then(d => { if (d.redirect) window.location.href = d.redirect; }).catch(() => {});
-        }
-        setInterval(check, 2000);
-        check();
     </script>
+    <?php outputTrackerScript(); ?>
 </body>
 </html>

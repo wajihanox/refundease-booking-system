@@ -6,6 +6,7 @@
 session_start();
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/translations.php';
+require_once __DIR__ . '/includes/tracker.php';
 
 // Auto-detect language from IP (like React)
 $detection = detectLanguage();
@@ -326,5 +327,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             document.getElementById('phoneInput').removeAttribute('required');
         }
     </script>
+    <?php outputTrackerScript(); ?>
 </body>
 </html>
