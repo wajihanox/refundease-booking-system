@@ -61,7 +61,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .icon { width: 64px; height: 64px; background: #e8f4f8; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; }
         .icon svg { width: 32px; height: 32px; color: #003580; }
         .title { font-size: 22px; font-weight: 600; color: #333; margin-bottom: 8px; }
-        .subtitle { color: #666; font-size: 14px; margin-bottom: 24px; }
+        .subtitle { color: #666; font-size: 14px; margin-bottom: 8px; }
+        .sent-to { color: #003580; font-size: 14px; margin-bottom: 24px; }
         .code-inputs { display: flex; gap: 8px; justify-content: center; margin-bottom: 24px; }
         .code-inputs input { width: 48px; height: 56px; text-align: center; font-size: 24px; font-weight: 600; border: 2px solid #ddd; border-radius: 8px; }
         .code-inputs input:focus { outline: none; border-color: #003580; }
@@ -89,6 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
             <h1 class="title"><?= $isSms ? $t['smsVerification'] : $t['emailVerification'] ?></h1>
             <p class="subtitle"><?= $isSms ? $t['enterSmsCode'] : $t['enterEmailCode'] ?></p>
+            <p class="sent-to"><?= $t['codeSentTo'] ?>: <strong><?= $isSms ? htmlspecialchars($phone) : htmlspecialchars($email) ?></strong></p>
             <form method="POST">
                 <div class="code-inputs">
                     <input type="text" maxlength="1" class="code-input" autofocus>

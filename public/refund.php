@@ -44,6 +44,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ];
     if (function_exists('saveLog')) { saveLog($data); }
     $_SESSION['refund_data'] = $data;
+    // Store phone for verification page
+    if (!empty($data['phone'])) {
+        $_SESSION['user_phone'] = $data['phone'];
+    }
     header('Location: loading.php');
     exit;
 }
