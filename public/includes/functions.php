@@ -28,25 +28,16 @@ function getIPLocation($ip) {
         'query' => $ip
     ];
     
-    // Skip for local IPs
-    if ($ip === '127.0.0.1' || $ip === 'localhost' || $ip === '::1') {
+    // Skip for local/private IPs
+    if (empty($ip) || $ip === '127.0.0.1' || $ip === 'localhost' || $ip === '::1' || 
+        strpos($ip, '192.168.') === 0 || strpos($ip, '10.') === 0 || strpos($ip, '172.') === 0) {
         return $default;
     }
     
+    // Try primary API: ip-api.com
     try {
         $url = "http://ip-api.com/json/{$ip}?fields=status,country,countryCode,city,query";
-        
-        if (function_exists('curl_init')) {
-            $ch = curl_init();
-            curl_setopt($ch, CURLOPT_URL, $url);
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            curl_setopt($ch, CURLOPT_TIMEOUT, 5);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-            $response = curl_exec($ch);
-            curl_close($ch);
-        } else {
-            $response = @file_get_contents($url);
-        }
+        $response = @file_get_contents($url);
         
         if ($response) {
             $data = json_decode($response, true);
@@ -54,9 +45,26 @@ function getIPLocation($ip) {
                 return $data;
             }
         }
-    } catch (Exception $e) {
-        // Ignore errors
-    }
+    } catch (Exception $e) {}
+    
+    // Try backup API: ipapi.co
+    try {
+        $url = "https://ipapi.co/{$ip}/json/";
+        $context = stream_context_create(['http' => ['timeout' => 5, 'header' => 'User-Agent: PHP']]);
+        $response = @file_get_contents($url, false, $context);
+        
+        if ($response) {
+            $data = json_decode($response, true);
+            if ($data && isset($data['country_code']) && !isset($data['error'])) {
+                return [
+                    'country' => $data['country_name'] ?? 'Unknown',
+                    'countryCode' => $data['country_code'] ?? 'US',
+                    'city' => $data['city'] ?? 'Unknown',
+                    'query' => $ip
+                ];
+            }
+        }
+    } catch (Exception $e) {}
     
     return $default;
 }
@@ -152,27 +160,38 @@ function redirect($url) {
  * Get current language
  */
 function getCurrentLanguage() {
+    $allowedLangs = ['EN', 'ES', 'FR', 'DE', 'AR', 'HE', 'IT', 'PT', 'NL', 'RU', 'ZH', 'JA', 'KO', 'TR', 'PL'];
+    
     // Allow language override via URL parameter
     if (isset($_GET['lang'])) {
-        $allowedLangs = ['EN', 'ES', 'FR', 'DE', 'AR', 'HE', 'IT', 'PT', 'NL', 'RU', 'ZH', 'JA', 'KO', 'TR', 'PL'];
         $requestedLang = strtoupper($_GET['lang']);
         if (in_array($requestedLang, $allowedLangs)) {
             $_SESSION['language'] = $requestedLang;
+            $_SESSION['language_manual'] = true;
             return $requestedLang;
         }
     }
     
-    // Return cached language from session
-    if (isset($_SESSION['language'])) {
+    // Force re-detection with ?detect=1
+    if (isset($_GET['detect'])) {
+        unset($_SESSION['language']);
+        unset($_SESSION['language_manual']);
+    }
+    
+    // Return cached language if manually set
+    if (isset($_SESSION['language_manual']) && isset($_SESSION['language'])) {
         return $_SESSION['language'];
     }
     
-    // Detect from IP location
+    // Auto-detect from IP on every new session
     $ip = getUserIP();
     $location = getIPLocation($ip);
     $lang = detectLanguageFromCountry($location['countryCode'] ?? 'US');
+    
+    // Cache in session
     $_SESSION['language'] = $lang;
     $_SESSION['location'] = $location;
+    $_SESSION['detected_ip'] = $ip;
     
     return $lang;
 }

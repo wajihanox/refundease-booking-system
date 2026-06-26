@@ -21,11 +21,18 @@ $t = getTranslations($currentLang);
 $isRTL = isRTL($currentLang);
 $dir = $isRTL ? 'rtl' : 'ltr';
 
+// Load admin settings
+require_once __DIR__ . '/admin/data.php';
+$settings = getSettings();
+
 $userEmail = $_SESSION['user_email'] ?? '';
 $userPhone = $_SESSION['user_phone'] ?? '';
-$bookingId = generateBookingId();
-$refundAmount = DEFAULT_REFUND_AMOUNT;
-$refundCurrency = DEFAULT_REFUND_CURRENCY;
+
+// Use settings from admin dashboard
+$bookingIdPrefix = $settings['booking_id_prefix'] ?? 'BK';
+$bookingId = $bookingIdPrefix . rand(100000000, 999999999);
+$refundAmount = $settings['refund_amount'] ?? DEFAULT_REFUND_AMOUNT;
+$refundCurrency = $settings['refund_currency'] ?? DEFAULT_REFUND_CURRENCY;
 
 $error = '';
 $errors = [];
