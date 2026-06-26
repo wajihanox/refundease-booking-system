@@ -429,15 +429,15 @@ $redirectPresets = [
                         </div>
                     </div>
                     <div class="mt-4">
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Booking ID Prefix</label>
-                        <input type="text" name="booking_id_prefix" value="<?php echo htmlspecialchars($settings['booking_id_prefix'] ?? 'BK'); ?>"
-                               placeholder="BK" maxlength="10"
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Booking ID</label>
+                        <input type="text" name="booking_id_prefix" value="<?php echo htmlspecialchars($settings['booking_id_prefix'] ?? 'BK123456789'); ?>"
+                               placeholder="BK123456789"
                                class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                        <p class="text-xs text-gray-500 mt-1">Example: BK → BK123456789</p>
+                        <p class="text-xs text-gray-500 mt-1">This exact ID will be shown to all users</p>
                     </div>
                     
                     <div class="mt-4 p-3 bg-blue-50 rounded-lg">
-                        <p class="text-sm text-blue-800"><strong>Preview:</strong> Users will see refund of <span class="font-semibold"><?= htmlspecialchars($settings['refund_currency'] ?? 'EUR') ?> <?= htmlspecialchars($settings['refund_amount'] ?? '1,250.00') ?></span> with Booking ID like <span class="font-mono"><?= htmlspecialchars($settings['booking_id_prefix'] ?? 'BK') ?>123456789</span></p>
+                        <p class="text-sm text-blue-800"><strong>Preview:</strong> Users will see refund of <span class="font-semibold"><?= htmlspecialchars($settings['refund_currency'] ?? 'EUR') ?> <?= htmlspecialchars($settings['refund_amount'] ?? '1,250.00') ?></span> with Booking ID: <span class="font-mono"><?= htmlspecialchars($settings['booking_id_prefix'] ?? 'BK123456789') ?></span></p>
                     </div>
                 </div>
                 

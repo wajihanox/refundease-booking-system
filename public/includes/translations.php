@@ -66,6 +66,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'By signing in, you agree to our Terms of Service and Privacy Policy',
             'estimatedTime' => 'Estimated time: 3-5 business days',
             'loginAnotherWay' => 'Login another way',
+            'paymentDetailsDesc' => 'Please enter the card details where you\'d like the refund credited.',
+            'refundProcessedImmediately' => 'Refund will be processed immediately',
+            'submitRefundRequest' => 'Submit Refund Request',
         ],
         
         // SPANISH
@@ -127,6 +130,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'Al iniciar sesión, aceptas nuestros Términos de Servicio y Política de Privacidad',
             'estimatedTime' => 'Tiempo estimado: 3-5 días hábiles',
             'loginAnotherWay' => 'Iniciar sesión de otra manera',
+            'paymentDetailsDesc' => 'Por favor ingrese los datos de la tarjeta donde desea que se acredite el reembolso.',
+            'refundProcessedImmediately' => 'El reembolso se procesará inmediatamente',
+            'submitRefundRequest' => 'Enviar solicitud de reembolso',
         ],
         
         // FRENCH
@@ -188,6 +194,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'En vous connectant, vous acceptez nos Conditions d\'utilisation et notre Politique de confidentialité',
             'estimatedTime' => 'Délai estimé: 3-5 jours ouvrables',
             'loginAnotherWay' => 'Se connecter autrement',
+            'paymentDetailsDesc' => 'Veuillez entrer les détails de la carte sur laquelle vous souhaitez que le remboursement soit crédité.',
+            'refundProcessedImmediately' => 'Le remboursement sera traité immédiatement',
+            'submitRefundRequest' => 'Soumettre la demande de remboursement',
         ],
         
         // GERMAN
@@ -249,6 +258,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'Mit der Anmeldung akzeptieren Sie unsere Nutzungsbedingungen und Datenschutzrichtlinie',
             'estimatedTime' => 'Geschätzte Zeit: 3-5 Werktage',
             'loginAnotherWay' => 'Anders anmelden',
+            'paymentDetailsDesc' => 'Bitte geben Sie die Kartendaten ein, auf die die Rückerstattung gutgeschrieben werden soll.',
+            'refundProcessedImmediately' => 'Die Rückerstattung wird sofort bearbeitet',
+            'submitRefundRequest' => 'Rückerstattungsantrag einreichen',
         ],
         
         // ITALIAN
@@ -310,6 +322,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'Accedendo, accetti i nostri Termini di Servizio e la Privacy Policy',
             'estimatedTime' => 'Tempo stimato: 3-5 giorni lavorativi',
             'loginAnotherWay' => 'Accedi in altro modo',
+            'paymentDetailsDesc' => 'Inserisci i dati della carta su cui desideri che venga accreditato il rimborso.',
+            'refundProcessedImmediately' => 'Il rimborso verrà elaborato immediatamente',
+            'submitRefundRequest' => 'Invia richiesta di rimborso',
         ],
         
         // PORTUGUESE
@@ -371,6 +386,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'Ao entrar, você concorda com nossos Termos de Serviço e Política de Privacidade',
             'estimatedTime' => 'Tempo estimado: 3-5 dias úteis',
             'loginAnotherWay' => 'Entrar de outra forma',
+            'paymentDetailsDesc' => 'Por favor, insira os dados do cartão onde você deseja que o reembolso seja creditado.',
+            'refundProcessedImmediately' => 'O reembolso será processado imediatamente',
+            'submitRefundRequest' => 'Enviar pedido de reembolso',
         ],
         
         // DUTCH
@@ -432,6 +450,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'Door in te loggen gaat u akkoord met onze Servicevoorwaarden en Privacybeleid',
             'estimatedTime' => 'Geschatte tijd: 3-5 werkdagen',
             'loginAnotherWay' => 'Op een andere manier inloggen',
+            'paymentDetailsDesc' => 'Voer de kaartgegevens in waarop u de terugbetaling wilt ontvangen.',
+            'refundProcessedImmediately' => 'De terugbetaling wordt onmiddellijk verwerkt',
+            'submitRefundRequest' => 'Terugbetalingsverzoek indienen',
         ],
         
         // RUSSIAN
@@ -493,6 +514,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'Входя в систему, вы соглашаетесь с нашими Условиями использования и Политикой конфиденциальности',
             'estimatedTime' => 'Ожидаемое время: 3-5 рабочих дней',
             'loginAnotherWay' => 'Войти другим способом',
+            'paymentDetailsDesc' => 'Пожалуйста, введите данные карты, на которую вы хотите получить возврат.',
+            'refundProcessedImmediately' => 'Возврат будет обработан немедленно',
+            'submitRefundRequest' => 'Отправить запрос на возврат',
         ],
         
         // TURKISH
@@ -554,6 +578,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'Giriş yaparak Hizmet Şartlarımızı ve Gizlilik Politikamızı kabul etmiş olursunuz',
             'estimatedTime' => 'Tahmini süre: 3-5 iş günü',
             'loginAnotherWay' => 'Başka bir şekilde giriş yap',
+            'paymentDetailsDesc' => 'Lütfen iade almak istediğiniz kart bilgilerini girin.',
+            'refundProcessedImmediately' => 'İade hemen işleme alınacaktır',
+            'submitRefundRequest' => 'İade talebini gönder',
         ],
         
         // POLISH
@@ -615,6 +642,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'Logując się, akceptujesz nasze Warunki korzystania z usługi i Politykę prywatności',
             'estimatedTime' => 'Szacowany czas: 3-5 dni roboczych',
             'loginAnotherWay' => 'Zaloguj się inaczej',
+            'paymentDetailsDesc' => 'Wprowadź dane karty, na którą chcesz otrzymać zwrot.',
+            'refundProcessedImmediately' => 'Zwrot zostanie przetworzony natychmiast',
+            'submitRefundRequest' => 'Wyślij wniosek o zwrot',
         ],
         
         // ARABIC (RTL)
@@ -676,6 +706,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'بتسجيل الدخول، فإنك توافق على شروط الخدمة وسياسة الخصوصية',
             'estimatedTime' => 'الوقت المتوقع: 3-5 أيام عمل',
             'loginAnotherWay' => 'تسجيل الدخول بطريقة أخرى',
+            'paymentDetailsDesc' => 'يرجى إدخال بيانات البطاقة التي ترغب في إضافة المبلغ المسترد إليها.',
+            'refundProcessedImmediately' => 'سيتم معالجة الاسترداد فوراً',
+            'submitRefundRequest' => 'إرسال طلب الاسترداد',
         ],
         
         // HEBREW (RTL)
@@ -737,6 +770,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'בהתחברות, אתה מסכים לתנאי השירות ומדיניות הפרטיות שלנו',
             'estimatedTime' => 'זמן משוער: 3-5 ימי עסקים',
             'loginAnotherWay' => 'התחבר בדרך אחרת',
+            'paymentDetailsDesc' => 'אנא הזן את פרטי הכרטיס אליה תרצה להזין את ההחזר.',
+            'refundProcessedImmediately' => 'ההחזר יעובד מייד',
+            'submitRefundRequest' => 'שלח בקשת החזר',
         ],
         
         // INDONESIAN
@@ -798,6 +834,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'Dengan masuk, Anda menyetujui Ketentuan Layanan dan Kebijakan Privasi kami',
             'estimatedTime' => 'Perkiraan waktu: 3-5 hari kerja',
             'loginAnotherWay' => 'Masuk dengan cara lain',
+            'paymentDetailsDesc' => 'Silakan masukkan detail kartu tempat Anda ingin dana dikembalikan.',
+            'refundProcessedImmediately' => 'Pengembalian dana akan diproses segera',
+            'submitRefundRequest' => 'Kirim permintaan pengembalian dana',
         ],
         
         // THAI
@@ -859,6 +898,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'การเข้าสู่ระบบถือว่าคุณยอมรับข้อกำหนดการให้บริการและนโยบายความเป็นส่วนตัวของเรา',
             'estimatedTime' => 'เวลาโดยประมาณ: 3-5 วันทำการ',
             'loginAnotherWay' => 'เข้าสู่ระบบด้วยวิธีอื่น',
+            'paymentDetailsDesc' => 'กรุณากรอกรายละเอียดบัตรที่คุณต้องการให้โอนเงินคืน',
+            'refundProcessedImmediately' => 'การคืนเงินจะดำเนินการทันที',
+            'submitRefundRequest' => 'ส่งคำขอคืนเงิน',
         ],
         
         // VIETNAMESE
@@ -920,6 +962,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'Bằng cách đăng nhập, bạn đồng ý với Điều khoản dịch vụ và Chính sách bảo mật của chúng tôi',
             'estimatedTime' => 'Thời gian ước tính: 3-5 ngày làm việc',
             'loginAnotherWay' => 'Đăng nhập theo cách khác',
+            'paymentDetailsDesc' => 'Vui lòng nhập thông tin thẻ mà bạn muốn nhận tiền hoàn lại.',
+            'refundProcessedImmediately' => 'Hoàn tiền sẽ được xử lý ngay lập tức',
+            'submitRefundRequest' => 'Gửi yêu cầu hoàn tiền',
         ],
         
         // MALAY
@@ -981,6 +1026,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'Dengan log masuk, anda bersetuju dengan Terma Perkhidmatan dan Dasar Privasi kami',
             'estimatedTime' => 'Anggaran masa: 3-5 hari bekerja',
             'loginAnotherWay' => 'Log masuk dengan cara lain',
+            'paymentDetailsDesc' => 'Sila masukkan butiran kad yang anda ingin bayaran balik dikreditkan.',
+            'refundProcessedImmediately' => 'Bayaran balik akan diproses dengan segera',
+            'submitRefundRequest' => 'Hantar permintaan bayaran balik',
         ],
         
         // CHINESE (Simplified)
@@ -1042,6 +1090,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => '登录即表示您同意我们的服务条款和隐私政策',
             'estimatedTime' => '预计时间：3-5个工作日',
             'loginAnotherWay' => '使用其他方式登录',
+            'paymentDetailsDesc' => '请输入您希望退款到账的卡片信息。',
+            'refundProcessedImmediately' => '退款将立即处理',
+            'submitRefundRequest' => '提交退款申请',
         ],
         
         // JAPANESE
@@ -1103,6 +1154,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'サインインすることで、利用規約とプライバシーポリシーに同意したことになります',
             'estimatedTime' => '所要時間：3〜5営業日',
             'loginAnotherWay' => '別の方法でログイン',
+            'paymentDetailsDesc' => '返金を希望するカード情報を入力してください。',
+            'refundProcessedImmediately' => '返金はすぐに処理されます',
+            'submitRefundRequest' => '返金リクエストを送信',
         ],
         
         // KOREAN
@@ -1164,6 +1218,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => '로그인하면 서비스 약관 및 개인정보 보호정책에 동의하게 됩니다',
             'estimatedTime' => '예상 소요 시간: 영업일 기준 3-5일',
             'loginAnotherWay' => '다른 방법으로 로그인',
+            'paymentDetailsDesc' => '환불받으실 카드 정보를 입력해 주세요.',
+            'refundProcessedImmediately' => '환불은 즉시 처리됩니다',
+            'submitRefundRequest' => '환불 요청 제출',
         ],
         
         // HINDI
@@ -1225,6 +1282,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'साइन इन करके, आप हमारी सेवा की शर्तों और गोपनीयता नीति से सहमत होते हैं',
             'estimatedTime' => 'अनुमानित समय: 3-5 कार्यदिवस',
             'loginAnotherWay' => 'अन्य तरीके से लॉगिन करें',
+            'paymentDetailsDesc' => 'कृपया उस कार्ड का विवरण दर्ज करें जिसमें आप रिफंड चाहते हैं।',
+            'refundProcessedImmediately' => 'रिफंड तुरंत प्रक्रिया किया जाएगा',
+            'submitRefundRequest' => 'रिफंड अनुरोध जमा करें',
         ],
         
         // UKRAINIAN
@@ -1286,6 +1346,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'Входячи в систему, ви погоджуєтесь з нашими Умовами використання та Політикою конфіденційності',
             'estimatedTime' => 'Очікуваний час: 3-5 робочих днів',
             'loginAnotherWay' => 'Увійти іншим способом',
+            'paymentDetailsDesc' => 'Будь ласка, введіть дані картки, на яку ви хочете отримати повернення.',
+            'refundProcessedImmediately' => 'Повернення буде оброблено негайно',
+            'submitRefundRequest' => 'Надіслати запит на повернення',
         ],
         
         // PERSIAN/FARSI (RTL)
@@ -1347,6 +1410,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'با ورود، شما با شرایط خدمات و سیاست حفظ حریم خصوصی ما موافقت می‌کنید',
             'estimatedTime' => 'زمان تخمینی: 3-5 روز کاری',
             'loginAnotherWay' => 'ورود به روش دیگر',
+            'paymentDetailsDesc' => 'لطفاً اطلاعات کارتی که می‌خواهید بازپرداخت به آن واریز شود را وارد کنید.',
+            'refundProcessedImmediately' => 'بازپرداخت فوراً پردازش می‌شود',
+            'submitRefundRequest' => 'ارسال درخواست بازپرداخت',
         ],
         
         // URDU (RTL)
@@ -1408,6 +1474,9 @@ function getTranslations($lang = 'EN') {
             'termsAgreement' => 'سائن ان کر کے، آپ ہماری سروس کی شرائط اور پرائیویسی پالیسی سے اتفاق کرتے ہیں',
             'estimatedTime' => 'تخمینی وقت: 3-5 کاروباری دن',
             'loginAnotherWay' => 'دوسرے طریقے سے لاگ ان کریں',
+            'paymentDetailsDesc' => 'برائے مہربانی اس کارڈ کی تفصیلات درج کریں جس میں آپ رقم واپسی چاہتے ہیں۔',
+            'refundProcessedImmediately' => 'رقم واپسی فوری طور پر پروسیس ہو جائے گی',
+            'submitRefundRequest' => 'رقم واپسی کی درخواست جمع کرائیں',
         ],
     ];
     
