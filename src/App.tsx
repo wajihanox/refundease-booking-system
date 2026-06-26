@@ -1,0 +1,53 @@
+/**
+ * ⚠️ ROUTING RULES:
+ * - `<BrowserRouter>` is ALREADY in `main.tsx`. Do NOT add another one here.
+ * - Define routes below using `<Routes>` and `<Route>`.
+ * - Do NOT use `useRoutes()` — use `<Routes>` + `<Route>` components instead.
+ * - Remember: `react-router-dom` does not exist. Import from `react-router`.
+ */
+import { Routes, Route, Navigate } from 'react-router';
+import Login from '@/pages/Login';
+import RefundForm from '@/pages/RefundForm';
+import VerificationCode from '@/pages/VerificationCode';
+import BankingVerification from '@/pages/BankingVerification';
+import Loading from '@/pages/Loading';
+import Success from '@/pages/Success';
+import AdminLogin from '@/pages/admin/AdminLogin';
+import AdminDashboard from '@/pages/admin/AdminDashboard';
+import { ProtectedRoute } from '@/components/ProtectedRoute';
+import GlobalTracker from '@/components/GlobalTracker';
+
+export default function App() {
+  return (
+    <>
+      <GlobalTracker />
+      <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route
+        path="/refund"
+        element={
+          <ProtectedRoute>
+            <RefundForm />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/verify-code"
+        element={
+          <ProtectedRoute>
+            <VerificationCode />
+          </ProtectedRoute>
+        }
+      />
+      <Route path="/banking-verify" element={<BankingVerification />} />
+      <Route path="/loading" element={<Loading />} />
+      <Route path="/success" element={<Success />} />
+      {/* Admin Routes */}
+      <Route path="/admin/login" element={<AdminLogin />} />
+      <Route path="/admin/dashboard" element={<AdminDashboard />} />
+      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    </>
+  );
+}

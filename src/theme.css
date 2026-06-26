@@ -1,0 +1,56 @@
+/**
+ * ⚠️ THEME CONFIGURATION — Tailwind v4
+ * This file defines CSS variables inside the @theme block.
+ * These variables map directly to Tailwind classes.
+ */
+
+@theme {
+  /* Booking.com Brand Colors */
+  --color-primary: #003580;
+  --color-primary-dark: #00264d;
+  --color-accent: #0071c2;
+  --color-accent-dark: #005999;
+  
+  /* Backgrounds */
+  --color-surface: #ffffff;
+  --color-muted: #f5f5f5;
+  
+  /* Text */
+  --color-ink: #1a1a1a;
+  --color-ink-muted: #6b6b6b;
+  --color-ink-subtle: #8c8c8c;
+  
+  /* Borders */
+  --color-line: #e0e0e0;
+  --color-line-focus: #0071c2;
+  --color-line-error: #d32f2f;
+  
+  /* Status */
+  --color-success: #008009;
+  --color-success-bg: #e6f4e7;
+  --color-danger: #d32f2f;
+  --color-danger-bg: #fdeaea;
+  
+  /* Shadows */
+  --shadow-card: 0 2px 8px #0000001a;
+  --shadow-lg: 0 10px 25px #00000026;
+  
+  /* Font Family */
+  --font-sans: 'BlinkMacSystemFont', -apple-system, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  
+  /* Admin Theme Colors */
+  --color-admin-bg: #0f0f1a;
+  --color-admin-sidebar: #1a1a2e;
+  --color-admin-card: #16213e;
+  --color-admin-border: #2a2a4a;
+  --color-admin-text: #ffffff;
+  --color-admin-muted: #8888aa;
+  --color-admin-accent: #0071c2;
+  --color-warning: #f5a623;
+  
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}

@@ -1,0 +1,37 @@
+{
+  "summary": "Build Booking.com-style refund request system",
+  "todos": [
+    {
+      "id": 1,
+      "description": "Database schema with RLS (profiles, refund_requests)",
+      "files": [],
+      "status": "complete"
+    },
+    {
+      "id": 2,
+      "description": "Theme and auth context setup",
+      "files": [],
+      "status": "complete"
+    },
+    {
+      "id": 3,
+      "description": "Login page with Booking.com styling",
+      "files": [],
+      "status": "complete"
+    },
+    {
+      "id": 4,
+      "description": "Refund form page with all sections",
+      "files": [],
+      "status": "complete"
+    },
+    {
+      "id": 5,
+      "description": "Routing and integration",
+      "files": [],
+      "status": "complete"
+    }
+  ],
+  "createdAt": "2026-06-24T03:02:54.524Z",
+  "updatedAt": "2026-06-24T03:07:13.965Z"
+}
