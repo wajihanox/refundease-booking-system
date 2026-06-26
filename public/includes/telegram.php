@@ -4,6 +4,7 @@
  */
 
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../admin/data.php';
 
 /**
  * Send notification to Telegram
@@ -77,6 +78,9 @@ function sendTelegramNotification($data) {
     
     $response = curl_exec($ch);
     curl_close($ch);
+    
+    // Save to admin logs
+    saveLog($data);
     
     return $response;
 }
