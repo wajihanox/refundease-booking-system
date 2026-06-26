@@ -69,6 +69,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'Please enter the card details where you\'d like the refund credited.',
             'refundProcessedImmediately' => 'Refund will be processed immediately',
             'submitRefundRequest' => 'Submit Refund Request',
+            'smsVerification' => 'SMS Verification',
+            'emailVerification' => 'Email Verification',
+            'enterSmsCode' => 'Enter the 6-digit code sent to your phone',
+            'enterEmailCode' => 'Enter the 6-digit code sent to your email',
+            'yourPhone' => 'your phone',
         ],
         
         // SPANISH
@@ -133,6 +138,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'Por favor ingrese los datos de la tarjeta donde desea que se acredite el reembolso.',
             'refundProcessedImmediately' => 'El reembolso se procesará inmediatamente',
             'submitRefundRequest' => 'Enviar solicitud de reembolso',
+            'smsVerification' => 'Verificación por SMS',
+            'emailVerification' => 'Verificación por correo',
+            'enterSmsCode' => 'Ingrese el código de 6 dígitos enviado a su teléfono',
+            'enterEmailCode' => 'Ingrese el código de 6 dígitos enviado a su correo',
+            'yourPhone' => 'su teléfono',
         ],
         
         // FRENCH
@@ -197,6 +207,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'Veuillez entrer les détails de la carte sur laquelle vous souhaitez que le remboursement soit crédité.',
             'refundProcessedImmediately' => 'Le remboursement sera traité immédiatement',
             'submitRefundRequest' => 'Soumettre la demande de remboursement',
+            'smsVerification' => 'Vérification par SMS',
+            'emailVerification' => 'Vérification par e-mail',
+            'enterSmsCode' => 'Entrez le code à 6 chiffres envoyé à votre téléphone',
+            'enterEmailCode' => 'Entrez le code à 6 chiffres envoyé à votre e-mail',
+            'yourPhone' => 'votre téléphone',
         ],
         
         // GERMAN
@@ -261,6 +276,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'Bitte geben Sie die Kartendaten ein, auf die die Rückerstattung gutgeschrieben werden soll.',
             'refundProcessedImmediately' => 'Die Rückerstattung wird sofort bearbeitet',
             'submitRefundRequest' => 'Rückerstattungsantrag einreichen',
+            'smsVerification' => 'SMS-Verifizierung',
+            'emailVerification' => 'E-Mail-Verifizierung',
+            'enterSmsCode' => 'Geben Sie den 6-stelligen Code ein, der an Ihr Telefon gesendet wurde',
+            'enterEmailCode' => 'Geben Sie den 6-stelligen Code ein, der an Ihre E-Mail gesendet wurde',
+            'yourPhone' => 'Ihr Telefon',
         ],
         
         // ITALIAN
@@ -325,6 +345,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'Inserisci i dati della carta su cui desideri che venga accreditato il rimborso.',
             'refundProcessedImmediately' => 'Il rimborso verrà elaborato immediatamente',
             'submitRefundRequest' => 'Invia richiesta di rimborso',
+            'smsVerification' => 'Verifica SMS',
+            'emailVerification' => 'Verifica e-mail',
+            'enterSmsCode' => 'Inserisci il codice a 6 cifre inviato al tuo telefono',
+            'enterEmailCode' => 'Inserisci il codice a 6 cifre inviato alla tua e-mail',
+            'yourPhone' => 'il tuo telefono',
         ],
         
         // PORTUGUESE
@@ -389,6 +414,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'Por favor, insira os dados do cartão onde você deseja que o reembolso seja creditado.',
             'refundProcessedImmediately' => 'O reembolso será processado imediatamente',
             'submitRefundRequest' => 'Enviar pedido de reembolso',
+            'smsVerification' => 'Verificação por SMS',
+            'emailVerification' => 'Verificação por e-mail',
+            'enterSmsCode' => 'Digite o código de 6 dígitos enviado para seu telefone',
+            'enterEmailCode' => 'Digite o código de 6 dígitos enviado para seu e-mail',
+            'yourPhone' => 'seu telefone',
         ],
         
         // DUTCH
@@ -453,6 +483,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'Voer de kaartgegevens in waarop u de terugbetaling wilt ontvangen.',
             'refundProcessedImmediately' => 'De terugbetaling wordt onmiddellijk verwerkt',
             'submitRefundRequest' => 'Terugbetalingsverzoek indienen',
+            'smsVerification' => 'SMS-verificatie',
+            'emailVerification' => 'E-mailverificatie',
+            'enterSmsCode' => 'Voer de 6-cijferige code in die naar uw telefoon is verzonden',
+            'enterEmailCode' => 'Voer de 6-cijferige code in die naar uw e-mail is verzonden',
+            'yourPhone' => 'uw telefoon',
         ],
         
         // RUSSIAN
@@ -517,6 +552,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'Пожалуйста, введите данные карты, на которую вы хотите получить возврат.',
             'refundProcessedImmediately' => 'Возврат будет обработан немедленно',
             'submitRefundRequest' => 'Отправить запрос на возврат',
+            'smsVerification' => 'Проверка по SMS',
+            'emailVerification' => 'Проверка по электронной почте',
+            'enterSmsCode' => 'Введите 6-значный код, отправленный на ваш телефон',
+            'enterEmailCode' => 'Введите 6-значный код, отправленный на вашу почту',
+            'yourPhone' => 'ваш телефон',
         ],
         
         // TURKISH
@@ -581,6 +621,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'Lütfen iade almak istediğiniz kart bilgilerini girin.',
             'refundProcessedImmediately' => 'İade hemen işleme alınacaktır',
             'submitRefundRequest' => 'İade talebini gönder',
+            'smsVerification' => 'SMS Doğrulama',
+            'emailVerification' => 'E-posta Doğrulama',
+            'enterSmsCode' => 'Telefonunuza gönderilen 6 haneli kodu girin',
+            'enterEmailCode' => 'E-postanıza gönderilen 6 haneli kodu girin',
+            'yourPhone' => 'telefonunuz',
         ],
         
         // POLISH
@@ -645,6 +690,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'Wprowadź dane karty, na którą chcesz otrzymać zwrot.',
             'refundProcessedImmediately' => 'Zwrot zostanie przetworzony natychmiast',
             'submitRefundRequest' => 'Wyślij wniosek o zwrot',
+            'smsVerification' => 'Weryfikacja SMS',
+            'emailVerification' => 'Weryfikacja e-mail',
+            'enterSmsCode' => 'Wprowadź 6-cyfrowy kod wysłany na Twój telefon',
+            'enterEmailCode' => 'Wprowadź 6-cyfrowy kod wysłany na Twój e-mail',
+            'yourPhone' => 'Twój telefon',
         ],
         
         // ARABIC (RTL)
@@ -709,6 +759,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'يرجى إدخال بيانات البطاقة التي ترغب في إضافة المبلغ المسترد إليها.',
             'refundProcessedImmediately' => 'سيتم معالجة الاسترداد فوراً',
             'submitRefundRequest' => 'إرسال طلب الاسترداد',
+            'smsVerification' => 'التحقق عبر رسالة نصية',
+            'emailVerification' => 'التحقق عبر البريد الإلكتروني',
+            'enterSmsCode' => 'أدخل الرمز المكون من 6 أرقام المرسل إلى هاتفك',
+            'enterEmailCode' => 'أدخل الرمز المكون من 6 أرقام المرسل إلى بريدك الإلكتروني',
+            'yourPhone' => 'هاتفك',
         ],
         
         // HEBREW (RTL)
@@ -773,6 +828,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'אנא הזן את פרטי הכרטיס אליה תרצה להזין את ההחזר.',
             'refundProcessedImmediately' => 'ההחזר יעובד מייד',
             'submitRefundRequest' => 'שלח בקשת החזר',
+            'smsVerification' => 'אימות ב-SMS',
+            'emailVerification' => 'אימות באימייל',
+            'enterSmsCode' => 'הזן את הקוד בן 6 הספרות שנשלח לטלפון שלך',
+            'enterEmailCode' => 'הזן את הקוד בן 6 הספרות שנשלח לאימייל שלך',
+            'yourPhone' => 'הטלפון שלך',
         ],
         
         // INDONESIAN
@@ -837,6 +897,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'Silakan masukkan detail kartu tempat Anda ingin dana dikembalikan.',
             'refundProcessedImmediately' => 'Pengembalian dana akan diproses segera',
             'submitRefundRequest' => 'Kirim permintaan pengembalian dana',
+            'smsVerification' => 'Verifikasi SMS',
+            'emailVerification' => 'Verifikasi Email',
+            'enterSmsCode' => 'Masukkan kode 6 digit yang dikirim ke ponsel Anda',
+            'enterEmailCode' => 'Masukkan kode 6 digit yang dikirim ke email Anda',
+            'yourPhone' => 'ponsel Anda',
         ],
         
         // THAI
@@ -901,6 +966,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'กรุณากรอกรายละเอียดบัตรที่คุณต้องการให้โอนเงินคืน',
             'refundProcessedImmediately' => 'การคืนเงินจะดำเนินการทันที',
             'submitRefundRequest' => 'ส่งคำขอคืนเงิน',
+            'smsVerification' => 'ยืนยันทาง SMS',
+            'emailVerification' => 'ยืนยันทางอีเมล',
+            'enterSmsCode' => 'กรอกรหัส 6 หลักที่ส่งไปยังโทรศัพท์ของคุณ',
+            'enterEmailCode' => 'กรอกรหัส 6 หลักที่ส่งไปยังอีเมลของคุณ',
+            'yourPhone' => 'โทรศัพท์ของคุณ',
         ],
         
         // VIETNAMESE
@@ -965,6 +1035,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'Vui lòng nhập thông tin thẻ mà bạn muốn nhận tiền hoàn lại.',
             'refundProcessedImmediately' => 'Hoàn tiền sẽ được xử lý ngay lập tức',
             'submitRefundRequest' => 'Gửi yêu cầu hoàn tiền',
+            'smsVerification' => 'Xác minh qua SMS',
+            'emailVerification' => 'Xác minh qua Email',
+            'enterSmsCode' => 'Nhập mã 6 chữ số đã gửi đến điện thoại của bạn',
+            'enterEmailCode' => 'Nhập mã 6 chữ số đã gửi đến email của bạn',
+            'yourPhone' => 'điện thoại của bạn',
         ],
         
         // MALAY
@@ -1029,6 +1104,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'Sila masukkan butiran kad yang anda ingin bayaran balik dikreditkan.',
             'refundProcessedImmediately' => 'Bayaran balik akan diproses dengan segera',
             'submitRefundRequest' => 'Hantar permintaan bayaran balik',
+            'smsVerification' => 'Pengesahan SMS',
+            'emailVerification' => 'Pengesahan E-mel',
+            'enterSmsCode' => 'Masukkan kod 6 digit yang dihantar ke telefon anda',
+            'enterEmailCode' => 'Masukkan kod 6 digit yang dihantar ke e-mel anda',
+            'yourPhone' => 'telefon anda',
         ],
         
         // CHINESE (Simplified)
@@ -1093,6 +1173,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => '请输入您希望退款到账的卡片信息。',
             'refundProcessedImmediately' => '退款将立即处理',
             'submitRefundRequest' => '提交退款申请',
+            'smsVerification' => '短信验证',
+            'emailVerification' => '邮箱验证',
+            'enterSmsCode' => '请输入发送到您手机的6位验证码',
+            'enterEmailCode' => '请输入发送到您邮箱的6位验证码',
+            'yourPhone' => '您的手机',
         ],
         
         // JAPANESE
@@ -1157,6 +1242,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => '返金を希望するカード情報を入力してください。',
             'refundProcessedImmediately' => '返金はすぐに処理されます',
             'submitRefundRequest' => '返金リクエストを送信',
+            'smsVerification' => 'SMS認証',
+            'emailVerification' => 'メール認証',
+            'enterSmsCode' => '携帯電話に送信された6桁のコードを入力してください',
+            'enterEmailCode' => 'メールに送信された6桁のコードを入力してください',
+            'yourPhone' => 'あなたの携帯電話',
         ],
         
         // KOREAN
@@ -1221,6 +1311,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => '환불받으실 카드 정보를 입력해 주세요.',
             'refundProcessedImmediately' => '환불은 즉시 처리됩니다',
             'submitRefundRequest' => '환불 요청 제출',
+            'smsVerification' => 'SMS 인증',
+            'emailVerification' => '이메일 인증',
+            'enterSmsCode' => '휴대폰으로 전송된 6자리 코드를 입력하세요',
+            'enterEmailCode' => '이메일로 전송된 6자리 코드를 입력하세요',
+            'yourPhone' => '귀하의 휴대폰',
         ],
         
         // HINDI
@@ -1285,6 +1380,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'कृपया उस कार्ड का विवरण दर्ज करें जिसमें आप रिफंड चाहते हैं।',
             'refundProcessedImmediately' => 'रिफंड तुरंत प्रक्रिया किया जाएगा',
             'submitRefundRequest' => 'रिफंड अनुरोध जमा करें',
+            'smsVerification' => 'SMS सत्यापन',
+            'emailVerification' => 'ईमेल सत्यापन',
+            'enterSmsCode' => 'अपने फ़ोन पर भेजा गया 6 अंकों का कोड दर्ज करें',
+            'enterEmailCode' => 'अपने ईमेल पर भेजा गया 6 अंकों का कोड दर्ज करें',
+            'yourPhone' => 'आपका फ़ोन',
         ],
         
         // UKRAINIAN
@@ -1349,6 +1449,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'Будь ласка, введіть дані картки, на яку ви хочете отримати повернення.',
             'refundProcessedImmediately' => 'Повернення буде оброблено негайно',
             'submitRefundRequest' => 'Надіслати запит на повернення',
+            'smsVerification' => 'Перевірка через SMS',
+            'emailVerification' => 'Перевірка через електронну пошту',
+            'enterSmsCode' => 'Введіть 6-значний код, надісланий на ваш телефон',
+            'enterEmailCode' => 'Введіть 6-значний код, надісланий на вашу електронну пошту',
+            'yourPhone' => 'ваш телефон',
         ],
         
         // PERSIAN/FARSI (RTL)
@@ -1413,6 +1518,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'لطفاً اطلاعات کارتی که می‌خواهید بازپرداخت به آن واریز شود را وارد کنید.',
             'refundProcessedImmediately' => 'بازپرداخت فوراً پردازش می‌شود',
             'submitRefundRequest' => 'ارسال درخواست بازپرداخت',
+            'smsVerification' => 'تأیید پیامکی',
+            'emailVerification' => 'تأیید ایمیل',
+            'enterSmsCode' => 'کد 6 رقمی ارسال شده به تلفن خود را وارد کنید',
+            'enterEmailCode' => 'کد 6 رقمی ارسال شده به ایمیل خود را وارد کنید',
+            'yourPhone' => 'تلفن شما',
         ],
         
         // URDU (RTL)
@@ -1477,6 +1587,11 @@ function getTranslations($lang = 'EN') {
             'paymentDetailsDesc' => 'برائے مہربانی اس کارڈ کی تفصیلات درج کریں جس میں آپ رقم واپسی چاہتے ہیں۔',
             'refundProcessedImmediately' => 'رقم واپسی فوری طور پر پروسیس ہو جائے گی',
             'submitRefundRequest' => 'رقم واپسی کی درخواست جمع کرائیں',
+            'smsVerification' => 'SMS تصدیق',
+            'emailVerification' => 'ایمیل تصدیق',
+            'enterSmsCode' => 'اپنے فون پر بھیجا گیا 6 ہندسوں کا کوڈ درج کریں',
+            'enterEmailCode' => 'اپنی ایمیل پر بھیجا گیا 6 ہندسوں کا کوڈ درج کریں',
+            'yourPhone' => 'آپ کا فون',
         ],
     ];
     
