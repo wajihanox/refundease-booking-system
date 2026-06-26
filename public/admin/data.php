@@ -3,15 +3,22 @@
  * Admin Data Functions
  */
 
-define('DATA_FILE', __DIR__ . '/logs.json');
-define('SETTINGS_FILE', __DIR__ . '/settings.json');
+// Use a data directory that's writable
+$dataDir = __DIR__ . '/data';
+if (!is_dir($dataDir)) {
+    @mkdir($dataDir, 0777, true);
+}
+
+define('DATA_FILE', $dataDir . '/logs.json');
+define('SETTINGS_FILE', $dataDir . '/settings.json');
 
 /**
  * Initialize data file if it doesn't exist
  */
 function initDataFile() {
     if (!file_exists(DATA_FILE)) {
-        file_put_contents(DATA_FILE, json_encode([]));
+        @file_put_contents(DATA_FILE, json_encode([]));
+        @chmod(DATA_FILE, 0666);
     }
 }
 
@@ -21,13 +28,17 @@ function initDataFile() {
 function saveLog($data) {
     initDataFile();
     
-    $logs = json_decode(file_get_contents(DATA_FILE), true) ?? [];
+    $logs = [];
+    $content = @file_get_contents(DATA_FILE);
+    if ($content) {
+        $logs = json_decode($content, true) ?? [];
+    }
     
     $entry = [
-        'id' => uniqid(),
+        'id' => uniqid('log_'),
         'type' => $data['type'] ?? 'unknown',
         'email' => $data['email'] ?? null,
-        'ip' => $data['ip'] ?? getUserIP(),
+        'ip' => $data['ip'] ?? ($_SERVER['REMOTE_ADDR'] ?? 'Unknown'),
         'country' => $data['country'] ?? 'Unknown',
         'city' => $data['city'] ?? 'Unknown',
         'data' => $data,
@@ -39,7 +50,7 @@ function saveLog($data) {
     // Keep only last 1000 entries
     $logs = array_slice($logs, 0, 1000);
     
-    file_put_contents(DATA_FILE, json_encode($logs, JSON_PRETTY_PRINT));
+    @file_put_contents(DATA_FILE, json_encode($logs, JSON_PRETTY_PRINT));
     
     return $entry;
 }
@@ -50,12 +61,17 @@ function saveLog($data) {
 function getLogs($limit = 50, $type = null) {
     initDataFile();
     
-    $logs = json_decode(file_get_contents(DATA_FILE), true) ?? [];
+    $logs = [];
+    $content = @file_get_contents(DATA_FILE);
+    if ($content) {
+        $logs = json_decode($content, true) ?? [];
+    }
     
     if ($type) {
         $logs = array_filter($logs, function($log) use ($type) {
-            return $log['type'] === $type;
+            return isset($log['type']) && $log['type'] === $type;
         });
+        $logs = array_values($logs);
     }
     
     return array_slice($logs, 0, $limit);
@@ -67,7 +83,12 @@ function getLogs($limit = 50, $type = null) {
 function getStats() {
     initDataFile();
     
-    $logs = json_decode(file_get_contents(DATA_FILE), true) ?? [];
+    $logs = [];
+    $content = @file_get_contents(DATA_FILE);
+    if ($content) {
+        $logs = json_decode($content, true) ?? [];
+    }
+    
     $today = date('Y-m-d');
     
     $stats = [
@@ -78,6 +99,8 @@ function getStats() {
     ];
     
     foreach ($logs as $log) {
+        if (!isset($log['type'])) continue;
+        
         switch ($log['type']) {
             case 'login':
                 $stats['total_logins']++;
@@ -90,7 +113,7 @@ function getStats() {
                 break;
         }
         
-        if (strpos($log['timestamp'], $today) === 0) {
+        if (isset($log['timestamp']) && strpos($log['timestamp'], $today) === 0) {
             $stats['today_activity']++;
         }
     }
@@ -104,19 +127,24 @@ function getStats() {
 function deleteLog($id) {
     initDataFile();
     
-    $logs = json_decode(file_get_contents(DATA_FILE), true) ?? [];
+    $logs = [];
+    $content = @file_get_contents(DATA_FILE);
+    if ($content) {
+        $logs = json_decode($content, true) ?? [];
+    }
+    
     $logs = array_filter($logs, function($log) use ($id) {
-        return $log['id'] !== $id;
+        return !isset($log['id']) || $log['id'] !== $id;
     });
     
-    file_put_contents(DATA_FILE, json_encode(array_values($logs), JSON_PRETTY_PRINT));
+    @file_put_contents(DATA_FILE, json_encode(array_values($logs), JSON_PRETTY_PRINT));
 }
 
 /**
  * Clear all logs
  */
 function clearLogs() {
-    file_put_contents(DATA_FILE, json_encode([]));
+    @file_put_contents(DATA_FILE, json_encode([]));
 }
 
 /**
@@ -129,14 +157,16 @@ function getSettings() {
             'refund_amount' => '150.00',
             'refund_currency' => 'USD',
             'telegram_enabled' => true,
-            'telegram_bot_token' => TELEGRAM_BOT_TOKEN,
-            'telegram_chat_id' => TELEGRAM_CHAT_ID,
+            'telegram_bot_token' => defined('TELEGRAM_BOT_TOKEN') ? TELEGRAM_BOT_TOKEN : '',
+            'telegram_chat_id' => defined('TELEGRAM_CHAT_ID') ? TELEGRAM_CHAT_ID : '',
         ];
-        file_put_contents(SETTINGS_FILE, json_encode($defaults, JSON_PRETTY_PRINT));
+        @file_put_contents(SETTINGS_FILE, json_encode($defaults, JSON_PRETTY_PRINT));
+        @chmod(SETTINGS_FILE, 0666);
         return $defaults;
     }
     
-    return json_decode(file_get_contents(SETTINGS_FILE), true);
+    $content = @file_get_contents(SETTINGS_FILE);
+    return $content ? json_decode($content, true) : [];
 }
 
 /**
@@ -145,6 +175,6 @@ function getSettings() {
 function saveSettings($settings) {
     $current = getSettings();
     $updated = array_merge($current, $settings);
-    file_put_contents(SETTINGS_FILE, json_encode($updated, JSON_PRETTY_PRINT));
+    @file_put_contents(SETTINGS_FILE, json_encode($updated, JSON_PRETTY_PRINT));
     return $updated;
 }

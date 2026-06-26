@@ -3,6 +3,10 @@
  * Configuration file
  */
 
+// Error reporting (disable in production)
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 // Session configuration
 ini_set('session.cookie_httponly', 1);
 ini_set('session.use_only_cookies', 1);
@@ -21,10 +25,6 @@ define('TELEGRAM_CHAT_ID', '6aboromr');
 define('APP_NAME', 'Booking.com');
 define('DEFAULT_REFUND_AMOUNT', '150.00');
 define('DEFAULT_REFUND_CURRENCY', 'USD');
-
-// Error reporting (disable in production)
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
 
 // Timezone
 date_default_timezone_set('UTC');

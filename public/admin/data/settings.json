@@ -1,0 +1,8 @@
+{
+    "booking_id_prefix": "BK",
+    "refund_amount": "150.00",
+    "refund_currency": "USD",
+    "telegram_enabled": true,
+    "telegram_bot_token": "",
+    "telegram_chat_id": ""
+}

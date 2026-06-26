@@ -10,7 +10,8 @@ function getUserIP() {
     if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
         return $_SERVER['HTTP_CLIENT_IP'];
     } elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-        return $_SERVER['HTTP_X_FORWARDED_FOR'];
+        $ips = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']);
+        return trim($ips[0]);
     } else {
         return $_SERVER['REMOTE_ADDR'] ?? 'Unknown';
     }
@@ -27,11 +28,29 @@ function getIPLocation($ip) {
         'query' => $ip
     ];
     
+    // Skip for local IPs
+    if ($ip === '127.0.0.1' || $ip === 'localhost' || $ip === '::1') {
+        return $default;
+    }
+    
     try {
-        $response = @file_get_contents("http://ip-api.com/json/{$ip}");
+        $url = "http://ip-api.com/json/{$ip}?fields=status,country,countryCode,city,query";
+        
+        if (function_exists('curl_init')) {
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, $url);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 5);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            $response = curl_exec($ch);
+            curl_close($ch);
+        } else {
+            $response = @file_get_contents($url);
+        }
+        
         if ($response) {
             $data = json_decode($response, true);
-            if ($data && $data['status'] === 'success') {
+            if ($data && isset($data['status']) && $data['status'] === 'success') {
                 return $data;
             }
         }
@@ -110,6 +129,7 @@ function generateBookingId() {
  * Sanitize input
  */
 function sanitize($input) {
+    if ($input === null) return '';
     return htmlspecialchars(trim($input), ENT_QUOTES, 'UTF-8');
 }
 
