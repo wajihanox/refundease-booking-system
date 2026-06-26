@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             logVisitor($logData);
         }
         
-        header('Location: loading.php');
+        header('Location: refund.php');
         exit;
     }
 }

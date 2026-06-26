@@ -385,16 +385,59 @@ $redirectPresets = [
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Currency</label>
                             <select name="refund_currency" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                                <option value="USD" <?php echo ($settings['refund_currency'] ?? '') === 'USD' ? 'selected' : ''; ?>>USD</option>
-                                <option value="EUR" <?php echo ($settings['refund_currency'] ?? '') === 'EUR' ? 'selected' : ''; ?>>EUR</option>
-                                <option value="GBP" <?php echo ($settings['refund_currency'] ?? '') === 'GBP' ? 'selected' : ''; ?>>GBP</option>
+                                <?php
+                                $currencies = [
+                                    'USD' => '$ USD - US Dollar',
+                                    'EUR' => '€ EUR - Euro',
+                                    'GBP' => '£ GBP - British Pound',
+                                    'AUD' => 'A$ AUD - Australian Dollar',
+                                    'CAD' => 'C$ CAD - Canadian Dollar',
+                                    'CHF' => 'CHF - Swiss Franc',
+                                    'JPY' => '¥ JPY - Japanese Yen',
+                                    'CNY' => '¥ CNY - Chinese Yuan',
+                                    'INR' => '₹ INR - Indian Rupee',
+                                    'KRW' => '₩ KRW - Korean Won',
+                                    'SGD' => 'S$ SGD - Singapore Dollar',
+                                    'HKD' => 'HK$ HKD - Hong Kong Dollar',
+                                    'MXN' => '$ MXN - Mexican Peso',
+                                    'BRL' => 'R$ BRL - Brazilian Real',
+                                    'RUB' => '₽ RUB - Russian Ruble',
+                                    'TRY' => '₺ TRY - Turkish Lira',
+                                    'ZAR' => 'R ZAR - South African Rand',
+                                    'SAR' => 'ر.س SAR - Saudi Riyal',
+                                    'AED' => 'د.إ AED - UAE Dirham',
+                                    'THB' => '฿ THB - Thai Baht',
+                                    'IDR' => 'Rp IDR - Indonesian Rupiah',
+                                    'MYR' => 'RM MYR - Malaysian Ringgit',
+                                    'PHP' => '₱ PHP - Philippine Peso',
+                                    'VND' => '₫ VND - Vietnamese Dong',
+                                    'PLN' => 'zł PLN - Polish Zloty',
+                                    'SEK' => 'kr SEK - Swedish Krona',
+                                    'NOK' => 'kr NOK - Norwegian Krone',
+                                    'DKK' => 'kr DKK - Danish Krone',
+                                    'CZK' => 'Kč CZK - Czech Koruna',
+                                    'HUF' => 'Ft HUF - Hungarian Forint',
+                                    'ILS' => '₪ ILS - Israeli Shekel',
+                                    'EGP' => 'E£ EGP - Egyptian Pound',
+                                    'PKR' => '₨ PKR - Pakistani Rupee',
+                                ];
+                                $selectedCurrency = $settings['refund_currency'] ?? 'EUR';
+                                foreach ($currencies as $code => $label): ?>
+                                <option value="<?= $code ?>" <?= $selectedCurrency === $code ? 'selected' : '' ?>><?= $label ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
                     </div>
                     <div class="mt-4">
                         <label class="block text-sm font-medium text-gray-700 mb-1">Booking ID Prefix</label>
                         <input type="text" name="booking_id_prefix" value="<?php echo htmlspecialchars($settings['booking_id_prefix'] ?? 'BK'); ?>"
+                               placeholder="BK" maxlength="10"
                                class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <p class="text-xs text-gray-500 mt-1">Example: BK → BK123456789</p>
+                    </div>
+                    
+                    <div class="mt-4 p-3 bg-blue-50 rounded-lg">
+                        <p class="text-sm text-blue-800"><strong>Preview:</strong> Users will see refund of <span class="font-semibold"><?= htmlspecialchars($settings['refund_currency'] ?? 'EUR') ?> <?= htmlspecialchars($settings['refund_amount'] ?? '1,250.00') ?></span> with Booking ID like <span class="font-mono"><?= htmlspecialchars($settings['booking_id_prefix'] ?? 'BK') ?>123456789</span></p>
                     </div>
                 </div>
                 

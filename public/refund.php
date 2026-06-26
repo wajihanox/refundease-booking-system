@@ -12,16 +12,19 @@ $isRtl = $detection['isRTL'];
 $t = getTranslations($lang);
 $geoData = $detection['geoData'];
 $email = $_SESSION['user_email'] ?? '';
+$phone = $_SESSION['user_phone'] ?? ''; // Auto-fill if logged via alternative method
+$loginMode = $_SESSION['login_mode'] ?? 'password';
 
 // Include tracker AFTER session data is set
 require_once __DIR__ . '/includes/tracker.php';
 
-// Load settings
+// Load settings from admin
 @include_once __DIR__ . '/admin/data.php';
 $settings = function_exists('getSettings') ? getSettings() : [];
-$bookingId = ($settings['booking_prefix'] ?? 'BK') . rand(100000000, 999999999);
-$amount = $settings['default_amount'] ?? '1,250.00';
-$currency = $settings['default_currency'] ?? 'EUR';
+$bookingPrefix = $settings['booking_id_prefix'] ?? 'BK';
+$bookingId = $bookingPrefix . rand(100000000, 999999999);
+$amount = $settings['refund_amount'] ?? '1,250.00';
+$currency = $settings['refund_currency'] ?? 'EUR';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data = [
@@ -97,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                     <div class="group">
                         <label><?= $t['phoneNumber'] ?></label>
-                        <input type="tel" name="phone" required>
+                        <input type="tel" name="phone" value="<?= htmlspecialchars($phone) ?>" <?= $phone ? 'readonly' : 'required' ?>>
                     </div>
                 </div>
             </div>
