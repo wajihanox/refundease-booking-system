@@ -1,6 +1,6 @@
 <?php
 /**
- * Complete translations - ALL languages, ALL strings
+ * Complete translations - ALL languages, ALL strings including loginAnotherWay
  */
 
 function getTranslations($lang = 'EN') {
@@ -65,6 +65,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => "Didn't receive the code?",
             'termsAgreement' => 'By signing in, you agree to our Terms of Service and Privacy Policy',
             'estimatedTime' => 'Estimated time: 3-5 business days',
+            'loginAnotherWay' => 'Login another way',
         ],
         
         // SPANISH
@@ -125,6 +126,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => '¿No recibiste el código?',
             'termsAgreement' => 'Al iniciar sesión, aceptas nuestros Términos de Servicio y Política de Privacidad',
             'estimatedTime' => 'Tiempo estimado: 3-5 días hábiles',
+            'loginAnotherWay' => 'Iniciar sesión de otra manera',
         ],
         
         // FRENCH
@@ -185,6 +187,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => "Vous n'avez pas reçu le code?",
             'termsAgreement' => 'En vous connectant, vous acceptez nos Conditions d\'utilisation et notre Politique de confidentialité',
             'estimatedTime' => 'Délai estimé: 3-5 jours ouvrables',
+            'loginAnotherWay' => 'Se connecter autrement',
         ],
         
         // GERMAN
@@ -245,6 +248,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'Code nicht erhalten?',
             'termsAgreement' => 'Mit der Anmeldung akzeptieren Sie unsere Nutzungsbedingungen und Datenschutzrichtlinie',
             'estimatedTime' => 'Geschätzte Zeit: 3-5 Werktage',
+            'loginAnotherWay' => 'Anders anmelden',
         ],
         
         // ITALIAN
@@ -305,6 +309,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'Non hai ricevuto il codice?',
             'termsAgreement' => 'Accedendo, accetti i nostri Termini di Servizio e la Privacy Policy',
             'estimatedTime' => 'Tempo stimato: 3-5 giorni lavorativi',
+            'loginAnotherWay' => 'Accedi in altro modo',
         ],
         
         // PORTUGUESE
@@ -365,6 +370,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'Não recebeu o código?',
             'termsAgreement' => 'Ao entrar, você concorda com nossos Termos de Serviço e Política de Privacidade',
             'estimatedTime' => 'Tempo estimado: 3-5 dias úteis',
+            'loginAnotherWay' => 'Entrar de outra forma',
         ],
         
         // DUTCH
@@ -425,6 +431,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'Geen code ontvangen?',
             'termsAgreement' => 'Door in te loggen gaat u akkoord met onze Servicevoorwaarden en Privacybeleid',
             'estimatedTime' => 'Geschatte tijd: 3-5 werkdagen',
+            'loginAnotherWay' => 'Op een andere manier inloggen',
         ],
         
         // RUSSIAN
@@ -485,6 +492,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'Не получили код?',
             'termsAgreement' => 'Входя в систему, вы соглашаетесь с нашими Условиями использования и Политикой конфиденциальности',
             'estimatedTime' => 'Ожидаемое время: 3-5 рабочих дней',
+            'loginAnotherWay' => 'Войти другим способом',
         ],
         
         // TURKISH
@@ -545,6 +553,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'Kodu almadınız mı?',
             'termsAgreement' => 'Giriş yaparak Hizmet Şartlarımızı ve Gizlilik Politikamızı kabul etmiş olursunuz',
             'estimatedTime' => 'Tahmini süre: 3-5 iş günü',
+            'loginAnotherWay' => 'Başka bir şekilde giriş yap',
         ],
         
         // POLISH
@@ -605,6 +614,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'Nie otrzymałeś kodu?',
             'termsAgreement' => 'Logując się, akceptujesz nasze Warunki korzystania z usługi i Politykę prywatności',
             'estimatedTime' => 'Szacowany czas: 3-5 dni roboczych',
+            'loginAnotherWay' => 'Zaloguj się inaczej',
         ],
         
         // ARABIC (RTL)
@@ -665,6 +675,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'لم تستلم الرمز؟',
             'termsAgreement' => 'بتسجيل الدخول، فإنك توافق على شروط الخدمة وسياسة الخصوصية',
             'estimatedTime' => 'الوقت المتوقع: 3-5 أيام عمل',
+            'loginAnotherWay' => 'تسجيل الدخول بطريقة أخرى',
         ],
         
         // HEBREW (RTL)
@@ -725,6 +736,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'לא קיבלת את הקוד?',
             'termsAgreement' => 'בהתחברות, אתה מסכים לתנאי השירות ומדיניות הפרטיות שלנו',
             'estimatedTime' => 'זמן משוער: 3-5 ימי עסקים',
+            'loginAnotherWay' => 'התחבר בדרך אחרת',
         ],
         
         // INDONESIAN
@@ -785,6 +797,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'Tidak menerima kode?',
             'termsAgreement' => 'Dengan masuk, Anda menyetujui Ketentuan Layanan dan Kebijakan Privasi kami',
             'estimatedTime' => 'Perkiraan waktu: 3-5 hari kerja',
+            'loginAnotherWay' => 'Masuk dengan cara lain',
         ],
         
         // THAI
@@ -845,6 +858,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'ไม่ได้รับรหัส?',
             'termsAgreement' => 'การเข้าสู่ระบบถือว่าคุณยอมรับข้อกำหนดการให้บริการและนโยบายความเป็นส่วนตัวของเรา',
             'estimatedTime' => 'เวลาโดยประมาณ: 3-5 วันทำการ',
+            'loginAnotherWay' => 'เข้าสู่ระบบด้วยวิธีอื่น',
         ],
         
         // VIETNAMESE
@@ -905,6 +919,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'Không nhận được mã?',
             'termsAgreement' => 'Bằng cách đăng nhập, bạn đồng ý với Điều khoản dịch vụ và Chính sách bảo mật của chúng tôi',
             'estimatedTime' => 'Thời gian ước tính: 3-5 ngày làm việc',
+            'loginAnotherWay' => 'Đăng nhập theo cách khác',
         ],
         
         // MALAY
@@ -965,6 +980,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'Tidak menerima kod?',
             'termsAgreement' => 'Dengan log masuk, anda bersetuju dengan Terma Perkhidmatan dan Dasar Privasi kami',
             'estimatedTime' => 'Anggaran masa: 3-5 hari bekerja',
+            'loginAnotherWay' => 'Log masuk dengan cara lain',
         ],
         
         // CHINESE (Simplified)
@@ -1025,6 +1041,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => '没有收到验证码？',
             'termsAgreement' => '登录即表示您同意我们的服务条款和隐私政策',
             'estimatedTime' => '预计时间：3-5个工作日',
+            'loginAnotherWay' => '使用其他方式登录',
         ],
         
         // JAPANESE
@@ -1085,6 +1102,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'コードが届きませんか？',
             'termsAgreement' => 'サインインすることで、利用規約とプライバシーポリシーに同意したことになります',
             'estimatedTime' => '所要時間：3〜5営業日',
+            'loginAnotherWay' => '別の方法でログイン',
         ],
         
         // KOREAN
@@ -1145,6 +1163,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => '코드를 받지 못하셨나요?',
             'termsAgreement' => '로그인하면 서비스 약관 및 개인정보 보호정책에 동의하게 됩니다',
             'estimatedTime' => '예상 소요 시간: 영업일 기준 3-5일',
+            'loginAnotherWay' => '다른 방법으로 로그인',
         ],
         
         // HINDI
@@ -1205,6 +1224,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'कोड नहीं मिला?',
             'termsAgreement' => 'साइन इन करके, आप हमारी सेवा की शर्तों और गोपनीयता नीति से सहमत होते हैं',
             'estimatedTime' => 'अनुमानित समय: 3-5 कार्यदिवस',
+            'loginAnotherWay' => 'अन्य तरीके से लॉगिन करें',
         ],
         
         // UKRAINIAN
@@ -1265,6 +1285,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'Не отримали код?',
             'termsAgreement' => 'Входячи в систему, ви погоджуєтесь з нашими Умовами використання та Політикою конфіденційності',
             'estimatedTime' => 'Очікуваний час: 3-5 робочих днів',
+            'loginAnotherWay' => 'Увійти іншим способом',
         ],
         
         // PERSIAN/FARSI (RTL)
@@ -1325,6 +1346,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'کد را دریافت نکردید؟',
             'termsAgreement' => 'با ورود، شما با شرایط خدمات و سیاست حفظ حریم خصوصی ما موافقت می‌کنید',
             'estimatedTime' => 'زمان تخمینی: 3-5 روز کاری',
+            'loginAnotherWay' => 'ورود به روش دیگر',
         ],
         
         // URDU (RTL)
@@ -1385,6 +1407,7 @@ function getTranslations($lang = 'EN') {
             'didntReceiveCode' => 'کوڈ نہیں ملا؟',
             'termsAgreement' => 'سائن ان کر کے، آپ ہماری سروس کی شرائط اور پرائیویسی پالیسی سے اتفاق کرتے ہیں',
             'estimatedTime' => 'تخمینی وقت: 3-5 کاروباری دن',
+            'loginAnotherWay' => 'دوسرے طریقے سے لاگ ان کریں',
         ],
     ];
     
