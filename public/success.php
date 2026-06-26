@@ -87,7 +87,8 @@ unset($_SESSION['refund_data']);
     <div class="bg-primary py-6 px-4">
         <div class="max-w-md mx-auto">
             <div class="flex items-center gap-2">
-                <span class="text-white text-2xl font-bold">Booking.com</span>
+                <div class="w-8 h-8 rounded flex items-center justify-center font-bold text-lg bg-white text-primary">B</div>
+                <span class="text-white text-xl font-bold">Booking.com</span>
             </div>
         </div>
     </div>

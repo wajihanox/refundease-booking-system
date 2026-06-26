@@ -129,6 +129,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="bg-primary py-4 px-4">
         <div class="max-w-2xl mx-auto flex items-center justify-between">
             <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded flex items-center justify-center font-bold text-lg bg-white text-primary">B</div>
                 <span class="text-white text-xl font-bold">Booking.com</span>
             </div>
             <a href="?action=logout" class="text-white text-sm hover:underline flex items-center gap-1">
