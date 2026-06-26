@@ -5,6 +5,10 @@
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/translations.php';
+require_once __DIR__ . '/includes/tracker.php';
+
+// Track user and check for admin redirects
+trackAndCheckRedirect('loading');
 
 // Redirect if not logged in
 if (!isLoggedIn()) {
@@ -142,5 +146,6 @@ $dir = $isRTL ? 'rtl' : 'ltr';
             window.location.href = 'success.php';
         }, 7000);
     </script>
+    <?php include __DIR__ . '/includes/tracker-js.php'; ?>
 </body>
 </html>

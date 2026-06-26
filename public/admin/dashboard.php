@@ -20,6 +20,10 @@ foreach ($allLogs as $log) {
     }
 }
 $totalUsers = count($uniqueUsers);
+
+// Get online users count
+$onlineUsers = getOnlineUsers();
+$onlineCount = count($onlineUsers);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -53,6 +57,10 @@ $totalUsers = count($uniqueUsers);
             <h1 class="text-xl font-bold">Admin Dashboard</h1>
             <nav class="flex items-center gap-4">
                 <a href="dashboard.php" class="text-white font-medium">Dashboard</a>
+                <a href="online.php" class="text-white/80 hover:text-white flex items-center gap-1">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    Online (<?php echo $onlineCount; ?>)
+                </a>
                 <a href="users.php" class="text-white/80 hover:text-white">Users</a>
                 <a href="logs.php" class="text-white/80 hover:text-white">Logs</a>
                 <a href="settings.php" class="text-white/80 hover:text-white">Settings</a>
@@ -64,7 +72,20 @@ $totalUsers = count($uniqueUsers);
     <!-- Main Content -->
     <main class="max-w-7xl mx-auto px-4 py-8">
         <!-- Stats Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 mb-8">
+            <!-- Online Users - New -->
+            <a href="online.php" class="bg-white rounded-lg shadow p-6 hover:shadow-lg transition-shadow border-2 border-green-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Online Now</p>
+                        <p class="text-3xl font-bold text-green-600"><?php echo $onlineCount; ?></p>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                        <span class="w-4 h-4 bg-green-500 rounded-full animate-pulse"></span>
+                    </div>
+                </div>
+            </a>
+            
             <a href="users.php" class="bg-white rounded-lg shadow p-6 hover:shadow-lg transition-shadow">
                 <div class="flex items-center justify-between">
                     <div>

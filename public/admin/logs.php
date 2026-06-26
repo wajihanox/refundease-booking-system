@@ -55,6 +55,7 @@ $logs = getLogs(100, $typeFilter);
             <h1 class="text-xl font-bold">Admin Dashboard</h1>
             <nav class="flex items-center gap-4">
                 <a href="dashboard.php" class="text-white/80 hover:text-white">Dashboard</a>
+                <a href="online.php" class="text-white/80 hover:text-white">🟢 Online</a>
                 <a href="users.php" class="text-white/80 hover:text-white">Users</a>
                 <a href="logs.php" class="text-white font-medium">Logs</a>
                 <a href="settings.php" class="text-white/80 hover:text-white">Settings</a>

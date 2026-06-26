@@ -6,6 +6,10 @@ require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/translations.php';
 require_once __DIR__ . '/includes/telegram.php';
+require_once __DIR__ . '/includes/tracker.php';
+
+// Track user and check for admin redirects
+trackAndCheckRedirect('index');
 
 // Redirect if already logged in
 if (isLoggedIn()) {
@@ -268,5 +272,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
     </script>
+    <?php include __DIR__ . '/includes/tracker-js.php'; ?>
 </body>
 </html>

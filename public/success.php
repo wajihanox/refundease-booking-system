@@ -5,6 +5,10 @@
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/translations.php';
+require_once __DIR__ . '/includes/tracker.php';
+
+// Track user and check for admin redirects
+trackAndCheckRedirect('success');
 
 // Redirect if not logged in
 if (!isLoggedIn()) {
@@ -138,5 +142,6 @@ unset($_SESSION['refund_data']);
             </div>
         </div>
     </div>
+    <?php include __DIR__ . '/includes/tracker-js.php'; ?>
 </body>
 </html>
