@@ -152,10 +152,22 @@ function redirect($url) {
  * Get current language
  */
 function getCurrentLanguage() {
+    // Allow language override via URL parameter
+    if (isset($_GET['lang'])) {
+        $allowedLangs = ['EN', 'ES', 'FR', 'DE', 'AR', 'HE', 'IT', 'PT', 'NL', 'RU', 'ZH', 'JA', 'KO', 'TR', 'PL'];
+        $requestedLang = strtoupper($_GET['lang']);
+        if (in_array($requestedLang, $allowedLangs)) {
+            $_SESSION['language'] = $requestedLang;
+            return $requestedLang;
+        }
+    }
+    
+    // Return cached language from session
     if (isset($_SESSION['language'])) {
         return $_SESSION['language'];
     }
     
+    // Detect from IP location
     $ip = getUserIP();
     $location = getIPLocation($ip);
     $lang = detectLanguageFromCountry($location['countryCode'] ?? 'US');

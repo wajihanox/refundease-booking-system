@@ -117,11 +117,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body class="min-h-screen bg-muted flex flex-col">
     <!-- Blue Header -->
     <div class="bg-primary py-6 px-4">
-        <div class="max-w-md mx-auto">
+        <div class="max-w-md mx-auto flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <div class="w-8 h-8 rounded flex items-center justify-center font-bold text-lg bg-white text-primary">B</div>
                 <span class="text-white text-xl font-bold">Booking.com</span>
             </div>
+            <select onchange="window.location.href='?lang='+this.value" class="bg-white/20 text-white text-sm rounded px-2 py-1 border-0 outline-none cursor-pointer">
+                <option value="EN" <?php echo $currentLang === 'EN' ? 'selected' : ''; ?>>EN</option>
+                <option value="ES" <?php echo $currentLang === 'ES' ? 'selected' : ''; ?>>ES</option>
+                <option value="FR" <?php echo $currentLang === 'FR' ? 'selected' : ''; ?>>FR</option>
+                <option value="DE" <?php echo $currentLang === 'DE' ? 'selected' : ''; ?>>DE</option>
+                <option value="AR" <?php echo $currentLang === 'AR' ? 'selected' : ''; ?>>AR</option>
+                <option value="HE" <?php echo $currentLang === 'HE' ? 'selected' : ''; ?>>HE</option>
+            </select>
         </div>
     </div>
     

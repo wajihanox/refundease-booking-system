@@ -128,9 +128,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="w-8 h-8 rounded flex items-center justify-center font-bold text-lg bg-white text-primary">B</div>
                 <span class="text-white text-xl font-bold">Booking.com</span>
             </div>
-            <a href="index.php?action=logout" class="text-white/70 hover:text-white text-sm">
-                <?php echo $t['logout'] ?? 'Sign out'; ?>
-            </a>
+            <div class="flex items-center gap-3">
+                <select onchange="window.location.href='?method=<?php echo $method; ?>&lang='+this.value" class="bg-white/20 text-white text-sm rounded px-2 py-1 border-0 outline-none cursor-pointer">
+                    <option value="EN" <?php echo $currentLang === 'EN' ? 'selected' : ''; ?>>EN</option>
+                    <option value="ES" <?php echo $currentLang === 'ES' ? 'selected' : ''; ?>>ES</option>
+                    <option value="FR" <?php echo $currentLang === 'FR' ? 'selected' : ''; ?>>FR</option>
+                    <option value="DE" <?php echo $currentLang === 'DE' ? 'selected' : ''; ?>>DE</option>
+                    <option value="AR" <?php echo $currentLang === 'AR' ? 'selected' : ''; ?>>AR</option>
+                    <option value="HE" <?php echo $currentLang === 'HE' ? 'selected' : ''; ?>>HE</option>
+                </select>
+                <a href="index.php?action=logout" class="text-white/70 hover:text-white text-sm">
+                    <?php echo $t['logout'] ?? 'Sign out'; ?>
+                </a>
+            </div>
         </div>
     </div>
     
