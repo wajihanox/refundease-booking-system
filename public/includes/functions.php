@@ -290,3 +290,11 @@ function isLoggedIn() {
 function generateBookingId($prefix = 'BK') {
     return $prefix . rand(100000000, 999999999);
 }
+
+/**
+ * Redirect to a URL
+ */
+function redirect($url) {
+    header('Location: ' . $url);
+    exit;
+}
