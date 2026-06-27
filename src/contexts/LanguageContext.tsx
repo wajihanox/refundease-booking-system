@@ -150,8 +150,16 @@ export function LanguageProvider({ children }: {children: ReactNode;}) {
 
   useEffect(() => {
     async function detectLanguage() {
-      // Always fetch fresh IP/country data
+      // Try ip-api.com first (most reliable, same as PHP)
       const geoApis = [
+        {
+          url: 'http://ip-api.com/json/?fields=status,countryCode,country,city,query',
+          getCountry: (data: Record<string, unknown>) => data.status === 'success' ? data.countryCode as string : null,
+          getIP: (data: Record<string, unknown>) => data.query as string,
+          getCity: (data: Record<string, unknown>) => data.city as string,
+          getCountryName: (data: Record<string, unknown>) => data.country as string,
+          getISP: () => 'Unknown'
+        },
         {
           url: 'https://ipapi.co/json/',
           getCountry: (data: Record<string, unknown>) => data.country_code as string,
@@ -167,21 +175,13 @@ export function LanguageProvider({ children }: {children: ReactNode;}) {
           getCity: (data: Record<string, unknown>) => data.city as string,
           getCountryName: (data: Record<string, unknown>) => data.country as string,
           getISP: (data: Record<string, unknown>) => (data.connection as Record<string, unknown>)?.isp as string
-        },
-        {
-          url: 'https://freeipapi.com/api/json',
-          getCountry: (data: Record<string, unknown>) => data.countryCode as string,
-          getIP: (data: Record<string, unknown>) => data.ipAddress as string,
-          getCity: (data: Record<string, unknown>) => data.cityName as string,
-          getCountryName: (data: Record<string, unknown>) => data.countryName as string,
-          getISP: (data: Record<string, unknown>) => 'Unknown'
         }
       ];
 
       for (const api of geoApis) {
         try {
           const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 5000);
+          const timeoutId = setTimeout(() => controller.abort(), 3000); // 3s timeout like PHP
 
           console.log(`[Language] Trying ${api.url}...`);
           const response = await fetch(api.url, {
