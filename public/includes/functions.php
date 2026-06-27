@@ -118,88 +118,107 @@ $GLOBALS['countryToLanguage'] = [
 $GLOBALS['rtlLanguages'] = ['AR', 'HE', 'FA', 'UR'];
 
 /**
- * Get user's real IP
+ * Get user's country from IP
  */
-function getUserIP() {
-    $headers = ['HTTP_CF_CONNECTING_IP', 'HTTP_X_REAL_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_CLIENT_IP', 'REMOTE_ADDR'];
-    foreach ($headers as $header) {
-        if (!empty($_SERVER[$header])) {
+function getUserCountry() {
+    // Try Cloudflare header first (fastest and most reliable)
+    if (isset($_SERVER['HTTP_CF_IPCOUNTRY'])) {
+        return strtoupper($_SERVER['HTTP_CF_IPCOUNTRY']);
+    }
+    
+    // Try various IP headers
+    $ip = null;
+    $ipHeaders = [
+        'HTTP_CF_CONNECTING_IP',
+        'HTTP_CLIENT_IP',
+        'HTTP_X_FORWARDED_FOR',
+        'HTTP_X_FORWARDED',
+        'HTTP_X_CLUSTER_CLIENT_IP',
+        'HTTP_FORWARDED_FOR',
+        'HTTP_FORWARDED',
+        'HTTP_X_REAL_IP',
+        'REMOTE_ADDR'
+    ];
+
+    foreach ($ipHeaders as $header) {
+        if (isset($_SERVER[$header]) && !empty($_SERVER[$header])) {
             $ip = $_SERVER[$header];
-            if (strpos($ip, ',') !== false) {
-                $ip = trim(explode(',', $ip)[0]);
-            }
-            if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-                return $ip;
-            }
+            break;
         }
     }
-    return $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
+
+    if (!$ip) {
+        return 'US'; // Default to US if no IP found
+    }
+
+    // If it's a comma-separated list, take the first IP
+    if (strpos($ip, ',') !== false) {
+        $ips = explode(',', $ip);
+        $ip = trim($ips[0]);
+    }
+    
+    // Skip for local/private IPs
+    if ($ip === '127.0.0.1' || $ip === '0.0.0.0' || 
+        strpos($ip, '192.168.') === 0 || 
+        strpos($ip, '10.') === 0 || 
+        strpos($ip, '172.') === 0) {
+        return 'US';
+    }
+
+    // Use ip-api.com for IP geolocation (free, no API key needed)
+    $ctx = stream_context_create([
+        'http' => [
+            'timeout' => 3,
+            'header' => "User-Agent: Mozilla/5.0\r\n"
+        ]
+    ]);
+    
+    $response = @file_get_contents("http://ip-api.com/json/{$ip}?fields=status,countryCode,country,city,query", false, $ctx);
+    
+    if ($response) {
+        $data = json_decode($response, true);
+        if ($data && isset($data['status']) && $data['status'] === 'success' && isset($data['countryCode'])) {
+            // Store extra geo data in session
+            $_SESSION['geo_data'] = [
+                'countryCode' => strtoupper($data['countryCode']),
+                'country' => $data['country'] ?? 'Unknown',
+                'city' => $data['city'] ?? 'Unknown',
+                'ip' => $data['query'] ?? $ip
+            ];
+            return strtoupper($data['countryCode']);
+        }
+    }
+
+    return 'US'; // Default fallback
 }
 
 /**
- * Detect country from IP using multiple APIs (like React version)
+ * Get user's real IP
  */
-function detectCountryFromIP() {
-    $ip = getUserIP();
-    
-    // Skip for local IPs
-    if ($ip === '0.0.0.0' || $ip === '127.0.0.1' || strpos($ip, '192.168.') === 0 || strpos($ip, '10.') === 0) {
-        return ['countryCode' => 'US', 'ip' => $ip, 'country' => 'United States', 'city' => 'Unknown'];
-    }
-    
-    // Try multiple APIs like React version
-    $apis = [
-        [
-            'url' => "https://ipapi.co/{$ip}/json/",
-            'countryCode' => 'country_code',
-            'country' => 'country_name',
-            'city' => 'city',
-            'ip' => 'ip'
-        ],
-        [
-            'url' => "https://ipwho.is/{$ip}",
-            'countryCode' => 'country_code',
-            'country' => 'country',
-            'city' => 'city',
-            'ip' => 'ip'
-        ],
-        [
-            'url' => "http://ip-api.com/json/{$ip}",
-            'countryCode' => 'countryCode',
-            'country' => 'country',
-            'city' => 'city',
-            'ip' => 'query',
-            'checkSuccess' => true
-        ]
+function getUserIP() {
+    $ipHeaders = [
+        'HTTP_CF_CONNECTING_IP',
+        'HTTP_CLIENT_IP',
+        'HTTP_X_FORWARDED_FOR',
+        'HTTP_X_FORWARDED',
+        'HTTP_X_CLUSTER_CLIENT_IP',
+        'HTTP_FORWARDED_FOR',
+        'HTTP_FORWARDED',
+        'HTTP_X_REAL_IP',
+        'REMOTE_ADDR'
     ];
-    
-    foreach ($apis as $api) {
-        $ctx = stream_context_create(['http' => ['timeout' => 5, 'header' => "User-Agent: PHP\r\n"]]);
-        $response = @file_get_contents($api['url'], false, $ctx);
-        
-        if ($response) {
-            $data = json_decode($response, true);
-            if ($data) {
-                // Check for ip-api.com success status
-                if (isset($api['checkSuccess']) && isset($data['status']) && $data['status'] !== 'success') {
-                    continue;
-                }
-                
-                $countryCode = $data[$api['countryCode']] ?? null;
-                if ($countryCode) {
-                    return [
-                        'countryCode' => strtoupper($countryCode),
-                        'country' => $data[$api['country']] ?? 'Unknown',
-                        'city' => $data[$api['city']] ?? 'Unknown',
-                        'ip' => $data[$api['ip']] ?? $ip
-                    ];
-                }
+
+    foreach ($ipHeaders as $header) {
+        if (isset($_SERVER[$header]) && !empty($_SERVER[$header])) {
+            $ip = $_SERVER[$header];
+            if (strpos($ip, ',') !== false) {
+                $ips = explode(',', $ip);
+                $ip = trim($ips[0]);
             }
+            return $ip;
         }
     }
-    
-    // Default fallback
-    return ['countryCode' => 'US', 'ip' => $ip, 'country' => 'United States', 'city' => 'Unknown'];
+    return $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
 }
 
 /**
@@ -221,12 +240,19 @@ function isRTL($lang) {
  * Detect and set language - called on every page load
  */
 function detectLanguage() {
-    // Detect country from IP
-    $geoData = detectCountryFromIP();
-    $countryCode = $geoData['countryCode'];
+    // Get country from IP (uses Cloudflare header first, then ip-api.com)
+    $countryCode = getUserCountry();
     
     // Get language for this country
     $language = getLanguageFromCountry($countryCode);
+    
+    // Get geo data (may have been set by getUserCountry)
+    $geoData = $_SESSION['geo_data'] ?? [
+        'countryCode' => $countryCode,
+        'country' => 'Unknown',
+        'city' => 'Unknown',
+        'ip' => getUserIP()
+    ];
     
     // Store in session
     $_SESSION['detected_country'] = $countryCode;
