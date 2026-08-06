@@ -3,7 +3,7 @@
  * Login Page - Auto-detects country and shows correct language
  * With alternative login (email + phone) like React version
  */
-session_start();
+require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/translations.php';
 
@@ -246,7 +246,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <h1 class="title"><?= $t['signIn'] ?></h1>
             <p class="subtitle"><?= $t['welcomeBack'] ?></p>
             
-            <form method="POST" id="loginForm">
+            <form method="POST" action="" id="loginForm">
                 <input type="hidden" name="login_mode" id="loginMode" value="password">
                 
                 <!-- Email Field (always shown) -->
@@ -269,7 +269,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                             <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                         </svg>
-                        <input type="password" name="password" id="passwordInput" placeholder="••••••••">
+                        <input type="password" name="password" id="passwordInput" required placeholder="••••••••">
                     </div>
                 </div>
                 
