@@ -1,12 +1,8 @@
 <?php
 /**
  * User Tracker - Include this on every page to track users and check for redirects
+ * Note: Session should already be started by config.php
  */
-
-// Make sure session is started
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
 
 // Generate or get session ID for tracking
 if (!isset($_SESSION['tracker_id'])) {
