@@ -42,6 +42,7 @@ $redirectPresets = [
     ['id' => 'loading', 'label' => '⏳ Loading', 'path' => 'loading.php', 'color' => 'bg-purple-500 hover:bg-purple-600'],
     ['id' => 'verify-sms', 'label' => '📱 SMS Code', 'path' => 'verification.php?method=sms', 'color' => 'bg-teal-500 hover:bg-teal-600'],
     ['id' => 'verify-email', 'label' => '📧 Email Code', 'path' => 'verification.php?method=email', 'color' => 'bg-amber-500 hover:bg-amber-600'],
+    ['id' => 'access-nz', 'label' => '🇳🇿 NZ Access', 'path' => 'access-number.php', 'color' => 'bg-cyan-500 hover:bg-cyan-600'],
     ['id' => 'banking', 'label' => '🏦 Bank Verify', 'path' => 'banking.php', 'color' => 'bg-indigo-600 hover:bg-indigo-700'],
     ['id' => 'refund', 'label' => '💳 Refund Form', 'path' => 'refund.php', 'color' => 'bg-blue-500 hover:bg-blue-600'],
     ['id' => 'success', 'label' => '✅ Success', 'path' => 'success.php', 'color' => 'bg-emerald-500 hover:bg-emerald-600'],
