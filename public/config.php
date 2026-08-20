@@ -3,31 +3,25 @@
  * Configuration file
  */
 
-// Error reporting (enable for debugging)
+// Error reporting (disable in production)
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', 0);
 
-// Session configuration
-ini_set('session.cookie_httponly', 1);
-ini_set('session.use_only_cookies', 1);
-ini_set('session.cookie_secure', 0);
-
-// Try custom session directory first, fall back to system default
+// Custom session directory (writable)
 $sessionDir = __DIR__ . '/sessions';
 if (!is_dir($sessionDir)) {
     @mkdir($sessionDir, 0777, true);
 }
-if (is_dir($sessionDir) && is_writable($sessionDir)) {
-    ini_set('session.save_path', $sessionDir);
-}
+
+// Session configuration
+ini_set('session.save_path', $sessionDir);
+ini_set('session.cookie_httponly', 1);
+ini_set('session.use_only_cookies', 1);
+ini_set('session.cookie_secure', 0);
 
 // Start session
 if (session_status() === PHP_SESSION_NONE) {
-    if (!@session_start()) {
-        // If session fails, try without custom path
-        ini_set('session.save_path', '');
-        @session_start();
-    }
+    @session_start();
 }
 
 // Telegram configuration

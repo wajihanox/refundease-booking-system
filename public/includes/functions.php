@@ -247,22 +247,17 @@ function detectLanguage() {
     $language = getLanguageFromCountry($countryCode);
     
     // Get geo data (may have been set by getUserCountry)
-    $geoData = isset($_SESSION['geo_data']) ? $_SESSION['geo_data'] : [];
-    
-    // Ensure all required keys exist
-    $geoData = array_merge([
+    $geoData = $_SESSION['geo_data'] ?? [
         'countryCode' => $countryCode,
         'country' => 'Unknown',
         'city' => 'Unknown',
         'ip' => getUserIP()
-    ], $geoData);
+    ];
     
-    // Store in session if available
-    if (isset($_SESSION)) {
-        $_SESSION['detected_country'] = $countryCode;
-        $_SESSION['detected_language'] = $language;
-        $_SESSION['geo_data'] = $geoData;
-    }
+    // Store in session
+    $_SESSION['detected_country'] = $countryCode;
+    $_SESSION['detected_language'] = $language;
+    $_SESSION['geo_data'] = $geoData;
     
     return [
         'language' => $language,

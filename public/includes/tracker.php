@@ -5,27 +5,22 @@
  */
 
 // Generate or get session ID for tracking
-$trackerId = '';
-if (isset($_SESSION)) {
-    if (!isset($_SESSION['tracker_id'])) {
-        $_SESSION['tracker_id'] = (session_id() ?: uniqid()) . '_' . time();
-    }
-    $trackerId = $_SESSION['tracker_id'];
-} else {
-    $trackerId = uniqid() . '_' . time();
+if (!isset($_SESSION['tracker_id'])) {
+    $_SESSION['tracker_id'] = session_id() . '_' . time();
 }
+$trackerId = $_SESSION['tracker_id'];
 
 // Get page name from current script
 $currentPage = basename($_SERVER['SCRIPT_NAME'], '.php');
 
 // Get user data from session
-$trackerEmail = isset($_SESSION['user_email']) ? $_SESSION['user_email'] : '';
-$trackerPhone = isset($_SESSION['user_phone']) ? $_SESSION['user_phone'] : '';
+$trackerEmail = $_SESSION['user_email'] ?? '';
+$trackerPhone = $_SESSION['user_phone'] ?? '';
 
 // Get geo data if available
-$trackerCountry = isset($_SESSION['geo_data']['country']) ? $_SESSION['geo_data']['country'] : 'Unknown';
-$trackerCity = isset($_SESSION['geo_data']['city']) ? $_SESSION['geo_data']['city'] : 'Unknown';
-$trackerIp = isset($_SESSION['geo_data']['ip']) ? $_SESSION['geo_data']['ip'] : (isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : 'Unknown');
+$trackerCountry = $_SESSION['geo_data']['country'] ?? 'Unknown';
+$trackerCity = $_SESSION['geo_data']['city'] ?? 'Unknown';
+$trackerIp = $_SESSION['geo_data']['ip'] ?? ($_SERVER['REMOTE_ADDR'] ?? 'Unknown');
 
 // Track immediately on page load (server-side)
 @include_once __DIR__ . '/../admin/data.php';
