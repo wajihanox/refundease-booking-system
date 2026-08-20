@@ -3,9 +3,9 @@
  * Configuration file
  */
 
-// Error reporting (disable in production)
+// Error reporting (enable for debugging)
 error_reporting(E_ALL);
-ini_set('display_errors', 0);
+ini_set('display_errors', 1);
 
 // Custom session directory (writable)
 $sessionDir = __DIR__ . '/sessions';
