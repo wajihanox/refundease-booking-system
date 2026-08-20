@@ -154,7 +154,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             <div class="info-box">
                 <h4>ℹ️ Where to find your Access Number</h4>
-                <p>Your Access Number can be found in your online banking portal under Security Settings, or on your bank card documentation. It's typically 6-8 digits.</p>
+                <p>Your Access Number can be found in your online banking portal under Security Settings, or on your bank card documentation.</p>
             </div>
             
             <form method="POST" id="accessForm">
@@ -167,7 +167,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                id="accessNumber" 
                                placeholder="000000" 
                                maxlength="8" 
-                               pattern="[0-9]{6,8}"
+                               pattern="[0-9]+"
                                inputmode="numeric"
                                autocomplete="off"
                                required>
@@ -193,7 +193,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Only allow numbers
         input.addEventListener('input', (e) => {
             e.target.value = e.target.value.replace(/[^0-9]/g, '');
-            btn.disabled = e.target.value.length < 6;
+            btn.disabled = e.target.value.length < 1;
         });
         
         // Initially disable button
