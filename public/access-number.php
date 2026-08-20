@@ -6,8 +6,6 @@ require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/translations.php';
 
-if (!isLoggedIn()) { header('Location: index.php'); exit; }
-
 // Detect language first
 $detection = detectLanguage();
 $lang = $detection['language'];
