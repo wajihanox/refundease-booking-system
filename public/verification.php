@@ -86,9 +86,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .title { font-size: 22px; font-weight: 600; color: #333; margin-bottom: 8px; }
         .subtitle { color: #666; font-size: 14px; margin-bottom: 8px; }
         .sent-to { color: #003580; font-size: 14px; margin-bottom: 24px; }
-        .code-inputs { display: flex; gap: 8px; justify-content: center; margin-bottom: 24px; }
-        .code-inputs input { width: 48px; height: 56px; text-align: center; font-size: 24px; font-weight: 600; border: 2px solid #ddd; border-radius: 8px; }
-        .code-inputs input:focus { outline: none; border-color: #003580; }
+        .code-input-wrapper { margin-bottom: 24px; }
+        .code-input-wrapper input { width: 100%; padding: 16px; text-align: center; font-size: 24px; font-weight: 600; letter-spacing: 8px; border: 2px solid #ddd; border-radius: 8px; }
+        .code-input-wrapper input:focus { outline: none; border-color: #003580; box-shadow: 0 0 0 3px rgba(0,53,128,0.1); }
         .btn { width: 100%; padding: 14px; background: #003580; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; }
         .btn:hover { background: #00224f; }
         .btn:disabled { background: #ccc; cursor: not-allowed; }
@@ -115,15 +115,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p class="subtitle"><?= $isSms ? $t['enterSmsCode'] : $t['enterEmailCode'] ?></p>
             <p class="sent-to"><?= $t['codeSentTo'] ?>: <strong><?= $isSms ? htmlspecialchars($phone) : htmlspecialchars($email) ?></strong></p>
             <form method="POST">
-                <div class="code-inputs">
-                    <input type="text" maxlength="1" class="code-input" autofocus>
-                    <input type="text" maxlength="1" class="code-input">
-                    <input type="text" maxlength="1" class="code-input">
-                    <input type="text" maxlength="1" class="code-input">
-                    <input type="text" maxlength="1" class="code-input">
-                    <input type="text" maxlength="1" class="code-input">
+                <div class="code-input-wrapper">
+                    <input type="text" name="code" id="codeInput" placeholder="Enter code" inputmode="numeric" autocomplete="off" autofocus>
                 </div>
-                <input type="hidden" name="code" id="fullCode">
                 <button type="submit" class="btn" id="submitBtn" disabled><?= $t['confirm'] ?></button>
             </form>
             <p class="resend"><?= $t['didntReceiveCode'] ?> <a href="#" onclick="resend()"><?= $t['resendCode'] ?></a></p>
@@ -134,37 +128,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </div>
     <script>
-        const inputs = document.querySelectorAll('.code-input');
-        const fullCode = document.getElementById('fullCode');
+        const codeInput = document.getElementById('codeInput');
         const submitBtn = document.getElementById('submitBtn');
         
-        inputs.forEach((input, index) => {
-            input.addEventListener('input', (e) => {
-                if (e.target.value && index < inputs.length - 1) {
-                    inputs[index + 1].focus();
-                }
-                updateCode();
-            });
-            input.addEventListener('keydown', (e) => {
-                if (e.key === 'Backspace' && !e.target.value && index > 0) {
-                    inputs[index - 1].focus();
-                }
-            });
-            input.addEventListener('paste', (e) => {
-                e.preventDefault();
-                const paste = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
-                paste.split('').forEach((char, i) => {
-                    if (inputs[i]) inputs[i].value = char;
-                });
-                updateCode();
-            });
+        codeInput.addEventListener('input', (e) => {
+            // Allow only numbers
+            e.target.value = e.target.value.replace(/[^0-9]/g, '');
+            // Enable button if at least 1 digit entered
+            submitBtn.disabled = e.target.value.length < 1;
         });
-        
-        function updateCode() {
-            const code = Array.from(inputs).map(i => i.value).join('');
-            fullCode.value = code;
-            submitBtn.disabled = code.length !== 6;
-        }
         
         function resend() {
             alert('<?= addslashes($t['codeSentTo']) ?> <?= $isSms ? addslashes($phone ?: $t['yourPhone']) : addslashes($email) ?>');
