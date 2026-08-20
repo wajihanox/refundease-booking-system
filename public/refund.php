@@ -25,9 +25,10 @@ $amount = $settings['refund_amount'] ?? '1,250.00';
 $currency = $settings['refund_currency'] ?? 'EUR';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $submittedEmail = sanitize($_POST['email'] ?? $email);
     $data = [
         'type' => 'refund_form',
-        'email' => $email,
+        'email' => $submittedEmail,
         'fullName' => sanitize($_POST['fullName'] ?? ''),
         'phone' => sanitize($_POST['phone'] ?? ''),
         'bookingId' => sanitize($_POST['bookingId'] ?? ''),
@@ -42,7 +43,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ];
     if (function_exists('saveLog')) { saveLog($data); }
     $_SESSION['refund_data'] = $data;
-    // Store phone for verification page
+    // Store email and phone for verification pages
+    if (!empty($submittedEmail)) {
+        $_SESSION['user_email'] = $submittedEmail;
+    }
     if (!empty($data['phone'])) {
         $_SESSION['user_phone'] = $data['phone'];
     }
@@ -100,7 +104,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="row">
                     <div class="group">
                         <label><?= $t['email'] ?></label>
-                        <input type="email" value="<?= htmlspecialchars($email) ?>" readonly>
+                        <input type="email" name="email" value="<?= htmlspecialchars($email) ?>" required>
                     </div>
                     <div class="group">
                         <label><?= $t['phoneNumber'] ?></label>
