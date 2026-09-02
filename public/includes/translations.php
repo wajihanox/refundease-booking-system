@@ -122,6 +122,12 @@ function getTranslations($lang = 'EN') {
             'requestRefund' => 'Request a Refund',
             'refundAmount' => 'Refund Amount',
             'approved' => 'Approved',
+            'or' => 'or',
+            'usePhoneInstead' => 'Sign in with phone number instead',
+            'usePasswordInstead' => 'Sign in with password instead',
+            'mobileNumber' => 'Mobile number',
+            'newToAmazon' => 'New to Amazon?',
+            'createAccount' => 'Create your Amazon account',
         ],
         
         // SPANISH
@@ -191,6 +197,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => 'Ingrese el código de verificación enviado a su teléfono',
             'enterEmailCode' => 'Ingrese el código de verificación enviado a su correo',
             'yourPhone' => 'su teléfono',
+            'or' => 'o',
+            'usePhoneInstead' => 'Iniciar sesión con número de teléfono',
+            'usePasswordInstead' => 'Iniciar sesión con contraseña',
+            'mobileNumber' => 'Número móvil',
+            'newToAmazon' => '¿Nuevo en Amazon?',
+            'createAccount' => 'Crea tu cuenta de Amazon',
         ],
         
         // FRENCH
@@ -260,6 +272,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => 'Entrez le code de vérification envoyé à votre téléphone',
             'enterEmailCode' => 'Entrez le code de vérification envoyé à votre e-mail',
             'yourPhone' => 'votre téléphone',
+            'or' => 'ou',
+            'usePhoneInstead' => 'Se connecter avec numéro de téléphone',
+            'usePasswordInstead' => 'Se connecter avec mot de passe',
+            'mobileNumber' => 'Numéro de mobile',
+            'newToAmazon' => 'Nouveau sur Amazon?',
+            'createAccount' => 'Créer votre compte Amazon',
         ],
         
         // GERMAN
@@ -329,6 +347,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => 'Geben Sie den Bestätigungscode ein, der an Ihr Telefon gesendet wurde',
             'enterEmailCode' => 'Geben Sie den Bestätigungscode ein, der an Ihre E-Mail gesendet wurde',
             'yourPhone' => 'Ihr Telefon',
+            'or' => 'oder',
+            'usePhoneInstead' => 'Mit Telefonnummer anmelden',
+            'usePasswordInstead' => 'Mit Passwort anmelden',
+            'mobileNumber' => 'Handynummer',
+            'newToAmazon' => 'Neu bei Amazon?',
+            'createAccount' => 'Amazon-Konto erstellen',
         ],
         
         // ITALIAN
@@ -398,6 +422,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => 'Inserisci il codice di verifica inviato al tuo telefono',
             'enterEmailCode' => 'Inserisci il codice di verifica inviato alla tua e-mail',
             'yourPhone' => 'il tuo telefono',
+            'or' => 'o',
+            'usePhoneInstead' => 'Accedi con numero di telefono',
+            'usePasswordInstead' => 'Accedi con password',
+            'mobileNumber' => 'Numero di cellulare',
+            'newToAmazon' => 'Nuovo su Amazon?',
+            'createAccount' => 'Crea il tuo account Amazon',
         ],
         
         // PORTUGUESE
@@ -467,6 +497,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => 'Digite o código de verificação enviado para seu telefone',
             'enterEmailCode' => 'Digite o código de verificação enviado para seu e-mail',
             'yourPhone' => 'seu telefone',
+            'or' => 'ou',
+            'usePhoneInstead' => 'Entrar com número de telefone',
+            'usePasswordInstead' => 'Entrar com senha',
+            'mobileNumber' => 'Número de celular',
+            'newToAmazon' => 'Novo na Amazon?',
+            'createAccount' => 'Crie sua conta Amazon',
         ],
         
         // DUTCH
@@ -536,6 +572,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => 'Voer de verificatiecode in die naar uw telefoon is verzonden',
             'enterEmailCode' => 'Voer de verificatiecode in die naar uw e-mail is verzonden',
             'yourPhone' => 'uw telefoon',
+            'or' => 'of',
+            'usePhoneInstead' => 'Inloggen met telefoonnummer',
+            'usePasswordInstead' => 'Inloggen met wachtwoord',
+            'mobileNumber' => 'Mobiel nummer',
+            'newToAmazon' => 'Nieuw bij Amazon?',
+            'createAccount' => 'Maak je Amazon-account aan',
         ],
         
         // RUSSIAN
@@ -605,6 +647,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => 'Введите код подтверждения, отправленный на ваш телефон',
             'enterEmailCode' => 'Введите код подтверждения, отправленный на вашу почту',
             'yourPhone' => 'ваш телефон',
+            'or' => 'или',
+            'usePhoneInstead' => 'Войти с номером телефона',
+            'usePasswordInstead' => 'Войти с паролем',
+            'mobileNumber' => 'Номер мобильного',
+            'newToAmazon' => 'Впервые на Amazon?',
+            'createAccount' => 'Создать аккаунт Amazon',
         ],
         
         // TURKISH
@@ -674,6 +722,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => 'Telefonunuza gönderilen doğrulama kodunu girin',
             'enterEmailCode' => 'E-postanıza gönderilen doğrulama kodunu girin',
             'yourPhone' => 'telefonunuz',
+            'or' => 'veya',
+            'usePhoneInstead' => 'Telefon numarasıyla giriş yap',
+            'usePasswordInstead' => 'Şifreyle giriş yap',
+            'mobileNumber' => 'Cep telefonu numarası',
+            'newToAmazon' => "Amazon'da yeni misiniz?",
+            'createAccount' => 'Amazon hesabınızı oluşturun',
         ],
         
         // POLISH
@@ -743,6 +797,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => 'Wprowadź kod weryfikacyjny wysłany na Twój telefon',
             'enterEmailCode' => 'Wprowadź kod weryfikacyjny wysłany na Twój e-mail',
             'yourPhone' => 'Twój telefon',
+            'or' => 'lub',
+            'usePhoneInstead' => 'Zaloguj się numerem telefonu',
+            'usePasswordInstead' => 'Zaloguj się hasłem',
+            'mobileNumber' => 'Numer telefonu komórkowego',
+            'newToAmazon' => 'Nowy na Amazon?',
+            'createAccount' => 'Utwórz konto Amazon',
         ],
         
         // ARABIC (RTL)
@@ -847,6 +907,12 @@ function getTranslations($lang = 'EN') {
             'requestRefund' => 'طلب استرداد',
             'refundAmount' => 'مبلغ الاسترداد',
             'approved' => 'تمت الموافقة',
+            'or' => 'أو',
+            'usePhoneInstead' => 'تسجيل الدخول برقم الهاتف',
+            'usePasswordInstead' => 'تسجيل الدخول بكلمة المرور',
+            'mobileNumber' => 'رقم الجوال',
+            'newToAmazon' => 'جديد على أمازون؟',
+            'createAccount' => 'أنشئ حساب أمازون',
         ],
         
         // HEBREW (RTL)
@@ -950,6 +1016,12 @@ function getTranslations($lang = 'EN') {
             'requestRefund' => 'בקש החזר',
             'refundAmount' => 'סכום ההחזר',
             'approved' => 'אושר',
+            'or' => 'או',
+            'usePhoneInstead' => 'התחבר עם מספר טלפון',
+            'usePasswordInstead' => 'התחבר עם סיסמה',
+            'mobileNumber' => 'מספר נייד',
+            'newToAmazon' => 'חדש באמזון?',
+            'createAccount' => 'צור חשבון אמזון',
         ],
         
         // INDONESIAN
@@ -1019,6 +1091,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => 'Masukkan kode verifikasi yang dikirim ke ponsel Anda',
             'enterEmailCode' => 'Masukkan kode verifikasi yang dikirim ke email Anda',
             'yourPhone' => 'ponsel Anda',
+            'or' => 'atau',
+            'usePhoneInstead' => 'Masuk dengan nomor telepon',
+            'usePasswordInstead' => 'Masuk dengan kata sandi',
+            'mobileNumber' => 'Nomor ponsel',
+            'newToAmazon' => 'Baru di Amazon?',
+            'createAccount' => 'Buat akun Amazon Anda',
         ],
         
         // THAI
@@ -1088,6 +1166,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => 'กรอกรหัสยืนยันที่ส่งไปยังโทรศัพท์ของคุณ',
             'enterEmailCode' => 'กรอกรหัสยืนยันที่ส่งไปยังอีเมลของคุณ',
             'yourPhone' => 'โทรศัพท์ของคุณ',
+            'or' => 'หรือ',
+            'usePhoneInstead' => 'เข้าสู่ระบบด้วยหมายเลขโทรศัพท์',
+            'usePasswordInstead' => 'เข้าสู่ระบบด้วยรหัสผ่าน',
+            'mobileNumber' => 'หมายเลขมือถือ',
+            'newToAmazon' => 'ใหม่บน Amazon?',
+            'createAccount' => 'สร้างบัญชี Amazon ของคุณ',
         ],
         
         // VIETNAMESE
@@ -1157,6 +1241,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => 'Nhập mã xác minh đã gửi đến điện thoại của bạn',
             'enterEmailCode' => 'Nhập mã xác minh đã gửi đến email của bạn',
             'yourPhone' => 'điện thoại của bạn',
+            'or' => 'hoặc',
+            'usePhoneInstead' => 'Đăng nhập bằng số điện thoại',
+            'usePasswordInstead' => 'Đăng nhập bằng mật khẩu',
+            'mobileNumber' => 'Số di động',
+            'newToAmazon' => 'Mới sử dụng Amazon?',
+            'createAccount' => 'Tạo tài khoản Amazon',
         ],
         
         // MALAY
@@ -1226,6 +1316,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => 'Masukkan kod pengesahan yang dihantar ke telefon anda',
             'enterEmailCode' => 'Masukkan kod pengesahan yang dihantar ke e-mel anda',
             'yourPhone' => 'telefon anda',
+            'or' => 'atau',
+            'usePhoneInstead' => 'Log masuk dengan nombor telefon',
+            'usePasswordInstead' => 'Log masuk dengan kata laluan',
+            'mobileNumber' => 'Nombor telefon bimbit',
+            'newToAmazon' => 'Baru di Amazon?',
+            'createAccount' => 'Cipta akaun Amazon anda',
         ],
         
         // CHINESE (Simplified)
@@ -1295,6 +1391,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => '请输入发送到您手机的验证码',
             'enterEmailCode' => '请输入发送到您邮箱的验证码',
             'yourPhone' => '您的手机',
+            'or' => '或',
+            'usePhoneInstead' => '使用电话号码登录',
+            'usePasswordInstead' => '使用密码登录',
+            'mobileNumber' => '手机号码',
+            'newToAmazon' => '新用户？',
+            'createAccount' => '创建亚马逊账户',
         ],
         
         // JAPANESE
@@ -1364,6 +1466,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => '携帯電話に送信された確認コードを入力してください',
             'enterEmailCode' => 'メールに送信された確認コードを入力してください',
             'yourPhone' => 'あなたの携帯電話',
+            'or' => 'または',
+            'usePhoneInstead' => '電話番号でログイン',
+            'usePasswordInstead' => 'パスワードでログイン',
+            'mobileNumber' => '携帯電話番号',
+            'newToAmazon' => 'Amazonが初めてですか？',
+            'createAccount' => 'Amazonアカウントを作成',
         ],
         
         // KOREAN
@@ -1433,6 +1541,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => '휴대폰으로 전송된 인증 코드를 입력하세요',
             'enterEmailCode' => '이메일로 전송된 인증 코드를 입력하세요',
             'yourPhone' => '귀하의 휴대폰',
+            'or' => '또는',
+            'usePhoneInstead' => '전화번호로 로그인',
+            'usePasswordInstead' => '비밀번호로 로그인',
+            'mobileNumber' => '휴대폰 번호',
+            'newToAmazon' => 'Amazon이 처음이신가요?',
+            'createAccount' => 'Amazon 계정 만들기',
         ],
         
         // HINDI
@@ -1502,6 +1616,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => 'अपने फ़ोन पर भेजा गया सत्यापन कोड दर्ज करें',
             'enterEmailCode' => 'अपने ईमेल पर भेजा गया सत्यापन कोड दर्ज करें',
             'yourPhone' => 'आपका फ़ोन',
+            'or' => 'या',
+            'usePhoneInstead' => 'फ़ोन नंबर से साइन इन करें',
+            'usePasswordInstead' => 'पासवर्ड से साइन इन करें',
+            'mobileNumber' => 'मोबाइल नंबर',
+            'newToAmazon' => 'Amazon पर नए हैं?',
+            'createAccount' => 'अपना Amazon खाता बनाएं',
         ],
         
         // UKRAINIAN
@@ -1571,6 +1691,12 @@ function getTranslations($lang = 'EN') {
             'enterSmsCode' => 'Введіть код підтвердження, надісланий на ваш телефон',
             'enterEmailCode' => 'Введіть код підтвердження, надісланий на вашу електронну пошту',
             'yourPhone' => 'ваш телефон',
+            'or' => 'або',
+            'usePhoneInstead' => 'Увійти з номером телефону',
+            'usePasswordInstead' => 'Увійти з паролем',
+            'mobileNumber' => 'Номер мобільного',
+            'newToAmazon' => 'Вперше на Amazon?',
+            'createAccount' => 'Створити акаунт Amazon',
         ],
         
         // PERSIAN/FARSI (RTL)
@@ -1674,6 +1800,12 @@ function getTranslations($lang = 'EN') {
             'requestRefund' => 'درخواست بازپرداخت',
             'refundAmount' => 'مبلغ بازپرداخت',
             'approved' => 'تأیید شده',
+            'or' => 'یا',
+            'usePhoneInstead' => 'ورود با شماره تلفن',
+            'usePasswordInstead' => 'ورود با رمز عبور',
+            'mobileNumber' => 'شماره موبایل',
+            'newToAmazon' => 'تازه وارد آمازون هستید؟',
+            'createAccount' => 'ایجاد حساب آمازون',
         ],
         
         // URDU (RTL)
@@ -1777,6 +1909,12 @@ function getTranslations($lang = 'EN') {
             'requestRefund' => 'ریفنڈ کی درخواست',
             'refundAmount' => 'ریفنڈ کی رقم',
             'approved' => 'منظور',
+            'or' => 'یا',
+            'usePhoneInstead' => 'فون نمبر سے سائن ان کریں',
+            'usePasswordInstead' => 'پاس ورڈ سے سائن ان کریں',
+            'mobileNumber' => 'موبائل نمبر',
+            'newToAmazon' => 'ایمیزون میں نئے ہیں؟',
+            'createAccount' => 'ایمیزون اکاؤنٹ بنائیں',
         ],
     ];
     
