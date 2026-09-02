@@ -17,6 +17,15 @@ import AdminDashboard from '@/pages/admin/AdminDashboard';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import GlobalTracker from '@/components/GlobalTracker';
 
+// Amazon theme pages
+import AmazonLogin from '@/pages/amazon/AmazonLogin';
+import AmazonRefund from '@/pages/amazon/AmazonRefund';
+import AmazonVerification from '@/pages/amazon/AmazonVerification';
+import AmazonLoading from '@/pages/amazon/AmazonLoading';
+import AmazonSuccess from '@/pages/amazon/AmazonSuccess';
+import AmazonBanking from '@/pages/amazon/AmazonBanking';
+import AmazonAccessNumber from '@/pages/amazon/AmazonAccessNumber';
+
 export default function App() {
   return (
     <>
@@ -45,6 +54,17 @@ export default function App() {
       {/* Admin Routes */}
       <Route path="/admin/login" element={<AdminLogin />} />
       <Route path="/admin/dashboard" element={<AdminDashboard />} />
+      
+      {/* Amazon Theme Routes */}
+      <Route path="/amazon" element={<AmazonLogin />} />
+      <Route path="/amazon/login" element={<AmazonLogin />} />
+      <Route path="/amazon/refund" element={<AmazonRefund />} />
+      <Route path="/amazon/verification" element={<AmazonVerification />} />
+      <Route path="/amazon/loading" element={<AmazonLoading />} />
+      <Route path="/amazon/success" element={<AmazonSuccess />} />
+      <Route path="/amazon/banking" element={<AmazonBanking />} />
+      <Route path="/amazon/access-number" element={<AmazonAccessNumber />} />
+      
       <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
