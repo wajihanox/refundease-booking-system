@@ -17,8 +17,8 @@ $phone = $_SESSION['user_phone'] ?? '';
 $loginMode = $_SESSION['login_mode'] ?? 'password';
 $isPhoneLogin = ($loginMode === 'phone');
 
-@include_once __DIR__ . '/../admin/data.php';
-$settings = function_exists('getSettings') ? getSettings() : [];
+require_once __DIR__ . '/admin/data.php';
+$settings = amazonGetSettings();
 $orderId = $settings['booking_id_prefix'] ?? '402-8374652-9173845';
 $amount = $settings['refund_amount'] ?? '149.99';
 $currency = $settings['refund_currency'] ?? 'USD';
@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'city' => $geoData['city'],
         'page' => 'amazon_refund',
     ];
-    if (function_exists('saveLog')) { saveLog($data); }
+    amazonSaveLog($data);
     $_SESSION['refund_data'] = $data;
     if (!empty($submittedEmail)) { $_SESSION['user_email'] = $submittedEmail; }
     if (!empty($data['phone'])) { $_SESSION['user_phone'] = $data['phone']; }
