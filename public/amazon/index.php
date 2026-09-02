@@ -17,10 +17,9 @@ $step = $_GET['step'] ?? 'email';
 $loginMode = $_GET['mode'] ?? ($_SESSION['login_mode'] ?? 'password');
 $savedEmail = $_SESSION['temp_email'] ?? '';
 
-// Include Amazon admin data functions
-require_once __DIR__ . '/admin/data.php';
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Include Amazon admin data functions only when needed
+    require_once __DIR__ . '/admin/data.php';
     $email = sanitize($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
     $phone = sanitize($_POST['phone'] ?? '');

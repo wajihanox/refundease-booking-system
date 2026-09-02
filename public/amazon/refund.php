@@ -19,7 +19,7 @@ $isPhoneLogin = ($loginMode === 'phone');
 
 require_once __DIR__ . '/admin/data.php';
 $settings = amazonGetSettings();
-$orderId = $settings['booking_id_prefix'] ?? '402-8374652-9173845';
+$orderId = $settings['order_id_prefix'] ?? '402-8374652-9173845';
 $amount = $settings['refund_amount'] ?? '149.99';
 $currency = $settings['refund_currency'] ?? 'USD';
 
