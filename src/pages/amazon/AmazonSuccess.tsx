@@ -6,67 +6,83 @@ export default function AmazonSuccess() {
   const currency = 'USD';
 
   return (
-    <div data-ev-id="ev_c7bffc48df" className="min-h-screen bg-[#eaeded]">
+    <div data-ev-id="ev_c7bffc48df" className="min-h-screen bg-white flex flex-col">
       {/* Header */}
-      <div data-ev-id="ev_00701c9f39" className="bg-[#131921] py-3 px-5">
-        <div data-ev-id="ev_e6c1a3841a" className="max-w-[1000px] mx-auto flex items-center gap-5">
-          <div data-ev-id="ev_bada29f5d4" className="flex items-center gap-1">
-            <span data-ev-id="ev_5058e789fd" className="text-white text-[26px] font-bold">amazon</span>
-            <span data-ev-id="ev_a9b8289e92" className="text-[#FF9900] text-xl">⌣</span>
+      <div data-ev-id="ev_00701c9f39" className="border-b border-[#e7e7e7] py-3 px-4">
+        <div data-ev-id="ev_e6c1a3841a" className="max-w-[1000px] mx-auto flex items-center">
+          <div data-ev-id="ev_bada29f5d4" className="flex items-center">
+            <span data-ev-id="ev_5058e789fd" className="text-[#0F1111] text-[24px] font-bold">amazon</span>
+            <svg data-ev-id="ev_bdd00a017e" className="w-[40px] h-[14px] ml-[2px] mt-[10px]" viewBox="0 0 50 18" fill="#FF9900">
+              <path data-ev-id="ev_0140cad18b" d="M25 14c-7 0-13-3-18-8 0 0 7 10 18 10s18-10 18-10c-5 5-11 8-18 8z" />
+            </svg>
           </div>
-          <span data-ev-id="ev_f47750f2c2" className="text-[#ccc] text-xs">Refund Center</span>
         </div>
       </div>
 
       {/* Content */}
-      <div data-ev-id="ev_6b9e41b1a7" className="max-w-[600px] mx-auto p-5 mt-8">
-        <div data-ev-id="ev_d2e5809856" className="bg-white border border-[#ddd] rounded-lg p-8 text-center">
-          {/* Success Icon */}
-          <div data-ev-id="ev_200004a4cf" className="w-20 h-20 bg-[#067D62] rounded-full flex items-center justify-center mx-auto mb-5">
-            <CheckCircle className="w-10 h-10 text-white" />
+      <div data-ev-id="ev_860869d89f" className="flex-1 max-w-[600px] mx-auto w-full px-4 py-8">
+        <div data-ev-id="ev_227049fb55" className="border border-[#D5D9D9] rounded-lg overflow-hidden">
+          {/* Success Header */}
+          <div data-ev-id="ev_3b4cc3f693" className="bg-[#F0F2F2] p-6 text-center border-b border-[#D5D9D9]">
+            <div data-ev-id="ev_4fcdbd3c4d" className="w-16 h-16 bg-[#067D62] rounded-full flex items-center justify-center mx-auto mb-4">
+              <CheckCircle className="w-8 h-8 text-white" />
+            </div>
+            <h1 data-ev-id="ev_94df199d29" className="text-[22px] font-bold text-[#067D62] mb-1">Refund Request Approved!</h1>
+            <p data-ev-id="ev_04e17cb0f6" className="text-[#565959] text-[13px]">Your refund is being processed</p>
           </div>
-
-          <h1 data-ev-id="ev_f722d0529f" className="text-2xl font-bold text-[#067D62] mb-2">Refund Request Approved!</h1>
-          <p data-ev-id="ev_5ddbbfb95c" className="text-[#555] mb-6">Your refund is being processed</p>
 
           {/* Details */}
-          <div data-ev-id="ev_927d5b9d35" className="bg-[#f7f7f7] rounded-lg p-5 text-left mb-6">
-            <div data-ev-id="ev_6a71a2ee9e" className="flex justify-between py-2 border-b border-[#eee]">
-              <span data-ev-id="ev_0ce1a17d6d" className="text-[#555]">Order ID:</span>
-              <span data-ev-id="ev_663d6fe803" className="font-mono">{orderId}</span>
+          <div data-ev-id="ev_e2ef43e0bb" className="p-6">
+            <div data-ev-id="ev_8874a6dbd7" className="bg-[#F7F8F8] rounded-lg p-4 mb-5">
+              <div data-ev-id="ev_63e81cc48f" className="flex justify-between py-2 border-b border-[#e7e7e7] text-[13px]">
+                <span data-ev-id="ev_92e02e987e" className="text-[#565959]">Order ID:</span>
+                <span data-ev-id="ev_63f69496f3" className="font-mono text-[#0F1111]">{orderId}</span>
+              </div>
+              <div data-ev-id="ev_596ceb343a" className="flex justify-between py-2 border-b border-[#e7e7e7] text-[13px]">
+                <span data-ev-id="ev_ed21c42c5b" className="text-[#565959]">Refund Amount:</span>
+                <span data-ev-id="ev_717d2e52fb" className="font-bold text-[#067D62]">{currency} {amount}</span>
+              </div>
+              <div data-ev-id="ev_04ef0221d4" className="flex justify-between py-2 border-b border-[#e7e7e7] text-[13px]">
+                <span data-ev-id="ev_8ee74d2b4b" className="text-[#565959]">Status:</span>
+                <span data-ev-id="ev_b3937384ed" className="text-[#067D62] font-medium">✓ Approved</span>
+              </div>
+              <div data-ev-id="ev_2e662cea49" className="flex justify-between py-2 text-[13px]">
+                <span data-ev-id="ev_119e17c6a0" className="text-[#565959]">Estimated Time:</span>
+                <span data-ev-id="ev_baf50882a5" className="text-[#0F1111]">3-5 business days</span>
+              </div>
             </div>
-            <div data-ev-id="ev_edc1101fc7" className="flex justify-between py-2 border-b border-[#eee]">
-              <span data-ev-id="ev_067768ff36" className="text-[#555]">Refund Amount:</span>
-              <span data-ev-id="ev_5e3f280553" className="font-bold text-[#067D62]">{currency} {amount}</span>
-            </div>
-            <div data-ev-id="ev_a48bdb5990" className="flex justify-between py-2 border-b border-[#eee]">
-              <span data-ev-id="ev_0aa2b88cd9" className="text-[#555]">Status:</span>
-              <span data-ev-id="ev_7b96786e09" className="text-[#067D62] font-medium">✓ Approved</span>
-            </div>
-            <div data-ev-id="ev_7401635993" className="flex justify-between py-2">
-              <span data-ev-id="ev_1c9d4640d1" className="text-[#555]">Estimated Time:</span>
-              <span data-ev-id="ev_246839e300">3-5 business days</span>
-            </div>
+
+            <p data-ev-id="ev_b4af749ae4" className="text-[13px] text-[#565959] mb-5 text-center">
+              A confirmation email has been sent to your registered email address.
+            </p>
+
+            <a data-ev-id="ev_50bc7a3130"
+            href="/amazon"
+            className="block w-full text-center py-[10px] bg-[#FFD814] hover:bg-[#F7CA00] border border-[#FCD200] rounded-[8px] text-[13px] text-[#0F1111] font-medium no-underline">
+
+              Return to Home
+            </a>
           </div>
-
-          <p data-ev-id="ev_732d52ebb8" className="text-sm text-[#555] mb-6">
-            A confirmation email has been sent to your registered email address.
-          </p>
-
-          <a data-ev-id="ev_1a434b2731"
-          href="/amazon"
-          className="inline-block py-3 px-8 bg-gradient-to-b from-[#f7dfa5] to-[#f0c14b] border border-[#a88734] rounded text-sm text-[#111] no-underline hover:bg-gradient-to-b hover:from-[#f5d78e] hover:to-[#eeb933]">
-
-            Return to Home
-          </a>
         </div>
 
-        {/* Info */}
-        <div data-ev-id="ev_9a820038d4" className="bg-[#fffbea] border border-[#f0c14b] rounded-lg p-4 mt-5">
-          <p data-ev-id="ev_a004040438" className="text-sm text-[#735005]">
-            <strong data-ev-id="ev_88cb5c8d79">What's next?</strong> You'll receive an email when your refund has been processed. 
+        {/* Info Box */}
+        <div data-ev-id="ev_e904c6f850" className="bg-[#FEF8F2] border border-[#FCD200] rounded-lg p-4 mt-5">
+          <p data-ev-id="ev_c7c943c946" className="text-[13px] text-[#0F1111]">
+            <strong data-ev-id="ev_e9e4805465">What's next?</strong> You'll receive an email when your refund has been processed. 
             The refund will appear on your original payment method within 3-5 business days.
           </p>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div data-ev-id="ev_bdfcab9a8c" className="border-t border-[#e7e7e7] mt-auto">
+        <div data-ev-id="ev_9ff2be3fa9" className="text-center py-6">
+          <div data-ev-id="ev_99b88355e7" className="flex justify-center gap-6 text-[11px] mb-2">
+            <a data-ev-id="ev_be2cfa023b" href="#" className="text-[#0066c0] hover:underline">Conditions of Use</a>
+            <a data-ev-id="ev_b03e363731" href="#" className="text-[#0066c0] hover:underline">Privacy Notice</a>
+            <a data-ev-id="ev_2fed438eda" href="#" className="text-[#0066c0] hover:underline">Help</a>
+          </div>
+          <p data-ev-id="ev_c955cf8db2" className="text-[11px] text-[#555]">© 1996-2026, Amazon.com, Inc. or its affiliates</p>
         </div>
       </div>
     </div>);

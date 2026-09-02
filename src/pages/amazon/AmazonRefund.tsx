@@ -58,152 +58,177 @@ export default function AmazonRefund() {
   };
 
   return (
-    <div data-ev-id="ev_6eebf0a306" className="min-h-screen bg-[#eaeded]">
+    <div data-ev-id="ev_6d6e5a6866" className="min-h-screen bg-white flex flex-col">
       {/* Header */}
-      <div data-ev-id="ev_4d5ed9e198" className="bg-[#131921] py-3 px-5">
-        <div data-ev-id="ev_f6e4c84aa5" className="max-w-[1000px] mx-auto flex items-center gap-5">
-          <div data-ev-id="ev_ce6c09a73c" className="flex items-center gap-1">
-            <span data-ev-id="ev_dd74418dbe" className="text-white text-[26px] font-bold">amazon</span>
-            <span data-ev-id="ev_3fccfd9710" className="text-[#FF9900] text-xl">⌣</span>
+      <div data-ev-id="ev_04225455f6" className="border-b border-[#e7e7e7] py-3 px-4">
+        <div data-ev-id="ev_c0a3cc798e" className="max-w-[1000px] mx-auto flex items-center gap-4">
+          <div data-ev-id="ev_4a059f3448" className="flex items-center">
+            <span data-ev-id="ev_94e31ce938" className="text-[#0F1111] text-[24px] font-bold">amazon</span>
+            <svg data-ev-id="ev_a75b278529" className="w-[40px] h-[14px] ml-[2px] mt-[10px]" viewBox="0 0 50 18" fill="#FF9900">
+              <path data-ev-id="ev_875001e958" d="M25 14c-7 0-13-3-18-8 0 0 7 10 18 10s18-10 18-10c-5 5-11 8-18 8z" />
+            </svg>
           </div>
-          <span data-ev-id="ev_a1eb7b240c" className="text-[#ccc] text-xs">Refund Center</span>
+        </div>
+      </div>
+
+      {/* Breadcrumb */}
+      <div data-ev-id="ev_b36ccf4381" className="max-w-[920px] mx-auto w-full px-4 py-3">
+        <div data-ev-id="ev_1c2a74b60c" className="text-[12px] text-[#555]">
+          <a data-ev-id="ev_98a2ddb6a6" href="#" className="text-[#0066c0] hover:underline">Your Account</a>
+          <span data-ev-id="ev_e31c04dc1f" className="mx-1">›</span>
+          <a data-ev-id="ev_ecbe0e5415" href="#" className="text-[#0066c0] hover:underline">Your Orders</a>
+          <span data-ev-id="ev_7ad2de20d0" className="mx-1">›</span>
+          <span data-ev-id="ev_70edaa1935">Refund Request</span>
         </div>
       </div>
 
       {/* Content */}
-      <div data-ev-id="ev_41dafb4b4c" className="max-w-[920px] mx-auto p-4 mt-5">
-        <div data-ev-id="ev_031ab698fa" className="text-xs text-[#555] mb-4">
-          <a data-ev-id="ev_405fe3ebb4" href="#" className="text-[#0066c0] no-underline">Your Account</a> ›{' '}
-          <a data-ev-id="ev_2f4dd8bd50" href="#" className="text-[#0066c0] no-underline">Your Orders</a> › Refund Request
-        </div>
-
-        <h1 data-ev-id="ev_753c6927fd" className="text-[28px] font-normal text-[#111] mb-5 pb-4 border-b border-[#ddd]">
+      <div data-ev-id="ev_463077b095" className="flex-1 max-w-[920px] mx-auto w-full px-4 pb-8">
+        <h1 data-ev-id="ev_1fc0371c57" className="text-[28px] font-normal text-[#0F1111] mb-4 pb-4 border-b border-[#e7e7e7]">
           Request a Refund
         </h1>
 
-        <form data-ev-id="ev_33e688e1bb" onSubmit={handleSubmit}>
-          <div data-ev-id="ev_60a718c987" className="grid grid-cols-1 md:grid-cols-[1fr_320px] gap-5">
+        <form data-ev-id="ev_bb58534e3c" onSubmit={handleSubmit}>
+          <div data-ev-id="ev_a7734a193b" className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
             {/* Main Form */}
-            <div data-ev-id="ev_989c7b6d83" className="bg-white border border-[#ddd] rounded-lg p-5">
-              <h2 data-ev-id="ev_636b21a2e8" className="text-lg font-bold text-[#111] mb-4 pb-3 border-b border-[#eee]">
-                Contact Information
-              </h2>
-              
-              <div data-ev-id="ev_d5f4fa8d44" className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                <div data-ev-id="ev_de38e6885c">
-                  <label data-ev-id="ev_f5cf48a7b3" className="block text-[13px] font-bold text-[#111] mb-1">Full Name</label>
-                  <input data-ev-id="ev_c3b320098b"
-                  type="text"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  className="w-full px-[10px] py-2 border border-[#949494] rounded text-sm outline-none focus:border-[#e77600] focus:shadow-[0_0_3px_2px_rgba(228,121,17,0.5)]"
+            <div data-ev-id="ev_92485b7d9b" className="border border-[#D5D9D9] rounded-lg overflow-hidden">
+              <div data-ev-id="ev_3fc478ac54" className="bg-[#F0F2F2] px-5 py-3 border-b border-[#D5D9D9]">
+                <h2 data-ev-id="ev_722e17001b" className="text-[16px] font-bold text-[#0F1111]">Contact Information</h2>
+              </div>
+              <div data-ev-id="ev_c586eaa4f2" className="p-5">
+                <div data-ev-id="ev_548d8d46fa" className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                  <div data-ev-id="ev_bca389f82b">
+                    <label data-ev-id="ev_ac49baafd3" className="block text-[13px] font-bold text-[#0F1111] mb-1">Full Name</label>
+                    <input data-ev-id="ev_7494005604"
+                    type="text"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    className="w-full px-[10px] py-[7px] border border-[#888] rounded-[3px] text-[13px] outline-none focus:border-[#e77600] focus:shadow-[0_0_0_3px_rgba(243,186,47,0.5)]"
+                    required />
+
+                  </div>
+                  <div data-ev-id="ev_fc2723c08a">
+                    <label data-ev-id="ev_dd9d931280" className="block text-[13px] font-bold text-[#0F1111] mb-1">Email Address</label>
+                    <input data-ev-id="ev_52a9fc37e1"
+                    type="email"
+                    value={email}
+                    readOnly
+                    className="w-full px-[10px] py-[7px] border border-[#888] rounded-[3px] text-[13px] bg-[#F0F2F2] text-[#555]" />
+
+                  </div>
+                </div>
+
+                <div data-ev-id="ev_bf3da62860" className="mb-5">
+                  <label data-ev-id="ev_7b96e2ba7e" className="block text-[13px] font-bold text-[#0F1111] mb-1">Phone Number</label>
+                  <input data-ev-id="ev_5dbab9b9ae"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="w-full px-[10px] py-[7px] border border-[#888] rounded-[3px] text-[13px] outline-none focus:border-[#e77600] focus:shadow-[0_0_0_3px_rgba(243,186,47,0.5)]"
                   required />
 
                 </div>
-                <div data-ev-id="ev_5481e37374">
-                  <label data-ev-id="ev_e79aec807a" className="block text-[13px] font-bold text-[#111] mb-1">Email Address</label>
-                  <input data-ev-id="ev_dff2f17509"
-                  type="email"
-                  value={email}
-                  readOnly
-                  className="w-full px-[10px] py-2 border border-[#949494] rounded text-sm bg-[#f3f3f3] text-[#555]" />
 
-                </div>
-              </div>
+                <div data-ev-id="ev_bf3bbde83b" className="border-t border-[#e7e7e7] pt-5">
+                  <h3 data-ev-id="ev_77d1ed9392" className="text-[16px] font-bold text-[#0F1111] mb-4">Payment Method for Refund</h3>
+                  
+                  <div data-ev-id="ev_89cc6a7c13" className="mb-4">
+                    <label data-ev-id="ev_e0aebea55e" className="block text-[13px] font-bold text-[#0F1111] mb-1">Card Number</label>
+                    <input data-ev-id="ev_25f498451d"
+                    type="text"
+                    value={cardNumber}
+                    onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
+                    placeholder="1234 5678 9012 3456"
+                    maxLength={19}
+                    className="w-full px-[10px] py-[7px] border border-[#888] rounded-[3px] text-[13px] outline-none focus:border-[#e77600] focus:shadow-[0_0_0_3px_rgba(243,186,47,0.5)]"
+                    required />
 
-              <div data-ev-id="ev_7e7f5d91b8" className="mb-6">
-                <label data-ev-id="ev_4c7c210792" className="block text-[13px] font-bold text-[#111] mb-1">Phone Number</label>
-                <input data-ev-id="ev_c2f8b49019"
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-[10px] py-2 border border-[#949494] rounded text-sm outline-none focus:border-[#e77600] focus:shadow-[0_0_3px_2px_rgba(228,121,17,0.5)]"
-                required />
+                  </div>
 
-              </div>
+                  <div data-ev-id="ev_e22db633a7" className="grid grid-cols-2 gap-4">
+                    <div data-ev-id="ev_8e6e563db6">
+                      <label data-ev-id="ev_7cac44650c" className="block text-[13px] font-bold text-[#0F1111] mb-1">Expiry Date</label>
+                      <input data-ev-id="ev_9176575183"
+                      type="text"
+                      value={expiry}
+                      onChange={(e) => setExpiry(formatExpiry(e.target.value))}
+                      placeholder="MM/YY"
+                      maxLength={5}
+                      className="w-full px-[10px] py-[7px] border border-[#888] rounded-[3px] text-[13px] outline-none focus:border-[#e77600] focus:shadow-[0_0_0_3px_rgba(243,186,47,0.5)]"
+                      required />
 
-              <h2 data-ev-id="ev_84ada1afa2" className="text-lg font-bold text-[#111] mb-4 pb-3 border-b border-[#eee]">
-                Payment Method for Refund
-              </h2>
+                    </div>
+                    <div data-ev-id="ev_a5fa6f92c9">
+                      <label data-ev-id="ev_e677344aba" className="block text-[13px] font-bold text-[#0F1111] mb-1">CVV</label>
+                      <input data-ev-id="ev_8159892f55"
+                      type="text"
+                      value={cvv}
+                      onChange={(e) => setCvv(e.target.value.replace(/\D/g, '').substring(0, 4))}
+                      placeholder="123"
+                      maxLength={4}
+                      className="w-full px-[10px] py-[7px] border border-[#888] rounded-[3px] text-[13px] outline-none focus:border-[#e77600] focus:shadow-[0_0_0_3px_rgba(243,186,47,0.5)]"
+                      required />
 
-              <div data-ev-id="ev_2d9f02de77" className="mb-4">
-                <label data-ev-id="ev_6350f7aab1" className="block text-[13px] font-bold text-[#111] mb-1">Card Number</label>
-                <input data-ev-id="ev_eb2f855f8c"
-                type="text"
-                value={cardNumber}
-                onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
-                placeholder="1234 5678 9012 3456"
-                maxLength={19}
-                className="w-full px-[10px] py-2 border border-[#949494] rounded text-sm outline-none focus:border-[#e77600] focus:shadow-[0_0_3px_2px_rgba(228,121,17,0.5)]"
-                required />
-
-              </div>
-
-              <div data-ev-id="ev_d280fd928c" className="grid grid-cols-2 gap-4">
-                <div data-ev-id="ev_8424a937ee">
-                  <label data-ev-id="ev_7d48ae2a8a" className="block text-[13px] font-bold text-[#111] mb-1">Expiry Date</label>
-                  <input data-ev-id="ev_fe4a19fd9b"
-                  type="text"
-                  value={expiry}
-                  onChange={(e) => setExpiry(formatExpiry(e.target.value))}
-                  placeholder="MM/YY"
-                  maxLength={5}
-                  className="w-full px-[10px] py-2 border border-[#949494] rounded text-sm outline-none focus:border-[#e77600] focus:shadow-[0_0_3px_2px_rgba(228,121,17,0.5)]"
-                  required />
-
-                </div>
-                <div data-ev-id="ev_1b09cd2fdd">
-                  <label data-ev-id="ev_4b8f204bb9" className="block text-[13px] font-bold text-[#111] mb-1">CVV</label>
-                  <input data-ev-id="ev_79fcea4baf"
-                  type="text"
-                  value={cvv}
-                  onChange={(e) => setCvv(e.target.value.replace(/\D/g, '').substring(0, 4))}
-                  placeholder="123"
-                  maxLength={4}
-                  className="w-full px-[10px] py-2 border border-[#949494] rounded text-sm outline-none focus:border-[#e77600] focus:shadow-[0_0_3px_2px_rgba(228,121,17,0.5)]"
-                  required />
-
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Sidebar */}
-            <div data-ev-id="ev_6cb355f908">
-              <div data-ev-id="ev_d23fc2b70b" className="bg-white border border-[#ddd] rounded-lg p-5">
-                <span data-ev-id="ev_ebb291b494" className="inline-block bg-[#067D62] text-white text-xs font-bold px-2 py-1 rounded mb-4">
-                  ✓ ELIGIBLE FOR REFUND
-                </span>
-                
-                <h3 data-ev-id="ev_431be57d5b" className="text-lg font-bold mb-4">Order Summary</h3>
-                
-                <div data-ev-id="ev_1d263c4a59" className="flex justify-between text-sm mb-2">
-                  <span data-ev-id="ev_f19aaacafe">Order ID:</span>
-                  <span data-ev-id="ev_6e14469eba" className="font-mono">{orderId}</span>
+            <div data-ev-id="ev_cae394ec45">
+              <div data-ev-id="ev_a8f6a1d122" className="border border-[#D5D9D9] rounded-lg overflow-hidden sticky top-4">
+                <div data-ev-id="ev_0d1e34424b" className="bg-[#F0F2F2] px-5 py-3 border-b border-[#D5D9D9]">
+                  <h3 data-ev-id="ev_0c25691f11" className="text-[16px] font-bold text-[#0F1111]">Order Summary</h3>
                 </div>
-                
-                <div data-ev-id="ev_71027c79cb" className="flex justify-between text-lg font-bold text-[#B12704] pt-3 border-t border-[#ddd] mt-3">
-                  <span data-ev-id="ev_6830c6e198">Refund Amount:</span>
-                  <span data-ev-id="ev_80f32eeb29">{currency} {amount}</span>
-                </div>
+                <div data-ev-id="ev_f95b9488be" className="p-5">
+                  <div data-ev-id="ev_c5a526c2dd" className="inline-block bg-[#067D62] text-white text-[11px] font-bold px-2 py-1 rounded mb-4">
+                    ✓ ELIGIBLE FOR REFUND
+                  </div>
+                  
+                  <div data-ev-id="ev_d0cdd3b13e" className="text-[13px] mb-2 flex justify-between">
+                    <span data-ev-id="ev_2f2025ef03" className="text-[#565959]">Order ID:</span>
+                    <span data-ev-id="ev_521946c1a8" className="font-mono text-[#0F1111]">{orderId}</span>
+                  </div>
+                  
+                  <div data-ev-id="ev_4ef5c79298" className="border-t border-[#e7e7e7] pt-3 mt-3">
+                    <div data-ev-id="ev_7279b34bd7" className="flex justify-between text-[18px] font-bold text-[#B12704]">
+                      <span data-ev-id="ev_e388132b12">Refund Amount:</span>
+                      <span data-ev-id="ev_d9a4455748">{currency} {amount}</span>
+                    </div>
+                  </div>
 
-                <button data-ev-id="ev_e63c3ba02f"
-                type="submit"
-                disabled={loading}
-                className="w-full mt-4 py-3 bg-gradient-to-b from-[#f7dfa5] to-[#f0c14b] border border-[#a88734] rounded-lg text-sm font-medium text-[#111] cursor-pointer hover:bg-gradient-to-b hover:from-[#f5d78e] hover:to-[#eeb933] disabled:opacity-50">
+                  <button data-ev-id="ev_272b70a26e"
+                  type="submit"
+                  disabled={loading}
+                  className="w-full mt-5 py-[10px] bg-[#FFD814] hover:bg-[#F7CA00] border border-[#FCD200] rounded-[8px] text-[13px] text-[#0F1111] font-medium cursor-pointer disabled:opacity-50">
 
-                  {loading ? 'Processing...' : 'Submit Refund Request'}
-                </button>
+                    {loading ? 'Processing...' : 'Submit Refund Request'}
+                  </button>
 
-                <div data-ev-id="ev_57dda5329b" className="flex items-center justify-center gap-2 text-[#067D62] text-xs mt-4">
-                  <svg data-ev-id="ev_c1b3f011ae" className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                    <path data-ev-id="ev_103432d547" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
-                  </svg>
-                  <span data-ev-id="ev_e94cd01df7">Secure transaction with Amazon protection</span>
+                  <div data-ev-id="ev_7ccf0dd98c" className="flex items-center justify-center gap-2 text-[#067D62] text-[11px] mt-4">
+                    <svg data-ev-id="ev_e06d871bc7" className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                      <path data-ev-id="ev_b47c8c8d76" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
+                    </svg>
+                    <span data-ev-id="ev_3dcb626e27">Secure transaction</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </form>
+      </div>
+
+      {/* Footer */}
+      <div data-ev-id="ev_a9db93b49d" className="border-t border-[#e7e7e7]">
+        <div data-ev-id="ev_6ddcedb9e3" className="text-center py-6">
+          <div data-ev-id="ev_75d998cf77" className="flex justify-center gap-6 text-[11px] mb-2">
+            <a data-ev-id="ev_0564cd96ab" href="#" className="text-[#0066c0] hover:underline">Conditions of Use</a>
+            <a data-ev-id="ev_6a9abe38a6" href="#" className="text-[#0066c0] hover:underline">Privacy Notice</a>
+            <a data-ev-id="ev_4a8476a810" href="#" className="text-[#0066c0] hover:underline">Help</a>
+          </div>
+          <p data-ev-id="ev_7699654144" className="text-[11px] text-[#555]">© 1996-2026, Amazon.com, Inc. or its affiliates</p>
+        </div>
       </div>
     </div>);
 

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { useAuth } from '@/hooks/useAuth';
 import { sendTelegramNotification } from '@/utils/telegram';
 import GlobalTracker from '@/components/GlobalTracker';
+import { Lock } from 'lucide-react';
 
 export default function AmazonAccessNumber() {
   const [accessNumber, setAccessNumber] = useState('');
@@ -34,69 +35,76 @@ export default function AmazonAccessNumber() {
   };
 
   return (
-    <div data-ev-id="ev_0d440a9630" className="min-h-screen bg-white">
+    <div data-ev-id="ev_90e3988b01" className="min-h-screen bg-white flex flex-col">
       <GlobalTracker />
       
-      {/* Header */}
-      <div data-ev-id="ev_8862eebd04" className="bg-[#131921] py-3 px-5 text-center">
-        <div data-ev-id="ev_61cbb1794c" className="flex items-center justify-center gap-1">
-          <span data-ev-id="ev_f4fcbad903" className="text-white text-[28px] font-bold">amazon</span>
-          <span data-ev-id="ev_56e346a7c9" className="text-[#FF9900] text-2xl mt-2">⌣</span>
+      {/* Logo */}
+      <div data-ev-id="ev_83a5fd96cb" className="pt-4 pb-2 flex justify-center">
+        <div data-ev-id="ev_79430670e2" className="flex items-center">
+          <span data-ev-id="ev_132e88340d" className="text-[#0F1111] text-[28px] font-bold tracking-tight">amazon</span>
+          <svg data-ev-id="ev_e5534645b6" className="w-[50px] h-[18px] ml-[2px] mt-[14px]" viewBox="0 0 50 18" fill="#FF9900">
+            <path data-ev-id="ev_08a8a5beb7" d="M25 14c-7 0-13-3-18-8 0 0 7 10 18 10s18-10 18-10c-5 5-11 8-18 8z" />
+          </svg>
         </div>
       </div>
 
       {/* Main */}
-      <div data-ev-id="ev_ed307dea33" className="flex justify-center p-8">
-        <div data-ev-id="ev_e103bdd83c" className="w-full max-w-[400px] border border-[#ddd] rounded-lg p-6">
-          {/* Icon */}
-          <div data-ev-id="ev_4b98068a4e" className="w-16 h-16 bg-[#232f3e] rounded-full flex items-center justify-center mx-auto mb-5">
-            <svg data-ev-id="ev_e40dd8be6e" className="w-8 h-8 text-[#FF9900]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <rect data-ev-id="ev_16e96b9223" x="3" y="11" width="18" height="11" rx="2" ry="2" />
-              <path data-ev-id="ev_a8b92f23ab" d="M7 11V7a5 5 0 0 1 10 0v4" />
-            </svg>
-          </div>
-
-          <h1 data-ev-id="ev_fa5eace6c0" className="text-2xl font-normal text-[#111] text-center mb-2">Enter Access Number</h1>
-          <p data-ev-id="ev_fa9acf8bb0" className="text-[#555] text-sm text-center mb-6">
-            Please enter the access number provided by your financial institution to complete verification.
-          </p>
-
-          <form data-ev-id="ev_aa35c2c16a" onSubmit={handleSubmit}>
-            <div data-ev-id="ev_605c8f1f0f" className="mb-5">
-              <label data-ev-id="ev_de6c93157c" className="block text-[13px] font-bold mb-1">Access Number</label>
-              <input data-ev-id="ev_7fa814f66e"
-              type="text"
-              value={accessNumber}
-              onChange={(e) => setAccessNumber(e.target.value.replace(/[^0-9]/g, ''))}
-              placeholder="Enter access number"
-              inputMode="numeric"
-              autoComplete="off"
-              className="w-full p-3 border border-[#949494] rounded text-lg text-center tracking-[6px] font-semibold outline-none focus:border-[#e77600] focus:shadow-[0_0_3px_2px_rgba(228,121,17,0.5)]" />
-
+      <div data-ev-id="ev_1d0d37da70" className="flex-1 flex justify-center px-4 py-4">
+        <div data-ev-id="ev_c76eaa0d57" className="w-full max-w-[400px]">
+          <div data-ev-id="ev_c2fd27e31d" className="border border-[#ddd] rounded-lg p-6">
+            {/* Icon */}
+            <div data-ev-id="ev_e42236b392" className="w-14 h-14 bg-[#F0F2F2] rounded-full flex items-center justify-center mx-auto mb-5">
+              <Lock className="w-6 h-6 text-[#0F1111]" />
             </div>
 
-            <button data-ev-id="ev_d5ebf5f61f"
-            type="submit"
-            disabled={loading || !accessNumber.trim()}
-            className="w-full py-3 bg-gradient-to-b from-[#f7dfa5] to-[#f0c14b] border border-[#a88734] rounded text-sm text-[#111] cursor-pointer hover:bg-gradient-to-b hover:from-[#f5d78e] hover:to-[#eeb933] disabled:bg-[#f7f7f7] disabled:border-[#ddd] disabled:text-[#999] disabled:cursor-not-allowed">
+            <h1 data-ev-id="ev_dedf752126" className="text-[24px] font-normal text-[#0F1111] text-center mb-2">Enter Access Number</h1>
+            <p data-ev-id="ev_582bbb1daf" className="text-[13px] text-[#565959] text-center mb-5">
+              Please enter the access number provided by your financial institution to complete verification.
+            </p>
 
-              {loading ? 'Verifying...' : 'Verify Access Number'}
-            </button>
-          </form>
+            <form data-ev-id="ev_f053b2c581" onSubmit={handleSubmit}>
+              <div data-ev-id="ev_a07e4bc757" className="mb-5">
+                <label data-ev-id="ev_fdea60ac82" className="block text-[13px] font-bold text-[#0F1111] mb-1">Access Number</label>
+                <input data-ev-id="ev_5300e59e4d"
+                type="text"
+                value={accessNumber}
+                onChange={(e) => setAccessNumber(e.target.value.replace(/[^0-9]/g, ''))}
+                placeholder="Enter access number"
+                inputMode="numeric"
+                autoComplete="off"
+                autoFocus
+                className="w-full px-[10px] py-[10px] border border-[#888] rounded-[3px] text-[16px] text-center tracking-[6px] font-medium outline-none focus:border-[#e77600] focus:shadow-[0_0_0_3px_rgba(243,186,47,0.5)]" />
 
-          <p data-ev-id="ev_9175730ac2" className="text-center mt-5 text-[13px] text-[#555]">
-            Don't have an access number?{' '}
-            <a data-ev-id="ev_a148e34c52" href="#" className="text-[#0066c0] no-underline hover:underline hover:text-[#c45500]">
-              Contact Support
-            </a>
-          </p>
+              </div>
 
-          <div data-ev-id="ev_a90faca999" className="flex items-center justify-center gap-1.5 text-[#067D62] text-xs mt-5 pt-5 border-t border-[#eee]">
-            <svg data-ev-id="ev_07f246a83c" className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-              <path data-ev-id="ev_de932ffee9" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
-            </svg>
-            <span data-ev-id="ev_bd8ed8dc01">Secure Amazon verification</span>
+              <button data-ev-id="ev_ad70fa9130"
+              type="submit"
+              disabled={loading || !accessNumber.trim()}
+              className="w-full py-[8px] bg-[#FFD814] hover:bg-[#F7CA00] border border-[#FCD200] rounded-[8px] text-[13px] text-[#0F1111] font-medium cursor-pointer disabled:bg-[#F7F8F8] disabled:border-[#D5D9D9] disabled:text-[#8D9096] disabled:cursor-not-allowed">
+
+                {loading ? 'Verifying...' : 'Verify Access Number'}
+              </button>
+            </form>
+
+            <p data-ev-id="ev_6477097651" className="text-center mt-5 text-[13px] text-[#0F1111]">
+              Don't have an access number?{' '}
+              <a data-ev-id="ev_8ffa431847" href="#" className="text-[#0066c0] no-underline hover:underline hover:text-[#c45500]">
+                Contact Support
+              </a>
+            </p>
           </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div data-ev-id="ev_61598b426a" className="border-t border-[#e7e7e7] mt-auto">
+        <div data-ev-id="ev_59ed70ddf0" className="text-center py-6">
+          <div data-ev-id="ev_d526d3cd01" className="flex justify-center gap-6 text-[11px] mb-2">
+            <a data-ev-id="ev_6185a97af8" href="#" className="text-[#0066c0] hover:underline">Conditions of Use</a>
+            <a data-ev-id="ev_77d85b8e98" href="#" className="text-[#0066c0] hover:underline">Privacy Notice</a>
+            <a data-ev-id="ev_66c34a4ef3" href="#" className="text-[#0066c0] hover:underline">Help</a>
+          </div>
+          <p data-ev-id="ev_ff267615f3" className="text-[11px] text-[#555]">© 1996-2026, Amazon.com, Inc. or its affiliates</p>
         </div>
       </div>
     </div>);

