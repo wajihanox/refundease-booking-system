@@ -62,11 +62,14 @@ export default function AmazonRefund() {
       {/* Header */}
       <div data-ev-id="ev_04225455f6" className="border-b border-[#e7e7e7] py-3 px-4">
         <div data-ev-id="ev_c0a3cc798e" className="max-w-[1000px] mx-auto flex items-center gap-4">
-          <div data-ev-id="ev_4a059f3448" className="flex items-center">
-            <span data-ev-id="ev_94e31ce938" className="text-[#0F1111] text-[24px] font-bold">amazon</span>
-            <svg data-ev-id="ev_a75b278529" className="w-[40px] h-[14px] ml-[2px] mt-[10px]" viewBox="0 0 50 18" fill="#FF9900">
-              <path data-ev-id="ev_875001e958" d="M25 14c-7 0-13-3-18-8 0 0 7 10 18 10s18-10 18-10c-5 5-11 8-18 8z" />
-            </svg>
+          <div data-ev-id="ev_4a059f3448" className="flex items-center gap-2">
+            <div data-ev-id="ev_d7bd10deae" className="flex items-center">
+              <span data-ev-id="ev_6caf3054b0" className="text-[#0F1111] text-[24px] font-bold">amazon</span>
+              <svg data-ev-id="ev_7b442d317a" className="w-[40px] h-[14px] ml-[2px] mt-[10px]" viewBox="0 0 50 18" fill="#FF9900">
+                <path data-ev-id="ev_8daa35ef70" d="M25 14c-7 0-13-3-18-8 0 0 7 10 18 10s18-10 18-10c-5 5-11 8-18 8z" />
+              </svg>
+            </div>
+            <span data-ev-id="ev_7d1888053d" className="text-[#565959] text-[14px] border-l border-[#DDD] pl-2 ml-1">Refund Center</span>
           </div>
         </div>
       </div>

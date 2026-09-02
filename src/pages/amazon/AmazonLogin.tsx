@@ -44,12 +44,14 @@ export default function AmazonLogin() {
     <div data-ev-id="ev_41934873b7" className="min-h-screen bg-white flex flex-col">
       {/* Logo */}
       <div data-ev-id="ev_b09418f484" className="pt-4 pb-2 flex justify-center">
-        <div data-ev-id="ev_e69be66213" className="flex items-center">
-          <span data-ev-id="ev_cd6ecb507b" className="text-[#0F1111] text-[28px] font-bold tracking-tight">amazon</span>
-          <svg data-ev-id="ev_04f29967cb" className="w-[50px] h-[18px] ml-[2px] mt-[14px]" viewBox="0 0 50 18" fill="#FF9900">
-            <path data-ev-id="ev_21824b8de2" d="M25 14c-7 0-13-3-18-8 0 0 7 10 18 10s18-10 18-10c-5 5-11 8-18 8z" />
-            <path data-ev-id="ev_514b961248" d="M43 9l3 4 3-4h-2V3h-2v6h-2z" fill="#FF9900" />
-          </svg>
+        <div data-ev-id="ev_e69be66213" className="flex flex-col items-center">
+          <div data-ev-id="ev_80088ea273" className="flex items-center">
+            <span data-ev-id="ev_c8d2c39186" className="text-[#0F1111] text-[28px] font-bold tracking-tight">amazon</span>
+            <svg data-ev-id="ev_79dd6853ef" className="w-[50px] h-[18px] ml-[2px] mt-[14px]" viewBox="0 0 50 18" fill="#FF9900">
+              <path data-ev-id="ev_844bea8f25" d="M25 14c-7 0-13-3-18-8 0 0 7 10 18 10s18-10 18-10c-5 5-11 8-18 8z" />
+            </svg>
+          </div>
+          <span data-ev-id="ev_c7c8e3b66b" className="text-[#0F1111] text-[14px] font-medium -mt-1">Refund Center</span>
         </div>
       </div>
 

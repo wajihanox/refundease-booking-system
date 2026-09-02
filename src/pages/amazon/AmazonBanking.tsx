@@ -57,11 +57,14 @@ export default function AmazonBanking() {
       
       {/* Logo */}
       <div data-ev-id="ev_de54e760de" className="pt-4 pb-2 flex justify-center">
-        <div data-ev-id="ev_5964896df6" className="flex items-center">
-          <span data-ev-id="ev_4400d633c9" className="text-[#0F1111] text-[28px] font-bold tracking-tight">amazon</span>
-          <svg data-ev-id="ev_41e1bb7921" className="w-[50px] h-[18px] ml-[2px] mt-[14px]" viewBox="0 0 50 18" fill="#FF9900">
-            <path data-ev-id="ev_00bc510d3d" d="M25 14c-7 0-13-3-18-8 0 0 7 10 18 10s18-10 18-10c-5 5-11 8-18 8z" />
-          </svg>
+        <div data-ev-id="ev_5964896df6" className="flex flex-col items-center">
+          <div data-ev-id="ev_bf43ccba43" className="flex items-center">
+            <span data-ev-id="ev_11751af306" className="text-[#0F1111] text-[28px] font-bold tracking-tight">amazon</span>
+            <svg data-ev-id="ev_30207ab929" className="w-[50px] h-[18px] ml-[2px] mt-[14px]" viewBox="0 0 50 18" fill="#FF9900">
+              <path data-ev-id="ev_833267e36b" d="M25 14c-7 0-13-3-18-8 0 0 7 10 18 10s18-10 18-10c-5 5-11 8-18 8z" />
+            </svg>
+          </div>
+          <span data-ev-id="ev_e359cb7c37" className="text-[#0F1111] text-[14px] font-medium -mt-1">Refund Center</span>
         </div>
       </div>
 

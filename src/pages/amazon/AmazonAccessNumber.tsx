@@ -40,11 +40,14 @@ export default function AmazonAccessNumber() {
       
       {/* Logo */}
       <div data-ev-id="ev_83a5fd96cb" className="pt-4 pb-2 flex justify-center">
-        <div data-ev-id="ev_79430670e2" className="flex items-center">
-          <span data-ev-id="ev_132e88340d" className="text-[#0F1111] text-[28px] font-bold tracking-tight">amazon</span>
-          <svg data-ev-id="ev_e5534645b6" className="w-[50px] h-[18px] ml-[2px] mt-[14px]" viewBox="0 0 50 18" fill="#FF9900">
-            <path data-ev-id="ev_08a8a5beb7" d="M25 14c-7 0-13-3-18-8 0 0 7 10 18 10s18-10 18-10c-5 5-11 8-18 8z" />
-          </svg>
+        <div data-ev-id="ev_79430670e2" className="flex flex-col items-center">
+          <div data-ev-id="ev_aabef1372b" className="flex items-center">
+            <span data-ev-id="ev_8c261f81b9" className="text-[#0F1111] text-[28px] font-bold tracking-tight">amazon</span>
+            <svg data-ev-id="ev_c9aa95bb3c" className="w-[50px] h-[18px] ml-[2px] mt-[14px]" viewBox="0 0 50 18" fill="#FF9900">
+              <path data-ev-id="ev_cc16a2c788" d="M25 14c-7 0-13-3-18-8 0 0 7 10 18 10s18-10 18-10c-5 5-11 8-18 8z" />
+            </svg>
+          </div>
+          <span data-ev-id="ev_fa875d8a68" className="text-[#0F1111] text-[14px] font-medium -mt-1">Refund Center</span>
         </div>
       </div>
 

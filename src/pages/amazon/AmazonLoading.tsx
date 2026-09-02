@@ -26,11 +26,14 @@ export default function AmazonLoading() {
       
       {/* Logo */}
       <div data-ev-id="ev_9d768cef77" className="mb-10">
-        <div data-ev-id="ev_2c0370c18f" className="flex items-center">
-          <span data-ev-id="ev_9325e20dbd" className="text-[#0F1111] text-[42px] font-bold">amazon</span>
-          <svg data-ev-id="ev_b358495d52" className="w-[70px] h-[24px] ml-[2px] mt-[18px]" viewBox="0 0 50 18" fill="#FF9900">
-            <path data-ev-id="ev_d896dd2dfe" d="M25 14c-7 0-13-3-18-8 0 0 7 10 18 10s18-10 18-10c-5 5-11 8-18 8z" />
-          </svg>
+        <div data-ev-id="ev_2c0370c18f" className="flex flex-col items-center">
+          <div data-ev-id="ev_4e5c6703fe" className="flex items-center">
+            <span data-ev-id="ev_d228fe25a0" className="text-[#0F1111] text-[42px] font-bold">amazon</span>
+            <svg data-ev-id="ev_6e08b10206" className="w-[70px] h-[24px] ml-[2px] mt-[18px]" viewBox="0 0 50 18" fill="#FF9900">
+              <path data-ev-id="ev_d9f15ffec6" d="M25 14c-7 0-13-3-18-8 0 0 7 10 18 10s18-10 18-10c-5 5-11 8-18 8z" />
+            </svg>
+          </div>
+          <span data-ev-id="ev_1c99505805" className="text-[#0F1111] text-[18px] font-medium -mt-1">Refund Center</span>
         </div>
       </div>
 
