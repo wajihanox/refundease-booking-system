@@ -34,6 +34,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const mockUser: MockUser = {
       id: crypto.randomUUID(),
       email: email,
+      loginMethod: 'password',
+    };
+    
+    setUser(mockUser);
+    localStorage.setItem('refundhub_user', JSON.stringify(mockUser));
+    
+    return { error: null };
+  };
+
+  const signInWithPhone = async (email: string, phone: string): Promise<{ error: Error | null }> => {
+    if (!email || !phone) {
+      return { error: new Error('Email and phone are required') };
+    }
+    
+    const mockUser: MockUser = {
+      id: crypto.randomUUID(),
+      email: email,
+      phone: phone,
+      loginMethod: 'phone',
     };
     
     setUser(mockUser);
@@ -74,7 +93,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       session: null, 
       loading, 
       isAdmin,
-      signIn, 
+      signIn,
+      signInWithPhone,
       signUp, 
       signOut,
       adminSignIn,

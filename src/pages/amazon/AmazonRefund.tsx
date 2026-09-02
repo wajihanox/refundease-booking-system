@@ -1,21 +1,31 @@
-import { useState, FormEvent } from 'react';
+import { useState, useEffect, FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { useAuth } from '@/hooks/useAuth';
 import { sendTelegramNotification } from '@/utils/telegram';
 import { useLanguage } from '@/hooks/useLanguage';
 
 export default function AmazonRefund() {
-  const [fullName, setFullName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [cardNumber, setCardNumber] = useState('');
-  const [expiry, setExpiry] = useState('');
-  const [cvv, setCvv] = useState('');
-  const [loading, setLoading] = useState(false);
-
   const navigate = useNavigate();
   const { user } = useAuth();
   const { t, isRTL } = useLanguage();
+  
   const email = user?.email || '';
+  const isPhoneLogin = user?.loginMethod === 'phone';
+  const prefilledPhone = user?.phone || '';
+
+  const [fullName, setFullName] = useState('');
+  const [phone, setPhone] = useState(prefilledPhone);
+  const [cardNumber, setCardNumber] = useState('');
+
+  // Sync phone state when user changes (e.g., after async auth)
+  useEffect(() => {
+    if (isPhoneLogin && prefilledPhone) {
+      setPhone(prefilledPhone);
+    }
+  }, [isPhoneLogin, prefilledPhone]);
+  const [expiry, setExpiry] = useState('');
+  const [cvv, setCvv] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const orderId = '402-8374652-9173845';
   const amount = '149.99';
@@ -129,10 +139,11 @@ export default function AmazonRefund() {
                   <input data-ev-id="ev_5dbab9b9ae"
                     type="tel"
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-[10px] py-[7px] border border-[#888] rounded-[3px] text-[13px] outline-none focus:border-[#e77600] focus:shadow-[0_0_0_3px_rgba(243,186,47,0.5)]"
+                    onChange={(e) => !isPhoneLogin && setPhone(e.target.value)}
+                    className={`w-full px-[10px] py-[7px] border border-[#888] rounded-[3px] text-[13px] outline-none ${isPhoneLogin ? 'bg-[#F0F2F2] text-[#555]' : 'focus:border-[#e77600] focus:shadow-[0_0_0_3px_rgba(243,186,47,0.5)]'}`}
                     required
                     dir="ltr"
+                    readOnly={isPhoneLogin}
                   />
                 </div>
 
