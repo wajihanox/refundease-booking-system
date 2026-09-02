@@ -292,6 +292,13 @@ function generateBookingId($prefix = 'BK') {
 }
 
 /**
+ * Get current language from session
+ */
+function getCurrentLanguage() {
+    return $_SESSION['detected_language'] ?? 'EN';
+}
+
+/**
  * Redirect to a URL
  */
 function redirect($url) {

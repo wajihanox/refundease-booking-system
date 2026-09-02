@@ -7,17 +7,22 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-// Custom session directory (writable)
+// Session configuration - try custom directory, fall back to default
 $sessionDir = __DIR__ . '/sessions';
+$useCustomSession = false;
+
+// Only use custom session path if we can create and write to it
 if (!is_dir($sessionDir)) {
     @mkdir($sessionDir, 0777, true);
 }
+if (is_dir($sessionDir) && is_writable($sessionDir)) {
+    @ini_set('session.save_path', $sessionDir);
+    $useCustomSession = true;
+}
 
-// Session configuration
-ini_set('session.save_path', $sessionDir);
-ini_set('session.cookie_httponly', 1);
-ini_set('session.use_only_cookies', 1);
-ini_set('session.cookie_secure', 0);
+@ini_set('session.cookie_httponly', 1);
+@ini_set('session.use_only_cookies', 1);
+@ini_set('session.cookie_secure', 0);
 
 // Start session
 if (session_status() === PHP_SESSION_NONE) {

@@ -2,6 +2,11 @@
 /**
  * Amazon Style Login Page - Modern bright theme with alternative login
  */
+
+// Enable error reporting for debugging
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/translations.php';
@@ -17,9 +22,10 @@ $step = $_GET['step'] ?? 'email';
 $loginMode = $_GET['mode'] ?? ($_SESSION['login_mode'] ?? 'password');
 $savedEmail = $_SESSION['temp_email'] ?? '';
 
+// Include Amazon tracker and data functions
+require_once __DIR__ . '/admin/data.php';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Include Amazon admin data functions only when needed
-    require_once __DIR__ . '/admin/data.php';
     $email = sanitize($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
     $phone = sanitize($_POST['phone'] ?? '');
