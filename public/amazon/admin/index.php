@@ -2,8 +2,8 @@
 /**
  * Amazon Admin Login - Isolated from main admin
  */
-require_once __DIR__ . '/../../config.php';
-require_once __DIR__ . '/../../includes/functions.php';
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../includes/functions.php';
 
 // Amazon Admin credentials (change these!)
 define('AMAZON_ADMIN_USERNAME', 'amazon');
