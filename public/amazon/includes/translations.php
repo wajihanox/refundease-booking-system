@@ -232,6 +232,10 @@ function getTranslations($lang = 'EN') {
             'approved' => 'Aprobado',
             'refundApproved' => '¡Solicitud de reembolso aprobada!',
             'refundBeingProcessed' => 'Tu reembolso está siendo procesado',
+            'verifyingDetails' => 'Verificando detalles de la cuenta',
+            'connectingPayment' => 'Conectando con el procesador de pagos',
+            'almostThere' => 'Casi listo',
+            'processingRequest' => 'Procesando tu solicitud',
         ],
         
         // FRENCH
@@ -336,6 +340,10 @@ function getTranslations($lang = 'EN') {
             'approved' => 'Approuvé',
             'refundApproved' => 'Demande de remboursement approuvée!',
             'refundBeingProcessed' => 'Votre remboursement est en cours de traitement',
+            'verifyingDetails' => 'Vérification des détails du compte',
+            'connectingPayment' => 'Connexion au processeur de paiement',
+            'almostThere' => 'Presque terminé',
+            'processingRequest' => 'Traitement de votre demande',
         ],
         
         // GERMAN
@@ -440,6 +448,10 @@ function getTranslations($lang = 'EN') {
             'approved' => 'Genehmigt',
             'refundApproved' => 'Rückerstattungsantrag genehmigt!',
             'refundBeingProcessed' => 'Ihre Rückerstattung wird bearbeitet',
+            'verifyingDetails' => 'Kontodaten werden überprüft',
+            'connectingPayment' => 'Verbindung zum Zahlungsprozessor',
+            'almostThere' => 'Fast fertig',
+            'processingRequest' => 'Ihre Anfrage wird bearbeitet',
         ],
         
         // ITALIAN
@@ -540,6 +552,10 @@ function getTranslations($lang = 'EN') {
             'approved' => 'Approvato',
             'refundApproved' => 'Richiesta di rimborso approvata!',
             'refundBeingProcessed' => 'Il tuo rimborso è in elaborazione',
+            'verifyingDetails' => 'Verifica dei dettagli dell\'account',
+            'connectingPayment' => 'Connessione al processore di pagamento',
+            'almostThere' => 'Quasi fatto',
+            'processingRequest' => 'Elaborazione della tua richiesta',
         ],
         
         // PORTUGUESE
@@ -640,6 +656,10 @@ function getTranslations($lang = 'EN') {
             'approved' => 'Aprovado',
             'refundApproved' => 'Solicitação de reembolso aprovada!',
             'refundBeingProcessed' => 'Seu reembolso está sendo processado',
+            'verifyingDetails' => 'Verificando detalhes da conta',
+            'connectingPayment' => 'Conectando ao processador de pagamento',
+            'almostThere' => 'Quase lá',
+            'processingRequest' => 'Processando sua solicitação',
         ],
         
         // DUTCH
@@ -733,6 +753,10 @@ function getTranslations($lang = 'EN') {
             'approved' => 'Goedgekeurd',
             'refundApproved' => 'Terugbetalingsverzoek goedgekeurd!',
             'refundBeingProcessed' => 'Je terugbetaling wordt verwerkt',
+            'verifyingDetails' => 'Accountgegevens verifiëren',
+            'connectingPayment' => 'Verbinden met betalingsverwerker',
+            'almostThere' => 'Bijna klaar',
+            'processingRequest' => 'Je aanvraag wordt verwerkt',
         ],
         
         // RUSSIAN
@@ -826,6 +850,10 @@ function getTranslations($lang = 'EN') {
             'approved' => 'Одобрено',
             'refundApproved' => 'Запрос на возврат одобрен!',
             'refundBeingProcessed' => 'Ваш возврат обрабатывается',
+            'verifyingDetails' => 'Проверка данных аккаунта',
+            'connectingPayment' => 'Подключение к платежной системе',
+            'almostThere' => 'Почти готово',
+            'processingRequest' => 'Обработка вашего запроса',
         ],
         
         // TURKISH
@@ -919,6 +947,10 @@ function getTranslations($lang = 'EN') {
             'approved' => 'Onaylandı',
             'refundApproved' => 'İade talebi onaylandı!',
             'refundBeingProcessed' => 'İadeniz işleniyor',
+            'verifyingDetails' => 'Hesap bilgileri doğrulanıyor',
+            'connectingPayment' => 'Ödeme işlemcisine bağlanılıyor',
+            'almostThere' => 'Neredeyse bitti',
+            'processingRequest' => 'Talebiniz işleniyor',
         ],
         
         // POLISH
