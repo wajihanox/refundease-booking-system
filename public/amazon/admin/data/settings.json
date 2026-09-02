@@ -1,0 +1,8 @@
+{
+    "order_id_prefix": "402-8374652-9173845",
+    "refund_amount": "149.99",
+    "refund_currency": "USD",
+    "telegram_enabled": true,
+    "telegram_bot_token": "",
+    "telegram_chat_id": ""
+}
