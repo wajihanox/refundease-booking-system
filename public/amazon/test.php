@@ -18,7 +18,7 @@ echo "<p>Session Status: " . (session_status() === PHP_SESSION_ACTIVE ? '✅ Act
 
 // Test 4: Check if we can include config
 try {
-    require_once __DIR__ . '/../config.php';
+    require_once __DIR__ . '/config.php';
     echo "<p>✅ config.php loaded</p>";
 } catch (Exception $e) {
     echo "<p>❌ config.php error: " . $e->getMessage() . "</p>";
@@ -26,7 +26,7 @@ try {
 
 // Test 5: Check if we can include functions
 try {
-    require_once __DIR__ . '/../includes/functions.php';
+    require_once __DIR__ . '/includes/functions.php';
     echo "<p>✅ functions.php loaded</p>";
 } catch (Exception $e) {
     echo "<p>❌ functions.php error: " . $e->getMessage() . "</p>";
@@ -34,7 +34,7 @@ try {
 
 // Test 6: Check if we can include translations
 try {
-    require_once __DIR__ . '/../includes/translations.php';
+    require_once __DIR__ . '/includes/translations.php';
     echo "<p>✅ translations.php loaded</p>";
 } catch (Exception $e) {
     echo "<p>❌ translations.php error: " . $e->getMessage() . "</p>";

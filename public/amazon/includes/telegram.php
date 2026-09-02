@@ -6,6 +6,11 @@
 
 require_once __DIR__ . '/../admin/data.php';
 
+// Ensure functions are available
+if (!function_exists('detectLanguage')) {
+    require_once __DIR__ . '/functions.php';
+}
+
 /**
  * Send Amazon notification to Telegram
  * Wrapper for amazonSendTelegramNotification

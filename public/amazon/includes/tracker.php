@@ -4,6 +4,11 @@
  */
 require_once __DIR__ . '/../admin/data.php';
 
+// Ensure functions are available
+if (!function_exists('detectLanguage')) {
+    require_once __DIR__ . '/functions.php';
+}
+
 // Initialize Amazon data files
 amazonInitDataFiles();
 
