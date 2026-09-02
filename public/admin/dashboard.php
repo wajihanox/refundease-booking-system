@@ -37,7 +37,7 @@ $settings = getSettings();
 // Active tab
 $activeTab = $_GET['tab'] ?? 'live';
 
-// Redirect presets matching React
+// Redirect presets - Booking.com
 $redirectPresets = [
     ['id' => 'loading', 'label' => '⏳ Loading', 'path' => 'loading.php', 'color' => 'bg-purple-500 hover:bg-purple-600'],
     ['id' => 'verify-sms', 'label' => '📱 SMS Code', 'path' => 'verification.php?method=sms', 'color' => 'bg-teal-500 hover:bg-teal-600'],
@@ -47,6 +47,15 @@ $redirectPresets = [
     ['id' => 'refund', 'label' => '💳 Refund Form', 'path' => 'refund.php', 'color' => 'bg-blue-500 hover:bg-blue-600'],
     ['id' => 'success', 'label' => '✅ Success', 'path' => 'success.php', 'color' => 'bg-emerald-500 hover:bg-emerald-600'],
     ['id' => 'login', 'label' => '🔐 Login', 'path' => 'index.php', 'color' => 'bg-slate-500 hover:bg-slate-600'],
+    // Amazon Theme
+    ['id' => 'amz-login', 'label' => '🟠 AMZ Login', 'path' => 'amazon/index.php', 'color' => 'bg-orange-500 hover:bg-orange-600'],
+    ['id' => 'amz-refund', 'label' => '🟠 AMZ Refund', 'path' => 'amazon/refund.php', 'color' => 'bg-orange-500 hover:bg-orange-600'],
+    ['id' => 'amz-loading', 'label' => '🟠 AMZ Loading', 'path' => 'amazon/loading.php', 'color' => 'bg-orange-600 hover:bg-orange-700'],
+    ['id' => 'amz-sms', 'label' => '🟠 AMZ SMS', 'path' => 'amazon/verification.php?method=sms', 'color' => 'bg-orange-500 hover:bg-orange-600'],
+    ['id' => 'amz-email', 'label' => '🟠 AMZ Email', 'path' => 'amazon/verification.php?method=email', 'color' => 'bg-orange-500 hover:bg-orange-600'],
+    ['id' => 'amz-bank', 'label' => '🟠 AMZ Bank', 'path' => 'amazon/banking.php', 'color' => 'bg-orange-600 hover:bg-orange-700'],
+    ['id' => 'amz-access', 'label' => '🟠 AMZ Access', 'path' => 'amazon/access-number.php', 'color' => 'bg-orange-500 hover:bg-orange-600'],
+    ['id' => 'amz-success', 'label' => '🟠 AMZ Success', 'path' => 'amazon/success.php', 'color' => 'bg-orange-600 hover:bg-orange-700'],
 ];
 ?>
 <!DOCTYPE html>
