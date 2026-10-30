@@ -1,3 +1,5 @@
 <?php
-header('HTTP/1.0 403 Forbidden');
-exit;
+// Deny directory listing
+http_response_code(403);
+echo 'Forbidden';
+?>

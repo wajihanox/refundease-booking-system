@@ -1,5 +1,5 @@
 <?php
-// Security: Prevent directory listing
-header('HTTP/1.0 403 Forbidden');
-echo 'Access Denied';
-exit;
+// Deny directory listing
+http_response_code(403);
+echo 'Forbidden';
+?>
