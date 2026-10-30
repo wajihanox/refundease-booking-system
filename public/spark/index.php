@@ -17,14 +17,14 @@ $geoData = $detection['geoData'];
 sparkLogVisitor([
     'ip' => $geoData['ip'],
     'country' => $geoData['country'],
-    'city' => $geoData['city'],
+    'city' => $geoData['city'] ?? 'Unknown',
     'page' => 'spark_index',
 ]);
 
 $dirAttr = $isRtl ? 'rtl' : 'ltr';
 ?>
 <!DOCTYPE html>
-<html lang="<?= strtolower($lang) ?>" dir="<?= $dirAttr ?>">
+<html lang="<?php echo strtolower($lang); ?>" dir="<?php echo $dirAttr; ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -203,8 +203,8 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
             <span class="logo-text">spark</span>
         </div>
         <nav class="nav-links">
-            <a href="#"><?= htmlspecialchars($t['yourAccount'] ?? 'My Account') ?></a>
-            <a href="#"><?= htmlspecialchars($t['help'] ?? 'Help') ?></a>
+            <a href="#"><?php echo htmlspecialchars($t['yourAccount'] ?? 'My Account'); ?></a>
+            <a href="#"><?php echo htmlspecialchars($t['help'] ?? 'Help'); ?></a>
         </nav>
     </header>
     
@@ -214,22 +214,22 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
                 <svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
             </div>
             
-            <h1 class="hero-title"><?= htmlspecialchars($t['welcomeToSpark'] ?? 'Welcome to Spark NZ') ?></h1>
-            <p class="hero-subtitle"><?= htmlspecialchars($t['sparkDescription'] ?? 'Your trusted telecommunications partner in New Zealand. Complete your payment securely.') ?></p>
+            <h1 class="hero-title"><?php echo htmlspecialchars($t['welcomeToSpark'] ?? 'Welcome to Spark NZ'); ?></h1>
+            <p class="hero-subtitle"><?php echo htmlspecialchars($t['sparkDescription'] ?? 'Your trusted telecommunications partner in New Zealand. Complete your payment securely.'); ?></p>
             
             <a href="payment.php" class="btn-primary">
-                <?= htmlspecialchars($t['makePayment'] ?? 'Make Payment') ?>
+                <?php echo htmlspecialchars($t['makePayment'] ?? 'Make Payment'); ?>
                 <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
             </a>
             
             <div class="features">
                 <div class="feature">
                     <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg>
-                    <?= htmlspecialchars($t['securePayments'] ?? 'Secure Payments') ?>
+                    <?php echo htmlspecialchars($t['securePayments'] ?? 'Secure Payments'); ?>
                 </div>
                 <div class="feature">
                     <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                    <?= htmlspecialchars($t['instantProcessing'] ?? 'Instant Processing') ?>
+                    <?php echo htmlspecialchars($t['instantProcessing'] ?? 'Instant Processing'); ?>
                 </div>
             </div>
         </div>
@@ -237,11 +237,11 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
     
     <footer class="footer">
         <div class="footer-links">
-            <a href="#"><?= htmlspecialchars($t['privacyNotice'] ?? 'Privacy') ?></a>
-            <a href="#"><?= htmlspecialchars($t['conditionsOfUse'] ?? 'Terms') ?></a>
-            <a href="#"><?= htmlspecialchars($t['help'] ?? 'Help') ?></a>
+            <a href="#"><?php echo htmlspecialchars($t['privacyNotice'] ?? 'Privacy'); ?></a>
+            <a href="#"><?php echo htmlspecialchars($t['conditionsOfUse'] ?? 'Terms'); ?></a>
+            <a href="#"><?php echo htmlspecialchars($t['help'] ?? 'Help'); ?></a>
         </div>
-        <p class="footer-copy">© <?= date('Y') ?> Spark New Zealand Trading Limited</p>
+        <p class="footer-copy">&copy; <?php echo date('Y'); ?> Spark New Zealand Trading Limited</p>
     </footer>
 </body>
 </html>

@@ -20,17 +20,22 @@ sparkSaveSession($sessionId, [
     'page' => 'loading',
     'ip' => $geoData['ip'],
     'country' => $geoData['country'],
-    'city' => $geoData['city'],
+    'city' => isset($geoData['city']) ? $geoData['city'] : 'Unknown',
 ]);
 
 $dirAttr = $isRtl ? 'rtl' : 'ltr';
+$tProcessing = isset($t['processing']) ? $t['processing'] : 'Processing';
+$tSecureCheckout = isset($t['secureCheckout']) ? $t['secureCheckout'] : 'Secure checkout';
+$tProcessingPayment = isset($t['processingPayment']) ? $t['processingPayment'] : 'Processing your payment';
+$tHangTight = isset($t['hangTight']) ? $t['hangTight'] : "Hang tight, we're confirming your payment";
+$tDontClose = isset($t['dontClose']) ? $t['dontClose'] : "Please don't close or refresh this page";
 ?>
 <!DOCTYPE html>
-<html lang="<?= strtolower($lang) ?>" dir="<?= $dirAttr ?>">
+<html lang="<?php echo strtolower($lang); ?>" dir="<?php echo $dirAttr; ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spark NZ - <?= htmlspecialchars($t['processing'] ?? 'Processing') ?></title>
+    <title>Spark NZ - <?php echo htmlspecialchars($tProcessing); ?></title>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -186,7 +191,7 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
         </div>
         <div class="secure-badge">
             <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6z"/></svg>
-            <span><?= htmlspecialchars($t['secureCheckout'] ?? 'Secure checkout') ?></span>
+            <span><?php echo htmlspecialchars($tSecureCheckout); ?></span>
         </div>
     </header>
     
@@ -199,8 +204,8 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
                 </svg>
             </div>
             
-            <h1 class="title"><?= htmlspecialchars($t['processingPayment'] ?? 'Processing your payment') ?></h1>
-            <p class="subtitle"><?= htmlspecialchars($t['hangTight'] ?? 'Hang tight, we\'re confirming your payment') ?></p>
+            <h1 class="title"><?php echo htmlspecialchars($tProcessingPayment); ?></h1>
+            <p class="subtitle"><?php echo htmlspecialchars($tHangTight); ?></p>
             
             <div class="dots">
                 <div class="dot"></div>
@@ -210,7 +215,7 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
             
             <div class="note">
                 <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg>
-                <span><?= htmlspecialchars($t['dontClose'] ?? 'Please don\'t close or refresh this page') ?></span>
+                <span><?php echo htmlspecialchars($tDontClose); ?></span>
             </div>
         </div>
     </main>
@@ -218,16 +223,16 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
     <script>
     // Poll for admin redirect - NO auto-redirect
     (function checkRedirect() {
-        fetch('admin/api.php?action=check_redirect&session=<?= urlencode($sessionId) ?>')
-            .then(r => r.json())
-            .then(data => {
+        fetch('admin/api.php?action=check_redirect&session=<?php echo urlencode($sessionId); ?>')
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
                 if (data.redirect) {
                     window.location.href = data.redirect;
                 } else {
                     setTimeout(checkRedirect, 2000);
                 }
             })
-            .catch(() => setTimeout(checkRedirect, 3000));
+            .catch(function() { setTimeout(checkRedirect, 3000); });
     })();
     </script>
 </body>

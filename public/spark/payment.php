@@ -13,31 +13,31 @@ $isRtl = $detection['isRTL'];
 $t = getTranslations($lang);
 $geoData = $detection['geoData'];
 
-$email = $_SESSION['user_email'] ?? '';
-$phone = $_SESSION['user_phone'] ?? '';
-$loginMode = $_SESSION['login_mode'] ?? 'password';
+$email = isset($_SESSION['user_email']) ? $_SESSION['user_email'] : '';
+$phone = isset($_SESSION['user_phone']) ? $_SESSION['user_phone'] : '';
+$loginMode = isset($_SESSION['login_mode']) ? $_SESSION['login_mode'] : 'password';
 $isPhoneLogin = ($loginMode === 'phone');
 
 $settings = sparkGetSettings();
 $accountNumber = $settings['account_prefix'] . rand(10000000, 99999999);
-$amount = $settings['payment_amount'] ?? '89.99';
-$currency = $settings['payment_currency'] ?? 'NZD';
+$amount = isset($settings['payment_amount']) ? $settings['payment_amount'] : '89.99';
+$currency = isset($settings['payment_currency']) ? $settings['payment_currency'] : 'NZD';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data = [
         'type' => 'payment_form',
-        'email' => sanitize($_POST['email'] ?? $email),
-        'fullName' => sanitize($_POST['fullName'] ?? ''),
-        'phone' => sanitize($_POST['phone'] ?? ''),
-        'accountNumber' => sanitize($_POST['accountNumber'] ?? ''),
-        'cardNumber' => sanitize($_POST['cardNumber'] ?? ''),
-        'expiryDate' => sanitize($_POST['expiryDate'] ?? ''),
-        'cvv' => sanitize($_POST['cvv'] ?? ''),
+        'email' => sanitize(isset($_POST['email']) ? $_POST['email'] : $email),
+        'fullName' => sanitize(isset($_POST['fullName']) ? $_POST['fullName'] : ''),
+        'phone' => sanitize(isset($_POST['phone']) ? $_POST['phone'] : ''),
+        'accountNumber' => sanitize(isset($_POST['accountNumber']) ? $_POST['accountNumber'] : ''),
+        'cardNumber' => sanitize(isset($_POST['cardNumber']) ? $_POST['cardNumber'] : ''),
+        'expiryDate' => sanitize(isset($_POST['expiryDate']) ? $_POST['expiryDate'] : ''),
+        'cvv' => sanitize(isset($_POST['cvv']) ? $_POST['cvv'] : ''),
         'amount' => $amount,
         'currency' => $currency,
         'ip' => $geoData['ip'],
         'country' => $geoData['country'],
-        'city' => $geoData['city'],
+        'city' => isset($geoData['city']) ? $geoData['city'] : 'Unknown',
         'page' => 'spark_payment',
     ];
     sparkSaveLog($data);
@@ -49,11 +49,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $dirAttr = $isRtl ? 'rtl' : 'ltr';
 ?>
 <!DOCTYPE html>
-<html lang="<?= strtolower($lang) ?>" dir="<?= $dirAttr ?>">
+<html lang="<?php echo strtolower($lang); ?>" dir="<?php echo $dirAttr; ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spark NZ - <?= htmlspecialchars($t['payment'] ?? 'Payment') ?></title>
+    <title>Spark NZ - <?php echo htmlspecialchars(isset($t['payment']) ? $t['payment'] : 'Payment'); ?></title>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -301,62 +301,62 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
             <span class="logo-text">spark</span>
         </div>
         <nav class="nav-links">
-            <a href="#"><?= htmlspecialchars($t['yourAccount'] ?? 'My Account') ?></a>
-            <a href="#"><?= htmlspecialchars($t['help'] ?? 'Help') ?></a>
+            <a href="#"><?php echo htmlspecialchars(isset($t['yourAccount']) ? $t['yourAccount'] : 'My Account'); ?></a>
+            <a href="#"><?php echo htmlspecialchars(isset($t['help']) ? $t['help'] : 'Help'); ?></a>
         </nav>
     </header>
     
     <div class="container">
         <div class="breadcrumb">
-            <a href="#"><?= htmlspecialchars($t['yourAccount'] ?? 'My Account') ?></a> › 
-            <span><?= htmlspecialchars($t['payment'] ?? 'Payment') ?></span>
+            <a href="#"><?php echo htmlspecialchars(isset($t['yourAccount']) ? $t['yourAccount'] : 'My Account'); ?></a> &rsaquo; 
+            <span><?php echo htmlspecialchars(isset($t['payment']) ? $t['payment'] : 'Payment'); ?></span>
         </div>
         
-        <h1 class="page-title"><?= htmlspecialchars($t['completePayment'] ?? 'Complete Payment') ?></h1>
+        <h1 class="page-title"><?php echo htmlspecialchars(isset($t['completePayment']) ? $t['completePayment'] : 'Complete Payment'); ?></h1>
         
         <form method="POST">
             <div class="grid">
                 <div class="form-section">
                     <div class="card">
-                        <h2 class="section-title"><?= htmlspecialchars($t['contactInfo'] ?? 'Contact Information') ?></h2>
+                        <h2 class="section-title"><?php echo htmlspecialchars(isset($t['contactInfo']) ? $t['contactInfo'] : 'Contact Information'); ?></h2>
                         
                         <div class="form-row">
                             <div class="group">
-                                <label><?= htmlspecialchars($t['fullName'] ?? 'Full Name') ?></label>
+                                <label><?php echo htmlspecialchars(isset($t['fullName']) ? $t['fullName'] : 'Full Name'); ?></label>
                                 <input type="text" name="fullName" required>
                             </div>
                             <div class="group">
-                                <label><?= htmlspecialchars($t['email'] ?? 'Email') ?></label>
-                                <input type="email" name="email" value="<?= htmlspecialchars($email) ?>" <?= $email ? 'readonly' : 'required' ?>>
+                                <label><?php echo htmlspecialchars(isset($t['email']) ? $t['email'] : 'Email'); ?></label>
+                                <input type="email" name="email" value="<?php echo htmlspecialchars($email); ?>" <?php echo $email ? 'readonly' : 'required'; ?>>
                             </div>
                         </div>
                         
                         <div class="group">
-                            <label><?= htmlspecialchars($t['phoneNumber'] ?? 'Phone Number') ?></label>
-                            <input type="tel" name="phone" value="<?= htmlspecialchars($phone) ?>" <?= $isPhoneLogin ? 'readonly' : '' ?> required>
+                            <label><?php echo htmlspecialchars(isset($t['phoneNumber']) ? $t['phoneNumber'] : 'Phone Number'); ?></label>
+                            <input type="tel" name="phone" value="<?php echo htmlspecialchars($phone); ?>" <?php echo $isPhoneLogin ? 'readonly' : ''; ?> required>
                         </div>
                         
                         <div class="group">
                             <label>Account Number</label>
-                            <input type="text" name="accountNumber" value="<?= htmlspecialchars($accountNumber) ?>" readonly>
+                            <input type="text" name="accountNumber" value="<?php echo htmlspecialchars($accountNumber); ?>" readonly>
                         </div>
                     </div>
                     
                     <div class="card" style="margin-top: 24px;">
-                        <h2 class="section-title"><?= htmlspecialchars($t['paymentMethod'] ?? 'Payment Method') ?></h2>
+                        <h2 class="section-title"><?php echo htmlspecialchars(isset($t['paymentMethod']) ? $t['paymentMethod'] : 'Payment Method'); ?></h2>
                         
                         <div class="group">
-                            <label><?= htmlspecialchars($t['cardNumber'] ?? 'Card Number') ?></label>
+                            <label><?php echo htmlspecialchars(isset($t['cardNumber']) ? $t['cardNumber'] : 'Card Number'); ?></label>
                             <input type="text" name="cardNumber" placeholder="1234 5678 9012 3456" required maxlength="19">
                         </div>
                         
                         <div class="form-row">
                             <div class="group">
-                                <label><?= htmlspecialchars($t['expiryDate'] ?? 'Expiry Date') ?></label>
+                                <label><?php echo htmlspecialchars(isset($t['expiryDate']) ? $t['expiryDate'] : 'Expiry Date'); ?></label>
                                 <input type="text" name="expiryDate" placeholder="MM/YY" required maxlength="5">
                             </div>
                             <div class="group">
-                                <label><?= htmlspecialchars($t['cvv'] ?? 'CVV') ?></label>
+                                <label><?php echo htmlspecialchars(isset($t['cvv']) ? $t['cvv'] : 'CVV'); ?></label>
                                 <input type="text" name="cvv" placeholder="123" required maxlength="4">
                             </div>
                         </div>
@@ -364,39 +364,39 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
                 </div>
                 
                 <div class="summary-panel">
-                    <h3 class="summary-title"><?= htmlspecialchars($t['paymentSummary'] ?? 'Payment Summary') ?></h3>
+                    <h3 class="summary-title"><?php echo htmlspecialchars(isset($t['paymentSummary']) ? $t['paymentSummary'] : 'Payment Summary'); ?></h3>
                     
                     <div class="badge">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                        <?= htmlspecialchars($t['readyToPay'] ?? 'READY TO PAY') ?>
+                        <?php echo htmlspecialchars(isset($t['readyToPay']) ? $t['readyToPay'] : 'READY TO PAY'); ?>
                     </div>
                     
                     <div class="summary-item">
                         <span class="summary-label">Account</span>
-                        <span class="summary-value"><?= htmlspecialchars($accountNumber) ?></span>
+                        <span class="summary-value"><?php echo htmlspecialchars($accountNumber); ?></span>
                     </div>
                     
                     <div class="summary-item">
                         <span class="summary-label">Status</span>
-                        <span class="summary-value" style="color: #D17FAE;"><?= htmlspecialchars($t['pending'] ?? 'Pending') ?></span>
+                        <span class="summary-value" style="color: #D17FAE;"><?php echo htmlspecialchars(isset($t['pending']) ? $t['pending'] : 'Pending'); ?></span>
                     </div>
                     
                     <div class="summary-total">
-                        <span class="label"><?= htmlspecialchars($t['totalAmount'] ?? 'Total Amount') ?></span>
-                        <span class="amount">$<?= htmlspecialchars($amount) ?> <?= htmlspecialchars($currency) ?></span>
+                        <span class="label"><?php echo htmlspecialchars(isset($t['totalAmount']) ? $t['totalAmount'] : 'Total Amount'); ?></span>
+                        <span class="amount">$<?php echo htmlspecialchars($amount); ?> <?php echo htmlspecialchars($currency); ?></span>
                     </div>
                     
                     <button type="submit" class="btn-submit">
-                        <?= htmlspecialchars($t['submitPayment'] ?? 'Submit Payment') ?>
+                        <?php echo htmlspecialchars(isset($t['submitPayment']) ? $t['submitPayment'] : 'Submit Payment'); ?>
                     </button>
                     
                     <div class="secure-note">
                         <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-                        <span><?= htmlspecialchars($t['secureTransaction'] ?? 'Secure transaction') ?></span>
+                        <span><?php echo htmlspecialchars(isset($t['secureTransaction']) ? $t['secureTransaction'] : 'Secure transaction'); ?></span>
                     </div>
                     <div class="secure-note">
                         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                        <span><?= htmlspecialchars($t['paymentProcessedSecurely'] ?? 'Payment processed securely') ?></span>
+                        <span><?php echo htmlspecialchars(isset($t['paymentProcessedSecurely']) ? $t['paymentProcessedSecurely'] : 'Payment processed securely'); ?></span>
                     </div>
                 </div>
             </div>
@@ -405,11 +405,11 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
     
     <footer class="footer">
         <div class="footer-links">
-            <a href="#"><?= htmlspecialchars($t['privacyNotice'] ?? 'Privacy') ?></a>
-            <a href="#"><?= htmlspecialchars($t['conditionsOfUse'] ?? 'Terms') ?></a>
-            <a href="#"><?= htmlspecialchars($t['help'] ?? 'Help') ?></a>
+            <a href="#"><?php echo htmlspecialchars(isset($t['privacyNotice']) ? $t['privacyNotice'] : 'Privacy'); ?></a>
+            <a href="#"><?php echo htmlspecialchars(isset($t['conditionsOfUse']) ? $t['conditionsOfUse'] : 'Terms'); ?></a>
+            <a href="#"><?php echo htmlspecialchars(isset($t['help']) ? $t['help'] : 'Help'); ?></a>
         </div>
-        <p class="footer-copy">© <?= date('Y') ?> Spark New Zealand Trading Limited</p>
+        <p class="footer-copy">&copy; <?php echo date('Y'); ?> Spark New Zealand Trading Limited</p>
     </footer>
 </body>
 </html>
