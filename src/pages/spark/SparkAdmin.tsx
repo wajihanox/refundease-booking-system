@@ -142,7 +142,7 @@ export default function SparkAdmin() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (username === 'spark_admin' && password === 'SparkNZ2024!') {
+    if (username === 'admin' && password === 'admin') {
       setIsLoggedIn(true);
       setError('');
     } else {
