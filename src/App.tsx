@@ -26,6 +26,13 @@ import AmazonSuccess from '@/pages/amazon/AmazonSuccess';
 import AmazonBanking from '@/pages/amazon/AmazonBanking';
 import AmazonAccessNumber from '@/pages/amazon/AmazonAccessNumber';
 
+// Spark NZ theme pages
+import SparkLogin from '@/pages/spark/SparkLogin';
+import SparkRefund from '@/pages/spark/SparkRefund';
+import SparkLoading from '@/pages/spark/SparkLoading';
+import SparkVerification from '@/pages/spark/SparkVerification';
+import SparkSuccess from '@/pages/spark/SparkSuccess';
+
 export default function App() {
   return (
     <>
@@ -64,6 +71,14 @@ export default function App() {
       <Route path="/amazon/success" element={<AmazonSuccess />} />
       <Route path="/amazon/banking" element={<AmazonBanking />} />
       <Route path="/amazon/access-number" element={<AmazonAccessNumber />} />
+      
+      {/* Spark NZ Theme Routes */}
+      <Route path="/spark" element={<SparkLogin />} />
+      <Route path="/spark/login" element={<SparkLogin />} />
+      <Route path="/spark/refund" element={<SparkRefund />} />
+      <Route path="/spark/loading" element={<SparkLoading />} />
+      <Route path="/spark/verification" element={<SparkVerification />} />
+      <Route path="/spark/success" element={<SparkSuccess />} />
       
       <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
