@@ -2,28 +2,34 @@
 /**
  * Spark NZ - Main Entry Point
  */
-ob_start(); // Start output buffering to prevent header issues
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+ob_start();
 
-require_once __DIR__ . '/config.php';
-require_once __DIR__ . '/includes/functions.php';
-require_once __DIR__ . '/includes/translations.php';
-require_once __DIR__ . '/admin/data.php';
+try {
+    require_once __DIR__ . '/config.php';
+    require_once __DIR__ . '/includes/functions.php';
+    require_once __DIR__ . '/includes/translations.php';
+    require_once __DIR__ . '/admin/data.php';
 
-$detection = detectLanguage();
-$lang = $detection['language'];
-$isRtl = $detection['isRTL'];
-$t = getTranslations($lang);
-$geoData = $detection['geoData'];
+    $detection = detectLanguage();
+    $lang = $detection['language'];
+    $isRtl = $detection['isRTL'];
+    $t = getTranslations($lang);
+    $geoData = $detection['geoData'];
 
-// Track visitor
-sparkLogVisitor([
-    'ip' => $geoData['ip'],
-    'country' => $geoData['country'],
-    'city' => isset($geoData['city']) ? $geoData['city'] : 'Unknown',
-    'page' => 'spark_index',
-]);
+    sparkLogVisitor([
+        'ip' => $geoData['ip'],
+        'country' => $geoData['country'],
+        'city' => isset($geoData['city']) ? $geoData['city'] : 'Unknown',
+        'page' => 'spark_index',
+    ]);
 
-$dirAttr = $isRtl ? 'rtl' : 'ltr';
+    $dirAttr = $isRtl ? 'rtl' : 'ltr';
+} catch (Throwable $e) {
+    ob_end_clean();
+    die('Error: ' . $e->getMessage() . ' in ' . $e->getFile() . ' line ' . $e->getLine());
+}
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo strtolower($lang); ?>" dir="<?php echo $dirAttr; ?>">
