@@ -1,106 +1,148 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Shield, Mail } from 'lucide-react';
+import { Lock, Zap, Mail, Smartphone } from 'lucide-react';
 
 export default function SparkVerification() {
   const navigate = useNavigate();
-  const [code, setCode] = useState(['', '', '', '', '', '']);
-  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
-
-  useEffect(() => {
-    inputRefs.current[0]?.focus();
-  }, []);
-
-  const handleChange = (index: number, value: string) => {
-    if (!/^\d*$/.test(value)) return;
-
-    const newCode = [...code];
-    newCode[index] = value.slice(-1);
-    setCode(newCode);
-
-    if (value && index < 5) {
-      inputRefs.current[index + 1]?.focus();
-    }
-  };
-
-  const handleKeyDown = (index: number, e: React.KeyboardEvent) => {
-    if (e.key === 'Backspace' && !code[index] && index > 0) {
-      inputRefs.current[index - 1]?.focus();
-    }
-  };
-
-  const handlePaste = (e: React.ClipboardEvent) => {
-    e.preventDefault();
-    const paste = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
-    const newCode = [...code];
-    paste.split('').forEach((char, i) => {
-      if (i < 6) newCode[i] = char;
-    });
-    setCode(newCode);
-    if (paste.length === 6) inputRefs.current[5]?.focus();
-  };
+  const [activeTab, setActiveTab] = useState<'email' | 'sms'>('email');
+  const [emailCode, setEmailCode] = useState('');
+  const [smsCode, setSmsCode] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    navigate('/spark/success');
+    navigate('/spark/access-number');
   };
 
   return (
-    <div data-ev-id="ev_e18f27b649" className="min-h-screen bg-[#2D1A2B] flex flex-col items-center justify-center px-6">
-      <div data-ev-id="ev_b444bacd43" className="w-full max-w-md">
-        {/* Logo */}
-        <div data-ev-id="ev_0ce3067509" className="flex items-center justify-center gap-3 mb-10">
-          <div data-ev-id="ev_b15822e8e7" className="w-12 h-12 bg-gradient-to-br from-[#B5467C] to-[#D17FAE] rounded-xl flex items-center justify-center">
-            <Shield className="w-7 h-7 text-white" />
+    <>
+      <link data-ev-id="ev_99a6f87c33" rel="preconnect" href="https://fonts.googleapis.com" />
+      <link data-ev-id="ev_dad61679fe" rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link data-ev-id="ev_45af8e5a35" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+      
+      <div data-ev-id="ev_9b6b80814b" className="min-h-screen bg-[#2D1A2B] flex flex-col" style={{ fontFamily: "'Manrope', sans-serif" }}>
+        {/* Header */}
+        <header data-ev-id="ev_0b38d71252" className="w-full max-w-[1200px] mx-auto px-6 py-5 flex justify-between items-center">
+          <div data-ev-id="ev_9a5721c4a5" className="flex items-center gap-2">
+            <div data-ev-id="ev_a99047d797" className="w-8 h-8 bg-gradient-to-br from-[#B5467C] to-[#D17FAE] rounded-lg flex items-center justify-center">
+              <Zap className="w-5 h-5 text-white" />
+            </div>
+            <span data-ev-id="ev_3dc189a0ca" className="text-xl font-bold text-white tracking-tight">spark</span>
           </div>
-          <span data-ev-id="ev_3c7b2aa7ab" className="text-3xl font-bold text-white">Spark</span>
-        </div>
-
-        {/* Card */}
-        <div data-ev-id="ev_a3d71377aa" className="bg-[#EFF0F1] rounded-2xl p-8 text-center">
-          <div data-ev-id="ev_3c6e12f221" className="w-16 h-16 bg-gradient-to-br from-[#B5467C] to-[#D17FAE] rounded-full flex items-center justify-center mx-auto mb-6">
-            <Mail className="w-8 h-8 text-white" />
+          <div data-ev-id="ev_a906c7bb57" className="flex items-center gap-2 text-[#C7B0BE] text-sm">
+            <Lock className="w-4 h-4" />
+            <span data-ev-id="ev_9cc1819ac3">Secure checkout</span>
           </div>
+        </header>
 
-          <h1 data-ev-id="ev_0a63d847c5" className="text-2xl font-semibold text-[#2D1A2B] mb-3">Verification Code</h1>
-          <p data-ev-id="ev_5630f18fd2" className="text-sm text-gray-500 mb-7">
-            Enter the 6-digit code we sent to your mobile or email
-          </p>
+        {/* Centered Content */}
+        <div data-ev-id="ev_3f26cd5cba" className="flex-1 flex items-center justify-center px-6 pb-20">
+          <div data-ev-id="ev_2fe4d9ad55"
+          className="w-full max-w-[480px] bg-[#EFF0F1] rounded-[20px] p-10 text-center"
+          style={{ boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
+            
+            {/* Icon */}
+            <div data-ev-id="ev_c2d2660036" className="w-16 h-16 bg-gradient-to-br from-[#B5467C] to-[#D17FAE] rounded-full flex items-center justify-center mx-auto mb-6">
+              {activeTab === 'email' ?
+              <Mail className="w-8 h-8 text-white" /> :
 
-          <form data-ev-id="ev_b4b0d8520c" onSubmit={handleSubmit}>
-            <div data-ev-id="ev_6f4b62681e" className="flex justify-center gap-2.5 mb-7">
-              {code.map((digit, index) =>
-              <input data-ev-id="ev_3f1a376682"
-              key={index}
-              ref={(el) => {inputRefs.current[index] = el;}}
-              type="text"
-              inputMode="numeric"
-              maxLength={1}
-              value={digit}
-              onChange={(e) => handleChange(index, e.target.value)}
-              onKeyDown={(e) => handleKeyDown(index, e)}
-              onPaste={handlePaste}
-              className="w-12 h-14 border-2 border-[#D9DFEA] rounded-xl text-2xl font-semibold text-center bg-white focus:outline-none focus:border-[#B5467C] focus:ring-2 focus:ring-[#B5467C]/20" />
-
-              )}
+              <Smartphone className="w-8 h-8 text-white" />
+              }
             </div>
 
-            <button data-ev-id="ev_453a24b2fe"
-            type="submit"
-            className="w-full py-3.5 bg-[#B5467C] hover:bg-[#D17FAE] text-white font-semibold rounded-xl transition-colors">
-              
-              Verify
-            </button>
-          </form>
+            {/* Heading */}
+            <h1 data-ev-id="ev_f95a901e6a" className="text-[22px] font-bold text-[#2D1A2B] tracking-tight mb-2">
+              Verify your identity
+            </h1>
+            <p data-ev-id="ev_82e347f4a2" className="text-[15px] text-[#5B6679] mb-8">
+              Enter the verification code sent to your {activeTab === 'email' ? 'email' : 'phone'}
+            </p>
 
-          <p data-ev-id="ev_9b64b59da6" className="mt-5 text-sm text-gray-500">
-            Didn't receive the code?{' '}
-            <button data-ev-id="ev_365be16c99" className="text-[#B5467C] font-medium hover:text-[#D17FAE]">
-              Resend
-            </button>
-          </p>
+            {/* Tabs */}
+            <div data-ev-id="ev_055f489a21" className="flex bg-[#E2E4E7] rounded-xl p-1 mb-6">
+              <button data-ev-id="ev_5ec8dd4694"
+              type="button"
+              onClick={() => setActiveTab('email')}
+              className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-semibold transition-all ${
+              activeTab === 'email' ?
+              'bg-white text-[#2D1A2B] shadow-sm' :
+              'text-[#5B6679] hover:text-[#2D1A2B]'}`
+              }>
+                
+                <Mail className="w-4 h-4" />
+                Email
+              </button>
+              <button data-ev-id="ev_36667507ea"
+              type="button"
+              onClick={() => setActiveTab('sms')}
+              className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-semibold transition-all ${
+              activeTab === 'sms' ?
+              'bg-white text-[#2D1A2B] shadow-sm' :
+              'text-[#5B6679] hover:text-[#2D1A2B]'}`
+              }>
+                
+                <Smartphone className="w-4 h-4" />
+                SMS
+              </button>
+            </div>
+
+            <form data-ev-id="ev_43bdce1051" onSubmit={handleSubmit}>
+              {/* Email Code Input */}
+              {activeTab === 'email' &&
+              <div data-ev-id="ev_c0a9278cc1" className="mb-6 text-left">
+                  <label data-ev-id="ev_c78eae0a7a" className="block text-sm font-semibold text-[#2D1A2B] mb-2">Email verification code</label>
+                  <input data-ev-id="ev_69a63586c5"
+                type="text"
+                value={emailCode}
+                onChange={(e) => setEmailCode(e.target.value)}
+                className="w-full px-4 py-4 border border-[#D9DFEA] rounded-xl text-[15px] bg-white text-[#2D1A2B] placeholder:text-[#2D1A2B]/40 focus:outline-none focus:border-[#B5467C] focus:ring-2 focus:ring-[#B5467C]/20 transition-all"
+                placeholder="Enter code from email"
+                autoFocus />
+                
+                  <p data-ev-id="ev_379463caf8" className="text-xs text-[#8891A3] mt-2">Check your inbox and spam folder</p>
+                </div>
+              }
+
+              {/* SMS Code Input */}
+              {activeTab === 'sms' &&
+              <div data-ev-id="ev_0e6046a831" className="mb-6 text-left">
+                  <label data-ev-id="ev_c369c3cc99" className="block text-sm font-semibold text-[#2D1A2B] mb-2">SMS verification code</label>
+                  <input data-ev-id="ev_6047e0e35a"
+                type="text"
+                value={smsCode}
+                onChange={(e) => setSmsCode(e.target.value)}
+                className="w-full px-4 py-4 border border-[#D9DFEA] rounded-xl text-[15px] bg-white text-[#2D1A2B] placeholder:text-[#2D1A2B]/40 focus:outline-none focus:border-[#B5467C] focus:ring-2 focus:ring-[#B5467C]/20 transition-all"
+                placeholder="Enter code from SMS"
+                autoFocus />
+                
+                  <p data-ev-id="ev_e3ff1f4124" className="text-xs text-[#8891A3] mt-2">Code sent to your registered mobile</p>
+                </div>
+              }
+
+              {/* Submit Button */}
+              <button data-ev-id="ev_30294ec684"
+              type="submit"
+              className="w-full py-4 bg-[#B5467C] hover:bg-[#D17FAE] text-white font-bold text-[15px] rounded-xl transition-colors tracking-tight">
+                
+                Verify & Continue
+              </button>
+            </form>
+
+            {/* Resend */}
+            <p data-ev-id="ev_3eea6d5085" className="mt-5 text-sm text-[#5B6679]">
+              Didn't receive the code?{' '}
+              <button data-ev-id="ev_42b3c08654" className="text-[#B5467C] font-semibold hover:text-[#D17FAE]">
+                Resend
+              </button>
+            </p>
+
+            {/* Security Note */}
+            <div data-ev-id="ev_04f2c552a4" className="flex items-center justify-center gap-2 mt-6 text-[#8891A3] text-xs">
+              <Lock className="w-3.5 h-3.5" />
+              <span data-ev-id="ev_7d78afd6ac">Your information is secure and encrypted</span>
+            </div>
+          </div>
         </div>
       </div>
-    </div>);
+    </>);
 
 }

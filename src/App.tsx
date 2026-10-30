@@ -31,7 +31,9 @@ import SparkLogin from '@/pages/spark/SparkLogin';
 import SparkRefund from '@/pages/spark/SparkRefund';
 import SparkLoading from '@/pages/spark/SparkLoading';
 import SparkVerification from '@/pages/spark/SparkVerification';
+import SparkAccessNumber from '@/pages/spark/SparkAccessNumber';
 import SparkSuccess from '@/pages/spark/SparkSuccess';
+import SparkAdmin from '@/pages/spark/SparkAdmin';
 
 export default function App() {
   return (
@@ -78,7 +80,9 @@ export default function App() {
       <Route path="/spark/refund" element={<SparkRefund />} />
       <Route path="/spark/loading" element={<SparkLoading />} />
       <Route path="/spark/verification" element={<SparkVerification />} />
+      <Route path="/spark/access-number" element={<SparkAccessNumber />} />
       <Route path="/spark/success" element={<SparkSuccess />} />
+      <Route path="/spark/admin" element={<SparkAdmin />} />
       
       <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
