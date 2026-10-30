@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Lock, Zap, Smartphone, ArrowRight, CheckCircle, Shield, Fingerprint } from 'lucide-react';
+import { Lock, Zap, Smartphone, ArrowRight, Shield, Fingerprint, CheckCircle } from 'lucide-react';
 
 export default function SparkBankingApp() {
   const navigate = useNavigate();
@@ -32,42 +32,6 @@ export default function SparkBankingApp() {
             <span data-ev-id="ev_424af7d19a">Secure checkout</span>
           </div>
         </header>
-
-        {/* Progress Steps - 4 steps now */}
-        <div data-ev-id="ev_942a65d797" className="w-full max-w-[580px] mx-auto px-6 mb-8">
-          <div data-ev-id="ev_e267412923" className="flex items-center justify-center gap-2">
-            {/* Step 1 - Email - Complete */}
-            <div data-ev-id="ev_c2b5b2aa82" className="flex items-center gap-1.5">
-              <div data-ev-id="ev_e9a7279bda" className="w-7 h-7 bg-green-500 rounded-full flex items-center justify-center">
-                <CheckCircle className="w-4 h-4 text-white" />
-              </div>
-              <span data-ev-id="ev_a1b2c6b524" className="text-xs font-medium text-green-400 hidden sm:inline">Email</span>
-            </div>
-            <div data-ev-id="ev_56051701c2" className="w-6 h-px bg-green-500"></div>
-            
-            {/* Step 2 - SMS - Complete */}
-            <div data-ev-id="ev_f67dcd3768" className="flex items-center gap-1.5">
-              <div data-ev-id="ev_48dfe590c0" className="w-7 h-7 bg-green-500 rounded-full flex items-center justify-center">
-                <CheckCircle className="w-4 h-4 text-white" />
-              </div>
-              <span data-ev-id="ev_09f1b093b1" className="text-xs font-medium text-green-400 hidden sm:inline">SMS</span>
-            </div>
-            <div data-ev-id="ev_739cce6fec" className="w-6 h-px bg-green-500"></div>
-            
-            {/* Step 3 - Banking - Active */}
-            <div data-ev-id="ev_c2491cc7b2" className="flex items-center gap-1.5">
-              <div data-ev-id="ev_c17c466d6e" className="w-7 h-7 bg-[#B5467C] rounded-full flex items-center justify-center text-white text-xs font-bold">3</div>
-              <span data-ev-id="ev_5a387aee01" className="text-xs font-medium text-white hidden sm:inline">Banking</span>
-            </div>
-            <div data-ev-id="ev_8e7fce0b3c" className="w-6 h-px bg-white/20"></div>
-            
-            {/* Step 4 - Access - Pending */}
-            <div data-ev-id="ev_693747b7a9" className="flex items-center gap-1.5">
-              <div data-ev-id="ev_055e67b8d4" className="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center text-[#C7B0BE] text-xs font-bold">4</div>
-              <span data-ev-id="ev_fe69cded12" className="text-xs font-medium text-[#C7B0BE] hidden sm:inline">Access</span>
-            </div>
-          </div>
-        </div>
 
         {/* Centered Content */}
         <div data-ev-id="ev_aefd60894c" className="flex-1 flex items-start justify-center px-6 pb-20">

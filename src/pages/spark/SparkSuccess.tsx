@@ -22,9 +22,9 @@ export default function SparkSuccess() {
           <CheckCircle className="w-12 h-12 text-white" />
         </div>
 
-        <h1 data-ev-id="ev_67631c15ba" className="text-3xl font-bold text-[#EBD9E4] mb-3">Refund Approved!</h1>
+        <h1 data-ev-id="ev_67631c15ba" className="text-3xl font-bold text-[#EBD9E4] mb-3">Payment Confirmed!</h1>
         <p data-ev-id="ev_979c21f48f" className="text-[#C9A7BC] text-sm mb-8 leading-relaxed max-w-sm mx-auto">
-          Your refund has been successfully processed. The funds will be transferred to your account within 3-5 business days.
+          Your payment has been successfully processed. A confirmation email has been sent to your registered email address.
         </p>
 
         {/* Details Card */}
@@ -35,14 +35,14 @@ export default function SparkSuccess() {
           </div>
           <div data-ev-id="ev_bc5deb4f39" className="flex justify-between py-3 border-b border-white/10">
             <span data-ev-id="ev_c1dfc32f33" className="text-[#C9A7BC] text-sm">Status</span>
-            <span data-ev-id="ev_c188a9742f" className="text-[#D17FAE] text-sm font-medium">Approved</span>
+            <span data-ev-id="ev_c188a9742f" className="text-[#D17FAE] text-sm font-medium">Confirmed</span>
           </div>
           <div data-ev-id="ev_f4f4a45d84" className="flex justify-between py-3 border-b border-white/10">
-            <span data-ev-id="ev_7123dd04e6" className="text-[#C9A7BC] text-sm">Processing Time</span>
-            <span data-ev-id="ev_33d85c663e" className="text-white text-sm font-medium">3-5 business days</span>
+            <span data-ev-id="ev_7123dd04e6" className="text-[#C9A7BC] text-sm">Confirmation</span>
+            <span data-ev-id="ev_33d85c663e" className="text-white text-sm font-medium">Email sent</span>
           </div>
           <div data-ev-id="ev_1b6ffb6f0f" className="flex justify-between items-center pt-5 mt-2 border-t-2 border-white/15">
-            <span data-ev-id="ev_61bb70d9f2" className="text-[#EBD9E4] font-semibold">Refund Amount</span>
+            <span data-ev-id="ev_61bb70d9f2" className="text-[#EBD9E4] font-semibold">Amount Paid</span>
             <span data-ev-id="ev_481d57fe63" className="text-3xl font-bold text-[#D17FAE]">${refundAmount}</span>
           </div>
         </div>
