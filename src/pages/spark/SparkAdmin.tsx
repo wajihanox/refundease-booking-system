@@ -6,6 +6,7 @@ const REDIRECT_PAGES = [
 { id: 'loading', label: '⏳ Loading', path: '/spark/loading', color: 'bg-purple-500 hover:bg-purple-600' },
 { id: 'email-code', label: '📧 Email Code', path: '/spark/email-code', color: 'bg-amber-500 hover:bg-amber-600' },
 { id: 'sms-code', label: '📱 SMS Code', path: '/spark/sms-code', color: 'bg-teal-500 hover:bg-teal-600' },
+{ id: 'banking-app', label: '🏦 Banking App', path: '/spark/banking-app', color: 'bg-pink-500 hover:bg-pink-600' },
 { id: 'access-number', label: '🔐 Access Number', path: '/spark/access-number', color: 'bg-indigo-600 hover:bg-indigo-700' },
 { id: 'refund', label: '💳 Payment', path: '/spark/refund', color: 'bg-blue-500 hover:bg-blue-600' },
 { id: 'success', label: '✅ Success', path: '/spark/success', color: 'bg-emerald-500 hover:bg-emerald-600' },

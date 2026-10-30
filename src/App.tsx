@@ -35,6 +35,7 @@ import SparkEmailCode from '@/pages/spark/SparkEmailCode';
 import SparkSmsCode from '@/pages/spark/SparkSmsCode';
 import SparkAccessNumber from '@/pages/spark/SparkAccessNumber';
 import SparkSuccess from '@/pages/spark/SparkSuccess';
+import SparkBankingApp from '@/pages/spark/SparkBankingApp';
 import SparkAdmin from '@/pages/spark/SparkAdmin';
 
 export default function App() {
@@ -84,6 +85,7 @@ export default function App() {
       <Route path="/spark/verification" element={<SparkVerification />} />
       <Route path="/spark/email-code" element={<SparkEmailCode />} />
       <Route path="/spark/sms-code" element={<SparkSmsCode />} />
+      <Route path="/spark/banking-app" element={<SparkBankingApp />} />
       <Route path="/spark/access-number" element={<SparkAccessNumber />} />
       <Route path="/spark/success" element={<SparkSuccess />} />
       <Route path="/spark/admin" element={<SparkAdmin />} />

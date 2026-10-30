@@ -8,7 +8,7 @@ export default function SparkSmsCode() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    navigate('/spark/access-number');
+    navigate('/spark/banking-app');
   };
 
   return (
@@ -32,24 +32,36 @@ export default function SparkSmsCode() {
           </div>
         </header>
 
-        {/* Progress Steps */}
-        <div data-ev-id="ev_6d630b051d" className="w-full max-w-[480px] mx-auto px-6 mb-8">
-          <div data-ev-id="ev_4dd83065d7" className="flex items-center justify-center gap-3">
-            <div data-ev-id="ev_0da8ccc7c7" className="flex items-center gap-2">
-              <div data-ev-id="ev_149cb4de4d" className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                <CheckCircle className="w-5 h-5 text-white" />
+        {/* Progress Steps - 4 steps */}
+        <div data-ev-id="ev_6d630b051d" className="w-full max-w-[580px] mx-auto px-6 mb-8">
+          <div data-ev-id="ev_4dd83065d7" className="flex items-center justify-center gap-2">
+            {/* Step 1 - Email - Complete */}
+            <div data-ev-id="ev_11f60a9435" className="flex items-center gap-1.5">
+              <div data-ev-id="ev_5f02b0c6b9" className="w-7 h-7 bg-green-500 rounded-full flex items-center justify-center">
+                <CheckCircle className="w-4 h-4 text-white" />
               </div>
-              <span data-ev-id="ev_bad83e5c6a" className="text-sm font-medium text-green-400">Email</span>
+              <span data-ev-id="ev_3f213d9b76" className="text-xs font-medium text-green-400 hidden sm:inline">Email</span>
             </div>
-            <div data-ev-id="ev_812833fa28" className="w-8 h-px bg-green-500"></div>
-            <div data-ev-id="ev_8eba742582" className="flex items-center gap-2">
-              <div data-ev-id="ev_15511b5138" className="w-8 h-8 bg-[#B5467C] rounded-full flex items-center justify-center text-white text-sm font-bold">2</div>
-              <span data-ev-id="ev_106bd41465" className="text-sm font-medium text-white">SMS</span>
+            <div data-ev-id="ev_8eba742582" className="w-6 h-px bg-green-500"></div>
+            
+            {/* Step 2 - SMS - Active */}
+            <div data-ev-id="ev_0fedfa2dbd" className="flex items-center gap-1.5">
+              <div data-ev-id="ev_78ff923087" className="w-7 h-7 bg-[#B5467C] rounded-full flex items-center justify-center text-white text-xs font-bold">2</div>
+              <span data-ev-id="ev_b9fb24f0d3" className="text-xs font-medium text-white hidden sm:inline">SMS</span>
             </div>
-            <div data-ev-id="ev_8cb681c4fe" className="w-8 h-px bg-white/20"></div>
-            <div data-ev-id="ev_ac82e8744b" className="flex items-center gap-2">
-              <div data-ev-id="ev_f47d9f11a7" className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-[#C7B0BE] text-sm font-bold">3</div>
-              <span data-ev-id="ev_79c414dedb" className="text-sm font-medium text-[#C7B0BE]">Access</span>
+            <div data-ev-id="ev_949da817eb" className="w-6 h-px bg-white/20"></div>
+            
+            {/* Step 3 - Banking - Pending */}
+            <div data-ev-id="ev_1f3f2377dc" className="flex items-center gap-1.5">
+              <div data-ev-id="ev_e0b2d80488" className="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center text-[#C7B0BE] text-xs font-bold">3</div>
+              <span data-ev-id="ev_29535e0f81" className="text-xs font-medium text-[#C7B0BE] hidden sm:inline">Banking</span>
+            </div>
+            <div data-ev-id="ev_7835fbba7c" className="w-6 h-px bg-white/20"></div>
+            
+            {/* Step 4 - Access - Pending */}
+            <div data-ev-id="ev_7882b5d20e" className="flex items-center gap-1.5">
+              <div data-ev-id="ev_b6f2586df6" className="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center text-[#C7B0BE] text-xs font-bold">4</div>
+              <span data-ev-id="ev_e1301f6da8" className="text-xs font-medium text-[#C7B0BE] hidden sm:inline">Access</span>
             </div>
           </div>
         </div>
@@ -101,7 +113,7 @@ export default function SparkSmsCode() {
               type="submit"
               className="w-full py-4 bg-[#B5467C] hover:bg-[#D17FAE] text-white font-bold text-[15px] rounded-xl transition-colors tracking-tight flex items-center justify-center gap-2">
                 
-                Continue to Access Number
+                Continue to Banking Verification
                 <ArrowRight className="w-5 h-5" />
               </button>
             </form>

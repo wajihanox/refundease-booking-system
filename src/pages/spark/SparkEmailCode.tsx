@@ -32,22 +32,34 @@ export default function SparkEmailCode() {
           </div>
         </header>
 
-        {/* Progress Steps */}
-        <div data-ev-id="ev_1e938dda52" className="w-full max-w-[480px] mx-auto px-6 mb-8">
-          <div data-ev-id="ev_fbb62e25b0" className="flex items-center justify-center gap-3">
-            <div data-ev-id="ev_a8a505d915" className="flex items-center gap-2">
-              <div data-ev-id="ev_1ca12d2502" className="w-8 h-8 bg-[#B5467C] rounded-full flex items-center justify-center text-white text-sm font-bold">1</div>
-              <span data-ev-id="ev_aa3323951f" className="text-sm font-medium text-white">Email</span>
+        {/* Progress Steps - 4 steps */}
+        <div data-ev-id="ev_1e938dda52" className="w-full max-w-[580px] mx-auto px-6 mb-8">
+          <div data-ev-id="ev_fbb62e25b0" className="flex items-center justify-center gap-2">
+            {/* Step 1 - Email - Active */}
+            <div data-ev-id="ev_73fc99ec48" className="flex items-center gap-1.5">
+              <div data-ev-id="ev_e1c25e623e" className="w-7 h-7 bg-[#B5467C] rounded-full flex items-center justify-center text-white text-xs font-bold">1</div>
+              <span data-ev-id="ev_15889e215a" className="text-xs font-medium text-white hidden sm:inline">Email</span>
             </div>
-            <div data-ev-id="ev_8b0f47be33" className="w-8 h-px bg-white/20"></div>
-            <div data-ev-id="ev_c528c918c3" className="flex items-center gap-2">
-              <div data-ev-id="ev_03cdd8384d" className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-[#C7B0BE] text-sm font-bold">2</div>
-              <span data-ev-id="ev_037d4d80f6" className="text-sm font-medium text-[#C7B0BE]">SMS</span>
+            <div data-ev-id="ev_c528c918c3" className="w-6 h-px bg-white/20"></div>
+            
+            {/* Step 2 - SMS - Pending */}
+            <div data-ev-id="ev_3015ecb671" className="flex items-center gap-1.5">
+              <div data-ev-id="ev_d6f7aafdcc" className="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center text-[#C7B0BE] text-xs font-bold">2</div>
+              <span data-ev-id="ev_53858946e8" className="text-xs font-medium text-[#C7B0BE] hidden sm:inline">SMS</span>
             </div>
-            <div data-ev-id="ev_6d720760d2" className="w-8 h-px bg-white/20"></div>
-            <div data-ev-id="ev_7e9fb45536" className="flex items-center gap-2">
-              <div data-ev-id="ev_8de331e4b1" className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-[#C7B0BE] text-sm font-bold">3</div>
-              <span data-ev-id="ev_9a257010ca" className="text-sm font-medium text-[#C7B0BE]">Access</span>
+            <div data-ev-id="ev_d50e83a2f3" className="w-6 h-px bg-white/20"></div>
+            
+            {/* Step 3 - Banking - Pending */}
+            <div data-ev-id="ev_e90083adc6" className="flex items-center gap-1.5">
+              <div data-ev-id="ev_b6c5f1a408" className="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center text-[#C7B0BE] text-xs font-bold">3</div>
+              <span data-ev-id="ev_25a48e748b" className="text-xs font-medium text-[#C7B0BE] hidden sm:inline">Banking</span>
+            </div>
+            <div data-ev-id="ev_d69813e67c" className="w-6 h-px bg-white/20"></div>
+            
+            {/* Step 4 - Access - Pending */}
+            <div data-ev-id="ev_f80dfb8c26" className="flex items-center gap-1.5">
+              <div data-ev-id="ev_b64990bc18" className="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center text-[#C7B0BE] text-xs font-bold">4</div>
+              <span data-ev-id="ev_0ae5e24008" className="text-xs font-medium text-[#C7B0BE] hidden sm:inline">Access</span>
             </div>
           </div>
         </div>
