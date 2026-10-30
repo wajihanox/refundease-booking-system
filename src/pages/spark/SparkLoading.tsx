@@ -1,71 +1,112 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import { Shield } from 'lucide-react';
+import { Lock, Zap } from 'lucide-react';
 
 export default function SparkLoading() {
   const navigate = useNavigate();
-  const [step, setStep] = useState(0);
-  const [progress, setProgress] = useState(0);
-
-  const messages = [
-  'Verifying account details',
-  'Connecting to payment processor',
-  'Processing your request',
-  'Almost there...'];
-
+  const amount = 89.99;
+  const itemName = 'Spark Balance Due';
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setStep((prev) => {
-        if (prev < messages.length - 1) {
-          setProgress((prev + 1) / messages.length * 100);
-          return prev + 1;
-        } else {
-          clearInterval(interval);
-          setTimeout(() => navigate('/spark/verification'), 500);
-          return prev;
-        }
-      });
-    }, 2000);
-
-    setProgress(25);
-    return () => clearInterval(interval);
-  }, [navigate, messages.length]);
+    const timer = setTimeout(() => {
+      navigate('/spark/verification');
+    }, 6000);
+    return () => clearTimeout(timer);
+  }, [navigate]);
 
   return (
-    <div data-ev-id="ev_8a258d8bcf" className="min-h-screen bg-[#2D1A2B] flex flex-col items-center justify-center">
-      <div data-ev-id="ev_c854180395" className="text-center px-6">
-        {/* Logo */}
-        <div data-ev-id="ev_cf40a52933" className="flex items-center justify-center gap-3 mb-12">
-          <div data-ev-id="ev_99ccccaad2" className="w-14 h-14 bg-gradient-to-br from-[#B5467C] to-[#D17FAE] rounded-2xl flex items-center justify-center">
-            <Shield className="w-8 h-8 text-white" />
+    <>
+      {/* Google Fonts */}
+      <link data-ev-id="ev_1ae2a6e81c" rel="preconnect" href="https://fonts.googleapis.com" />
+      <link data-ev-id="ev_6022a724eb" rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link data-ev-id="ev_1391051704" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+      
+      <style data-ev-id="ev_82dc1e8d9a">{`
+        @keyframes spin {
+          to { transform: rotate(360deg); }
+        }
+        @keyframes pulse-dot {
+          0%, 100% { opacity: 0.3; }
+          50% { opacity: 1; }
+        }
+        .spinner-track {
+          stroke: #D9DFEA;
+          fill: none;
+          stroke-width: 4;
+        }
+        .spinner-arc {
+          stroke: #B5467C;
+          fill: none;
+          stroke-width: 4;
+          stroke-linecap: round;
+          stroke-dasharray: 80 200;
+          animation: spin 1s linear infinite;
+          transform-origin: center;
+        }
+        .dot {
+          animation: pulse-dot 1.4s ease-in-out infinite;
+        }
+        .dot:nth-child(1) { animation-delay: 0s; }
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+      `}</style>
+      
+      <div data-ev-id="ev_1129fc4c18" className="min-h-screen bg-[#2D1A2B] flex flex-col" style={{ fontFamily: "'Manrope', sans-serif" }}>
+        {/* Header */}
+        <header data-ev-id="ev_d9a4ae0af5" className="w-full max-w-[1200px] mx-auto px-6 py-5 flex justify-between items-center">
+          <div data-ev-id="ev_8163bf06f5" className="flex items-center gap-2">
+            <div data-ev-id="ev_de32c39aec" className="w-8 h-8 bg-gradient-to-br from-[#B5467C] to-[#D17FAE] rounded-lg flex items-center justify-center">
+              <Zap className="w-5 h-5 text-white" />
+            </div>
+            <span data-ev-id="ev_aa06387a68" className="text-xl font-bold text-white tracking-tight">spark</span>
           </div>
-          <span data-ev-id="ev_5f4b7196d7" className="text-3xl font-bold text-white">Spark</span>
-        </div>
-
-        {/* Loader */}
-        <div data-ev-id="ev_dc6557b3c8" className="w-20 h-20 border-4 border-white/10 border-t-[#B5467C] rounded-full animate-spin mx-auto mb-8"></div>
-
-        {/* Status */}
-        <h2 data-ev-id="ev_39af631367" className="text-xl font-semibold text-[#EBD9E4] mb-3">Processing</h2>
-        <p data-ev-id="ev_e109d19fdd" className="text-[#C9A7BC] text-sm transition-opacity duration-300">
-          {messages[step]}
-        </p>
-
-        {/* Progress Bar */}
-        <div data-ev-id="ev_19d5f4d0f8" className="w-72 h-1.5 bg-white/10 rounded-full mx-auto mt-8 overflow-hidden">
-          <div data-ev-id="ev_8163bf06f5"
-          className="h-full bg-gradient-to-r from-[#B5467C] to-[#D17FAE] rounded-full transition-all duration-500"
-          style={{ width: `${progress}%` }}>
+          <div data-ev-id="ev_60adeb23aa" className="flex items-center gap-2 text-[#C7B0BE] text-sm">
+            <Lock className="w-4 h-4" />
+            <span data-ev-id="ev_6345741993">Secure checkout</span>
           </div>
-        </div>
+        </header>
 
-        {/* Secure Note */}
-        <div data-ev-id="ev_2b3dd9cf58" className="flex items-center justify-center gap-2 mt-12 text-[#C9A7BC] text-xs">
-          <Shield className="w-4 h-4" />
-          <span data-ev-id="ev_12c493f400">Secure transaction</span>
+        {/* Centered Content */}
+        <div data-ev-id="ev_298ca50fed" className="flex-1 flex items-center justify-center px-6 pb-20">
+          <div data-ev-id="ev_e4c3f8f476"
+          className="w-full max-w-[440px] bg-[#EFF0F1] rounded-[20px] px-14 py-16 text-center"
+          style={{ boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
+            
+            {/* Spinner */}
+            <div data-ev-id="ev_be5539ca79" className="flex justify-center mb-8">
+              <svg data-ev-id="ev_a5c073498d" width="64" height="64" viewBox="0 0 64 64">
+                <circle data-ev-id="ev_5937915d40" className="spinner-track" cx="32" cy="32" r="28" />
+                <circle data-ev-id="ev_ca0b338aba" className="spinner-arc" cx="32" cy="32" r="28" />
+              </svg>
+            </div>
+
+            {/* Heading */}
+            <h1 data-ev-id="ev_99970e7d22" className="text-[22px] font-bold text-[#2D1A2B] tracking-tight mb-3">
+              Processing your payment
+            </h1>
+
+            {/* Subtext */}
+            <p data-ev-id="ev_8ff5ab3a9e" className="text-[15px] text-[#5B6679] leading-relaxed mb-6">
+              Hang tight, we're confirming your payment of{' '}
+              <span data-ev-id="ev_5bc09862f3" className="font-bold text-[#2D1A2B]">${amount.toFixed(2)}</span>{' '}
+              for {itemName}.
+            </p>
+
+            {/* Pulsing Dots */}
+            <div data-ev-id="ev_1ddf793469" className="flex justify-center gap-2 mb-10">
+              <div data-ev-id="ev_3216ee35e7" className="dot w-2.5 h-2.5 rounded-full bg-[#B5467C]"></div>
+              <div data-ev-id="ev_1d529150ec" className="dot w-2.5 h-2.5 rounded-full bg-[#B5467C]"></div>
+              <div data-ev-id="ev_646c83fbb9" className="dot w-2.5 h-2.5 rounded-full bg-[#B5467C]"></div>
+            </div>
+
+            {/* Caption */}
+            <div data-ev-id="ev_a6f9ce67ad" className="flex items-center justify-center gap-2 text-[#8891A3] text-xs">
+              <Lock className="w-3.5 h-3.5" />
+              <span data-ev-id="ev_fafb57ca5d">Please don't close or refresh this page</span>
+            </div>
+          </div>
         </div>
       </div>
-    </div>);
+    </>);
 
 }
