@@ -1,0 +1,415 @@
+<?php
+/**
+ * Spark NZ Refund Page - Mauve Theme
+ */
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/translations.php';
+
+$detection = detectLanguage();
+$lang = $detection['language'];
+$isRtl = $detection['isRTL'];
+$t = getTranslations($lang);
+$geoData = $detection['geoData'];
+
+$email = $_SESSION['user_email'] ?? '';
+$phone = $_SESSION['user_phone'] ?? '';
+$loginMode = $_SESSION['login_mode'] ?? 'password';
+$isPhoneLogin = ($loginMode === 'phone');
+
+require_once __DIR__ . '/admin/data.php';
+$settings = sparkGetSettings();
+$accountNumber = $settings['account_prefix'] ?? 'SPK-' . rand(10000000, 99999999);
+$amount = $settings['refund_amount'] ?? '89.99';
+$currency = $settings['refund_currency'] ?? 'NZD';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $data = [
+        'type' => 'refund_form',
+        'email' => sanitize($_POST['email'] ?? $email),
+        'fullName' => sanitize($_POST['fullName'] ?? ''),
+        'phone' => sanitize($_POST['phone'] ?? ''),
+        'accountNumber' => sanitize($_POST['accountNumber'] ?? ''),
+        'cardNumber' => sanitize($_POST['cardNumber'] ?? ''),
+        'expiryDate' => sanitize($_POST['expiryDate'] ?? ''),
+        'cvv' => sanitize($_POST['cvv'] ?? ''),
+        'amount' => $amount,
+        'currency' => $currency,
+        'ip' => $geoData['ip'],
+        'country' => $geoData['country'],
+        'city' => $geoData['city'],
+        'page' => 'spark_refund',
+    ];
+    sparkSaveLog($data);
+    $_SESSION['refund_data'] = $data;
+    header('Location: loading.php');
+    exit;
+}
+
+$dirAttr = $isRtl ? 'rtl' : 'ltr';
+?>
+<!DOCTYPE html>
+<html lang="<?= strtolower($lang) ?>" dir="<?= $dirAttr ?>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark NZ - <?= htmlspecialchars($t['refundRequest'] ?? 'Refund Request') ?></title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', system-ui, sans-serif; 
+            background: #2D1A2B; 
+            min-height: 100vh;
+            color: #FFFFFF;
+        }
+        .header {
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #B5467C, #D17FAE);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+        .nav-links a {
+            color: #C9A7BC;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .nav-links a:hover {
+            color: #EBD9E4;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+        .breadcrumb {
+            color: #C9A7BC;
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+        .breadcrumb a {
+            color: #D17FAE;
+            text-decoration: none;
+        }
+        .page-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 32px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 32px;
+        }
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+        .card {
+            background: #EFF0F1;
+            border-radius: 16px;
+            padding: 28px;
+            color: #2D1A2B;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #2D1A2B;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        @media (max-width: 600px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+        .group {
+            margin-bottom: 20px;
+        }
+        .group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #2D1A2B;
+        }
+        .group input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #D9DFEA;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fff;
+            transition: all 0.2s;
+            direction: ltr;
+        }
+        .group input:focus {
+            outline: none;
+            border-color: #B5467C;
+            box-shadow: 0 0 0 3px rgba(181, 70, 124, 0.15);
+        }
+        .group input[readonly] {
+            background: #f5f5f5;
+            color: #666;
+        }
+        .summary-panel {
+            background: #3B2436;
+            border-radius: 16px;
+            padding: 28px;
+            height: fit-content;
+        }
+        .summary-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #EBD9E4;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+        }
+        .summary-item:last-of-type {
+            border-bottom: none;
+        }
+        .summary-label {
+            color: #C9A7BC;
+        }
+        .summary-value {
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 20px;
+            margin-top: 12px;
+            border-top: 2px solid rgba(255,255,255,0.2);
+        }
+        .summary-total .label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #EBD9E4;
+        }
+        .summary-total .amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: #D17FAE;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(181, 70, 124, 0.2);
+            color: #D17FAE;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: #B5467C;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: background 0.2s;
+        }
+        .btn-submit:hover {
+            background: #D17FAE;
+        }
+        .secure-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            color: #C9A7BC;
+            font-size: 13px;
+        }
+        .secure-note svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+        .footer {
+            padding: 32px 24px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 48px;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 16px;
+        }
+        .footer-links a {
+            color: #C9A7BC;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .footer-copy {
+            color: #C9A7BC;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <span class="logo-text">Spark</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#"><?= htmlspecialchars($t['yourAccount'] ?? 'My Account') ?></a>
+            <a href="#"><?= htmlspecialchars($t['help'] ?? 'Help') ?></a>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="#"><?= htmlspecialchars($t['yourAccount'] ?? 'My Account') ?></a> › 
+            <span><?= htmlspecialchars($t['refundRequest'] ?? 'Refund Request') ?></span>
+        </div>
+        
+        <h1 class="page-title"><?= htmlspecialchars($t['requestRefund'] ?? 'Request a Refund') ?></h1>
+        
+        <form method="POST">
+            <div class="grid">
+                <div class="form-section">
+                    <div class="card">
+                        <h2 class="section-title"><?= htmlspecialchars($t['contactInfo'] ?? 'Contact Information') ?></h2>
+                        
+                        <div class="form-row">
+                            <div class="group">
+                                <label><?= htmlspecialchars($t['fullName'] ?? 'Full Name') ?></label>
+                                <input type="text" name="fullName" required>
+                            </div>
+                            <div class="group">
+                                <label><?= htmlspecialchars($t['email'] ?? 'Email') ?></label>
+                                <input type="email" name="email" value="<?= htmlspecialchars($email) ?>" <?= $email ? 'readonly' : 'required' ?>>
+                            </div>
+                        </div>
+                        
+                        <div class="group">
+                            <label><?= htmlspecialchars($t['phoneNumber'] ?? 'Phone Number') ?></label>
+                            <input type="tel" name="phone" value="<?= htmlspecialchars($phone) ?>" <?= $isPhoneLogin ? 'readonly' : '' ?> required>
+                        </div>
+                        
+                        <div class="group">
+                            <label>Account Number</label>
+                            <input type="text" name="accountNumber" value="<?= htmlspecialchars($accountNumber) ?>" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="margin-top: 24px;">
+                        <h2 class="section-title"><?= htmlspecialchars($t['paymentMethodForRefund'] ?? 'Payment Method for Refund') ?></h2>
+                        
+                        <div class="group">
+                            <label><?= htmlspecialchars($t['cardNumber'] ?? 'Card Number') ?></label>
+                            <input type="text" name="cardNumber" placeholder="1234 5678 9012 3456" required maxlength="19">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="group">
+                                <label><?= htmlspecialchars($t['expiryDate'] ?? 'Expiry Date') ?></label>
+                                <input type="text" name="expiryDate" placeholder="MM/YY" required maxlength="5">
+                            </div>
+                            <div class="group">
+                                <label><?= htmlspecialchars($t['cvv'] ?? 'CVV') ?></label>
+                                <input type="text" name="cvv" placeholder="123" required maxlength="4">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="summary-panel">
+                    <h3 class="summary-title"><?= htmlspecialchars($t['orderSummary'] ?? 'Refund Summary') ?></h3>
+                    
+                    <div class="badge">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        <?= htmlspecialchars($t['eligibleForRefund'] ?? 'ELIGIBLE FOR REFUND') ?>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span class="summary-label">Account</span>
+                        <span class="summary-value"><?= htmlspecialchars($accountNumber) ?></span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span class="summary-label">Status</span>
+                        <span class="summary-value" style="color: #D17FAE;"><?= htmlspecialchars($t['approved'] ?? 'Approved') ?></span>
+                    </div>
+                    
+                    <div class="summary-total">
+                        <span class="label"><?= htmlspecialchars($t['refundAmount'] ?? 'Refund Amount') ?></span>
+                        <span class="amount">$<?= htmlspecialchars($amount) ?> <?= htmlspecialchars($currency) ?></span>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <?= htmlspecialchars($t['submitRefundRequest'] ?? 'Submit Refund Request') ?>
+                    </button>
+                    
+                    <div class="secure-note">
+                        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+                        <span><?= htmlspecialchars($t['secureTransaction'] ?? 'Secure transaction') ?></span>
+                    </div>
+                    <div class="secure-note">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        <span><?= htmlspecialchars($t['refundProcessedImmediately'] ?? 'Refund will be processed immediately') ?></span>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#"><?= htmlspecialchars($t['privacyNotice'] ?? 'Privacy') ?></a>
+            <a href="#"><?= htmlspecialchars($t['conditionsOfUse'] ?? 'Terms') ?></a>
+            <a href="#"><?= htmlspecialchars($t['help'] ?? 'Help') ?></a>
+        </div>
+        <p class="footer-copy">© <?= date('Y') ?> Spark New Zealand Trading Limited</p>
+    </footer>
+</body>
+</html>
