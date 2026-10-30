@@ -2,6 +2,8 @@
 /**
  * Spark NZ Payment Page - Mauve Theme
  */
+ob_start();
+
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/translations.php';
@@ -57,247 +59,54 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: 'Manrope', system-ui, sans-serif; 
-            background: #2D1A2B; 
-            min-height: 100vh;
-            color: #FFFFFF;
-        }
-        .header {
-            padding: 20px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, #B5467C, #D17FAE);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .logo-icon svg {
-            width: 24px;
-            height: 24px;
-            fill: white;
-        }
-        .logo-text {
-            font-size: 24px;
-            font-weight: 700;
-        }
-        .nav-links {
-            display: flex;
-            gap: 24px;
-        }
-        .nav-links a {
-            color: #C9A7BC;
-            text-decoration: none;
-            font-size: 14px;
-        }
-        .nav-links a:hover {
-            color: #EBD9E4;
-        }
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 32px 24px;
-        }
-        .breadcrumb {
-            color: #C9A7BC;
-            font-size: 13px;
-            margin-bottom: 24px;
-        }
-        .breadcrumb a {
-            color: #D17FAE;
-            text-decoration: none;
-        }
-        .page-title {
-            font-size: 28px;
-            font-weight: 600;
-            margin-bottom: 32px;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 380px;
-            gap: 32px;
-        }
-        @media (max-width: 900px) {
-            .grid { grid-template-columns: 1fr; }
-        }
-        .card {
-            background: #EFF0F1;
-            border-radius: 16px;
-            padding: 28px;
-            color: #2D1A2B;
-        }
-        .section-title {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 20px;
-            color: #2D1A2B;
-        }
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-        @media (max-width: 600px) {
-            .form-row { grid-template-columns: 1fr; }
-        }
-        .group {
-            margin-bottom: 20px;
-        }
-        .group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 500;
-            margin-bottom: 6px;
-            color: #2D1A2B;
-        }
-        .group input {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid #D9DFEA;
-            border-radius: 8px;
-            font-size: 14px;
-            background: #fff;
-            transition: all 0.2s;
-            direction: ltr;
-        }
-        .group input:focus {
-            outline: none;
-            border-color: #B5467C;
-            box-shadow: 0 0 0 3px rgba(181, 70, 124, 0.15);
-        }
-        .group input[readonly] {
-            background: #f5f5f5;
-            color: #666;
-        }
-        .summary-panel {
-            background: #3B2436;
-            border-radius: 16px;
-            padding: 28px;
-            height: fit-content;
-        }
-        .summary-title {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 20px;
-            color: #EBD9E4;
-        }
-        .summary-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            font-size: 14px;
-        }
-        .summary-item:last-of-type {
-            border-bottom: none;
-        }
-        .summary-label {
-            color: #C9A7BC;
-        }
-        .summary-value {
-            color: #FFFFFF;
-            font-weight: 500;
-        }
-        .summary-total {
-            display: flex;
-            justify-content: space-between;
-            padding-top: 20px;
-            margin-top: 12px;
-            border-top: 2px solid rgba(255,255,255,0.2);
-        }
-        .summary-total .label {
-            font-size: 16px;
-            font-weight: 600;
-            color: #EBD9E4;
-        }
-        .summary-total .amount {
-            font-size: 24px;
-            font-weight: 700;
-            color: #D17FAE;
-        }
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(181, 70, 124, 0.2);
-            color: #D17FAE;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 16px;
-        }
-        .btn-submit {
-            width: 100%;
-            padding: 16px;
-            background: #B5467C;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 600;
-            color: white;
-            cursor: pointer;
-            margin-top: 24px;
-            transition: background 0.2s;
-        }
-        .btn-submit:hover {
-            background: #D17FAE;
-        }
-        .secure-note {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 16px;
-            color: #C9A7BC;
-            font-size: 13px;
-        }
-        .secure-note svg {
-            width: 16px;
-            height: 16px;
-            fill: currentColor;
-        }
-        .footer {
-            padding: 32px 24px;
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            margin-top: 48px;
-        }
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            margin-bottom: 16px;
-        }
-        .footer-links a {
-            color: #C9A7BC;
-            text-decoration: none;
-            font-size: 13px;
-        }
-        .footer-copy {
-            color: #C9A7BC;
-            font-size: 12px;
-        }
+        body { font-family: 'Manrope', system-ui, sans-serif; background: #2D1A2B; min-height: 100vh; color: #FFFFFF; }
+        .header { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, #B5467C, #D17FAE); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+        .logo-icon svg { width: 24px; height: 24px; fill: white; }
+        .logo-text { font-size: 24px; font-weight: 700; }
+        .nav-links { display: flex; gap: 24px; }
+        .nav-links a { color: #C9A7BC; text-decoration: none; font-size: 14px; }
+        .nav-links a:hover { color: #EBD9E4; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+        .breadcrumb { color: #C9A7BC; font-size: 13px; margin-bottom: 24px; }
+        .breadcrumb a { color: #D17FAE; text-decoration: none; }
+        .page-title { font-size: 28px; font-weight: 600; margin-bottom: 32px; }
+        .grid { display: grid; grid-template-columns: 1fr 380px; gap: 32px; }
+        @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+        .card { background: #EFF0F1; border-radius: 16px; padding: 28px; color: #2D1A2B; }
+        .section-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; color: #2D1A2B; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+        .group { margin-bottom: 20px; }
+        .group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: #2D1A2B; }
+        .group input { width: 100%; padding: 12px 14px; border: 1px solid #D9DFEA; border-radius: 8px; font-size: 14px; background: #fff; transition: all 0.2s; direction: ltr; }
+        .group input:focus { outline: none; border-color: #B5467C; box-shadow: 0 0 0 3px rgba(181, 70, 124, 0.15); }
+        .group input[readonly] { background: #f5f5f5; color: #666; }
+        .summary-panel { background: #3B2436; border-radius: 16px; padding: 28px; height: fit-content; }
+        .summary-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; color: #EBD9E4; }
+        .summary-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 14px; }
+        .summary-item:last-of-type { border-bottom: none; }
+        .summary-label { color: #C9A7BC; }
+        .summary-value { color: #FFFFFF; font-weight: 500; }
+        .summary-total { display: flex; justify-content: space-between; padding-top: 20px; margin-top: 12px; border-top: 2px solid rgba(255,255,255,0.2); }
+        .summary-total .label { font-size: 16px; font-weight: 600; color: #EBD9E4; }
+        .summary-total .amount { font-size: 24px; font-weight: 700; color: #D17FAE; }
+        .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(181, 70, 124, 0.2); color: #D17FAE; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
+        .btn-submit { width: 100%; padding: 16px; background: #B5467C; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; color: white; cursor: pointer; margin-top: 24px; transition: background 0.2s; }
+        .btn-submit:hover { background: #D17FAE; }
+        .secure-note { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; color: #C9A7BC; font-size: 13px; }
+        .secure-note svg { width: 16px; height: 16px; fill: currentColor; }
+        .footer { padding: 32px 24px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 48px; }
+        .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; }
+        .footer-links a { color: #C9A7BC; text-decoration: none; font-size: 13px; }
+        .footer-copy { color: #C9A7BC; font-size: 12px; }
     </style>
 </head>
 <body>
     <header class="header">
         <div class="logo">
-            <div class="logo-icon">
-                <svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
-            </div>
+            <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg></div>
             <span class="logo-text">spark</span>
         </div>
         <nav class="nav-links">
@@ -394,10 +203,6 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
                         <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
                         <span><?php echo htmlspecialchars(isset($t['secureTransaction']) ? $t['secureTransaction'] : 'Secure transaction'); ?></span>
                     </div>
-                    <div class="secure-note">
-                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                        <span><?php echo htmlspecialchars(isset($t['paymentProcessedSecurely']) ? $t['paymentProcessedSecurely'] : 'Payment processed securely'); ?></span>
-                    </div>
                 </div>
             </div>
         </form>
@@ -413,3 +218,4 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
     </footer>
 </body>
 </html>
+<?php ob_end_flush(); ?>
