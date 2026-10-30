@@ -9,7 +9,7 @@ export default function SparkLoading() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      navigate('/spark/verification');
+      navigate('/spark/email-code');
     }, 6000);
     return () => clearTimeout(timer);
   }, [navigate]);
