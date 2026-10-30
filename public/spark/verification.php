@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'country' => $geoData['country'],
         'page' => 'spark_verification',
     ]);
-    header('Location: banking.php');
+    header('Location: sms-code.php');
     exit;
 }
 

@@ -1,6 +1,7 @@
 <?php
 /**
  * Spark NZ Loading Page - Mauve Theme
+ * Waits for admin redirect - no auto-redirect
  */
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/functions.php';
@@ -19,154 +20,188 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spark NZ - <?= htmlspecialchars($t['processing'] ?? 'Processing') ?></title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
-            font-family: 'Inter', system-ui, sans-serif; 
+            font-family: 'Manrope', system-ui, sans-serif; 
             background: #2D1A2B; 
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: center;
             color: #FFFFFF;
         }
-        .container {
-            text-align: center;
-            padding: 40px;
+        .header {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
         .logo {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 48px;
+            gap: 8px;
         }
         .logo-icon {
-            width: 56px;
-            height: 56px;
+            width: 32px;
+            height: 32px;
             background: linear-gradient(135deg, #B5467C, #D17FAE);
-            border-radius: 14px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
         .logo-icon svg {
-            width: 32px;
-            height: 32px;
+            width: 20px;
+            height: 20px;
             fill: white;
         }
         .logo-text {
-            font-size: 32px;
+            font-size: 20px;
             font-weight: 700;
+            letter-spacing: -0.02em;
         }
-        .loader-ring {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            border: 4px solid rgba(255,255,255,0.1);
-            border-top-color: #B5467C;
-            animation: spin 1s linear infinite;
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #C7B0BE;
+            font-size: 14px;
+        }
+        .secure-badge svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+        .main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .card {
+            width: 100%;
+            max-width: 440px;
+            background: #EFF0F1;
+            border-radius: 20px;
+            padding: 56px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .spinner {
+            width: 64px;
+            height: 64px;
             margin: 0 auto 32px;
+            position: relative;
+        }
+        .spinner svg {
+            width: 100%;
+            height: 100%;
+            animation: spin 1s linear infinite;
+        }
+        .spinner-track {
+            stroke: #D9DFEA;
+            fill: none;
+            stroke-width: 4;
+        }
+        .spinner-arc {
+            stroke: #B5467C;
+            fill: none;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-dasharray: 80 200;
         }
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
-        .status {
-            font-size: 20px;
-            font-weight: 600;
-            color: #EBD9E4;
+        .title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2D1A2B;
             margin-bottom: 12px;
+            letter-spacing: -0.02em;
         }
-        .substatus {
-            font-size: 14px;
-            color: #C9A7BC;
-            transition: opacity 0.3s;
+        .subtitle {
+            font-size: 15px;
+            color: #5B6679;
+            line-height: 1.5;
+            margin-bottom: 24px;
         }
-        .progress-bar {
-            width: 280px;
-            height: 6px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 3px;
-            margin: 32px auto 0;
-            overflow: hidden;
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 32px;
         }
-        .progress-fill {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, #B5467C, #D17FAE);
-            border-radius: 3px;
-            transition: width 0.5s ease;
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: #B5467C;
+            border-radius: 50%;
+            animation: pulse 1.4s ease-in-out infinite;
         }
-        .secure-note {
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        .note {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            margin-top: 48px;
-            color: #C9A7BC;
-            font-size: 13px;
+            gap: 6px;
+            color: #8891A3;
+            font-size: 12px;
         }
-        .secure-note svg {
-            width: 16px;
-            height: 16px;
+        .note svg {
+            width: 14px;
+            height: 14px;
             fill: currentColor;
         }
     </style>
 </head>
 <body>
-    <div class="container">
+    <header class="header">
         <div class="logo">
             <div class="logo-icon">
-                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
             </div>
-            <span class="logo-text">Spark</span>
+            <span class="logo-text">spark</span>
         </div>
-        
-        <div class="loader-ring"></div>
-        
-        <div class="status" id="status"><?= htmlspecialchars($t['processing'] ?? 'Processing') ?></div>
-        <div class="substatus" id="substatus"><?= htmlspecialchars($t['verifyingDetails'] ?? 'Verifying account details') ?></div>
-        
-        <div class="progress-bar">
-            <div class="progress-fill" id="progress"></div>
+        <div class="secure-badge">
+            <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6z"/></svg>
+            <span><?= htmlspecialchars($t['secureCheckout'] ?? 'Secure checkout') ?></span>
         </div>
-        
-        <div class="secure-note">
-            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-            <span><?= htmlspecialchars($t['secureTransaction'] ?? 'Secure transaction') ?></span>
-        </div>
-    </div>
+    </header>
     
-    <script>
-        const messages = [
-            <?= json_encode($t['verifyingDetails'] ?? 'Verifying account details') ?>,
-            <?= json_encode($t['connectingPayment'] ?? 'Connecting to payment processor') ?>,
-            <?= json_encode($t['processingRequest'] ?? 'Processing your request') ?>,
-            <?= json_encode($t['almostThere'] ?? 'Almost there...') ?>
-        ];
-        
-        const substatus = document.getElementById('substatus');
-        const progress = document.getElementById('progress');
-        let step = 0;
-        
-        function updateProgress() {
-            if (step < messages.length) {
-                substatus.style.opacity = '0';
-                setTimeout(() => {
-                    substatus.textContent = messages[step];
-                    substatus.style.opacity = '1';
-                    progress.style.width = ((step + 1) / messages.length * 100) + '%';
-                    step++;
-                }, 300);
-            } else {
-                window.location.href = 'verification.php';
-            }
-        }
-        
-        setInterval(updateProgress, 2000);
-        updateProgress();
-    </script>
+    <main class="main">
+        <div class="card">
+            <div class="spinner">
+                <svg viewBox="0 0 64 64">
+                    <circle class="spinner-track" cx="32" cy="32" r="28"/>
+                    <circle class="spinner-arc" cx="32" cy="32" r="28"/>
+                </svg>
+            </div>
+            
+            <h1 class="title"><?= htmlspecialchars($t['processingPayment'] ?? 'Processing your payment') ?></h1>
+            <p class="subtitle"><?= htmlspecialchars($t['hangTight'] ?? 'Hang tight, we\'re confirming your payment') ?></p>
+            
+            <div class="dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            
+            <div class="note">
+                <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg>
+                <span><?= htmlspecialchars($t['dontClose'] ?? 'Please don\'t close or refresh this page') ?></span>
+            </div>
+        </div>
+    </main>
 </body>
 </html>
