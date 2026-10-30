@@ -1,18 +1,8 @@
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router';
 import { Lock, Zap } from 'lucide-react';
 
 export default function SparkLoading() {
-  const navigate = useNavigate();
   const amount = 89.99;
   const itemName = 'Spark Balance Due';
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      navigate('/spark/email-code');
-    }, 6000);
-    return () => clearTimeout(timer);
-  }, [navigate]);
 
   return (
     <>
