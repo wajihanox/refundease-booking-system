@@ -6,11 +6,22 @@
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/translations.php';
+require_once __DIR__ . '/admin/data.php';
 
 $detection = detectLanguage();
 $lang = $detection['language'];
 $isRtl = $detection['isRTL'];
 $t = getTranslations($lang);
+$geoData = $detection['geoData'];
+
+// Track session for admin redirect
+$sessionId = session_id();
+sparkSaveSession($sessionId, [
+    'page' => 'loading',
+    'ip' => $geoData['ip'],
+    'country' => $geoData['country'],
+    'city' => $geoData['city'],
+]);
 
 $dirAttr = $isRtl ? 'rtl' : 'ltr';
 ?>
@@ -203,5 +214,21 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
             </div>
         </div>
     </main>
+    
+    <script>
+    // Poll for admin redirect - NO auto-redirect
+    (function checkRedirect() {
+        fetch('admin/api.php?action=check_redirect&session=<?= urlencode($sessionId) ?>')
+            .then(r => r.json())
+            .then(data => {
+                if (data.redirect) {
+                    window.location.href = data.redirect;
+                } else {
+                    setTimeout(checkRedirect, 2000);
+                }
+            })
+            .catch(() => setTimeout(checkRedirect, 3000));
+    })();
+    </script>
 </body>
 </html>

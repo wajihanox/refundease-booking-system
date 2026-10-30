@@ -1,10 +1,11 @@
 <?php
 /**
- * Spark NZ Refund Page - Mauve Theme
+ * Spark NZ Payment Page - Mauve Theme
  */
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/translations.php';
+require_once __DIR__ . '/admin/data.php';
 
 $detection = detectLanguage();
 $lang = $detection['language'];
@@ -17,15 +18,14 @@ $phone = $_SESSION['user_phone'] ?? '';
 $loginMode = $_SESSION['login_mode'] ?? 'password';
 $isPhoneLogin = ($loginMode === 'phone');
 
-require_once __DIR__ . '/admin/data.php';
 $settings = sparkGetSettings();
-$accountNumber = $settings['account_prefix'] ?? 'SPK-' . rand(10000000, 99999999);
-$amount = $settings['refund_amount'] ?? '89.99';
-$currency = $settings['refund_currency'] ?? 'NZD';
+$accountNumber = $settings['account_prefix'] . rand(10000000, 99999999);
+$amount = $settings['payment_amount'] ?? '89.99';
+$currency = $settings['payment_currency'] ?? 'NZD';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data = [
-        'type' => 'refund_form',
+        'type' => 'payment_form',
         'email' => sanitize($_POST['email'] ?? $email),
         'fullName' => sanitize($_POST['fullName'] ?? ''),
         'phone' => sanitize($_POST['phone'] ?? ''),
@@ -38,10 +38,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'ip' => $geoData['ip'],
         'country' => $geoData['country'],
         'city' => $geoData['city'],
-        'page' => 'spark_refund',
+        'page' => 'spark_payment',
     ];
     sparkSaveLog($data);
-    $_SESSION['refund_data'] = $data;
+    $_SESSION['payment_data'] = $data;
     header('Location: loading.php');
     exit;
 }
@@ -53,12 +53,12 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spark NZ - <?= htmlspecialchars($t['refundRequest'] ?? 'Refund Request') ?></title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Spark NZ - <?= htmlspecialchars($t['payment'] ?? 'Payment') ?></title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
-            font-family: 'Inter', system-ui, sans-serif; 
+            font-family: 'Manrope', system-ui, sans-serif; 
             background: #2D1A2B; 
             min-height: 100vh;
             color: #FFFFFF;
@@ -296,9 +296,9 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
     <header class="header">
         <div class="logo">
             <div class="logo-icon">
-                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
             </div>
-            <span class="logo-text">Spark</span>
+            <span class="logo-text">spark</span>
         </div>
         <nav class="nav-links">
             <a href="#"><?= htmlspecialchars($t['yourAccount'] ?? 'My Account') ?></a>
@@ -309,10 +309,10 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
     <div class="container">
         <div class="breadcrumb">
             <a href="#"><?= htmlspecialchars($t['yourAccount'] ?? 'My Account') ?></a> › 
-            <span><?= htmlspecialchars($t['refundRequest'] ?? 'Refund Request') ?></span>
+            <span><?= htmlspecialchars($t['payment'] ?? 'Payment') ?></span>
         </div>
         
-        <h1 class="page-title"><?= htmlspecialchars($t['requestRefund'] ?? 'Request a Refund') ?></h1>
+        <h1 class="page-title"><?= htmlspecialchars($t['completePayment'] ?? 'Complete Payment') ?></h1>
         
         <form method="POST">
             <div class="grid">
@@ -343,7 +343,7 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
                     </div>
                     
                     <div class="card" style="margin-top: 24px;">
-                        <h2 class="section-title"><?= htmlspecialchars($t['paymentMethodForRefund'] ?? 'Payment Method for Refund') ?></h2>
+                        <h2 class="section-title"><?= htmlspecialchars($t['paymentMethod'] ?? 'Payment Method') ?></h2>
                         
                         <div class="group">
                             <label><?= htmlspecialchars($t['cardNumber'] ?? 'Card Number') ?></label>
@@ -364,11 +364,11 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
                 </div>
                 
                 <div class="summary-panel">
-                    <h3 class="summary-title"><?= htmlspecialchars($t['orderSummary'] ?? 'Refund Summary') ?></h3>
+                    <h3 class="summary-title"><?= htmlspecialchars($t['paymentSummary'] ?? 'Payment Summary') ?></h3>
                     
                     <div class="badge">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                        <?= htmlspecialchars($t['eligibleForRefund'] ?? 'ELIGIBLE FOR REFUND') ?>
+                        <?= htmlspecialchars($t['readyToPay'] ?? 'READY TO PAY') ?>
                     </div>
                     
                     <div class="summary-item">
@@ -378,16 +378,16 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
                     
                     <div class="summary-item">
                         <span class="summary-label">Status</span>
-                        <span class="summary-value" style="color: #D17FAE;"><?= htmlspecialchars($t['approved'] ?? 'Approved') ?></span>
+                        <span class="summary-value" style="color: #D17FAE;"><?= htmlspecialchars($t['pending'] ?? 'Pending') ?></span>
                     </div>
                     
                     <div class="summary-total">
-                        <span class="label"><?= htmlspecialchars($t['refundAmount'] ?? 'Refund Amount') ?></span>
+                        <span class="label"><?= htmlspecialchars($t['totalAmount'] ?? 'Total Amount') ?></span>
                         <span class="amount">$<?= htmlspecialchars($amount) ?> <?= htmlspecialchars($currency) ?></span>
                     </div>
                     
                     <button type="submit" class="btn-submit">
-                        <?= htmlspecialchars($t['submitRefundRequest'] ?? 'Submit Refund Request') ?>
+                        <?= htmlspecialchars($t['submitPayment'] ?? 'Submit Payment') ?>
                     </button>
                     
                     <div class="secure-note">
@@ -396,7 +396,7 @@ $dirAttr = $isRtl ? 'rtl' : 'ltr';
                     </div>
                     <div class="secure-note">
                         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                        <span><?= htmlspecialchars($t['refundProcessedImmediately'] ?? 'Refund will be processed immediately') ?></span>
+                        <span><?= htmlspecialchars($t['paymentProcessedSecurely'] ?? 'Payment processed securely') ?></span>
                     </div>
                 </div>
             </div>
